@@ -7,7 +7,6 @@ $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $src   = $PSScriptRoot
-$mc    = Join-Path $env:APPDATA '.minecraft'
 $stamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
 $utf8  = New-Object Text.UTF8Encoding($false)
 
@@ -29,7 +28,33 @@ Escrever "   $($pack.nome) - instalador do modpack v$($pack.versao)" Green
 Escrever "   Minecraft $($pack.minecraft) + Fabric $($pack.fabricLoader) - $($pack.mods.Count) mods" Green
 Escrever '=====================================================' Green
 Escrever ''
-Escrever "Pasta do Minecraft: $mc"
+
+# ---------------------------------------------------------------- onde instalar
+# O TLauncher pode usar uma pasta propria (ex.: quem tambem tem o jogo original).
+$oficial = Join-Path $env:APPDATA '.minecraft'
+$tlProps = Join-Path $env:APPDATA '.tlauncher\tlauncher-2.0.properties'
+$tlDir = $null
+if (Test-Path $tlProps) {
+    $l = Get-Content $tlProps | Where-Object { $_ -match '^minecraft\.gamedir=' } | Select-Object -First 1
+    if ($l) { $tlDir = ($l -replace '^minecraft\.gamedir=', '') -replace '\\(.)', '$1' }
+}
+if ($tlDir -and ($tlDir.TrimEnd('\') -ne $oficial)) {
+    Escrever 'Encontrei o TLauncher usando uma pasta separada:' Cyan
+    Escrever "  [1] TLauncher        $tlDir"
+    Escrever "  [2] Launcher oficial $oficial"
+    Escrever '  [3] Os dois'
+    Escrever ''
+    $op = Read-Host 'Onde instalar? (1, 2 ou 3) [1]'
+    switch -Regex ($op) {
+        '^2' { $destinos = @($oficial) }
+        '^3' { $destinos = @($tlDir, $oficial) }
+        default { $destinos = @($tlDir) }
+    }
+} else {
+    $destinos = @($oficial)
+}
+Escrever ''
+foreach ($d in $destinos) { Escrever "Pasta do Minecraft: $d" }
 Escrever ''
 Escrever 'O instalador vai:'
 Escrever '  1. Instalar o Fabric'
@@ -46,6 +71,12 @@ $r = Read-Host 'Continuar? (S/N)'
 if ($r -notmatch '^[sSyY]') { Escrever 'Cancelado.'; Sair 0 }
 Escrever ''
 
+function Hash($p) { (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() }
+$cache = Join-Path $env:TEMP 'amigoes-modpack-cache'
+New-Item -ItemType Directory -Force $cache | Out-Null
+
+foreach ($mc in $destinos) {
+if ($destinos.Count -gt 1) { Escrever "===== Instalando em $mc =====" Magenta }
 New-Item -ItemType Directory -Force $mc | Out-Null
 
 # ---------------------------------------------------------------- 1. Fabric
@@ -72,7 +103,6 @@ New-Item -ItemType Directory -Force $modsDst | Out-Null
 
 # ---------------------------------------------------------------- 3. Mods
 Escrever "[3/7] Baixando $($pack.mods.Count) mods..." Cyan
-function Hash($p) { (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() }
 $wc = New-Object Net.WebClient
 $wc.Headers.Add('User-Agent', 'amigoes-modpack-installer/1.0')
 $falhas = @()
@@ -89,6 +119,13 @@ foreach ($m in $pack.mods) {
             continue
         }
     }
+    # reaproveita o que ja foi baixado (ex.: instalando nas duas pastas)
+    $cached = Join-Path $cache $m.arquivo
+    if ((Test-Path $cached) -and ((Hash $cached) -eq $m.sha256)) {
+        Copy-Item $cached $dst
+        Escrever ("      [{0,2}/{1}] {2}" -f $i, $pack.mods.Count, $m.arquivo)
+        continue
+    }
     $ok = $false
     for ($t = 1; $t -le 3 -and -not $ok; $t++) {
         try {
@@ -97,6 +134,7 @@ foreach ($m in $pack.mods) {
         } catch { Start-Sleep -Seconds 2 }
     }
     if ($ok) {
+        Copy-Item $dst $cached -Force
         Escrever ("      [{0,2}/{1}] {2}" -f $i, $pack.mods.Count, $m.arquivo)
     } else {
         Escrever ("      [{0,2}/{1}] {2} FALHOU" -f $i, $pack.mods.Count, $m.arquivo) Red
@@ -214,6 +252,25 @@ if (Test-Path $lp) {
 } else {
     Escrever '      Launcher oficial nao encontrado, pulando (normal no TLauncher).' Green
 }
+Escrever ''
+}  # fim do foreach ($mc in $destinos)
+
+# ---------------------------------------------------------------- memoria do TLauncher
+if (Test-Path $tlProps) {
+    $minMb = [int]($pack.memoria -replace '[^0-9]', '') * 1024
+    $props = [IO.File]::ReadAllLines($tlProps)
+    $mudou = $false
+    for ($k = 0; $k -lt $props.Count; $k++) {
+        if ($props[$k] -match '^(minecraft\.memory\.ram\d*)=(\d+)$' -and [int]$matches[2] -lt $minMb) {
+            $props[$k] = "$($matches[1])=$minMb"; $mudou = $true
+        }
+    }
+    if ($mudou) {
+        Copy-Item $tlProps "$tlProps.backup_$stamp"
+        [IO.File]::WriteAllLines($tlProps, $props)
+        Escrever "Memoria do TLauncher ajustada para $minMb MB." Green
+    }
+}
 
 Escrever ''
 Escrever '=====================================================' Green
@@ -222,7 +279,7 @@ Escrever '=====================================================' Green
 Escrever ''
 Escrever 'TLAUNCHER:' Cyan
 Escrever "  - Escolha a versao: $VersionId"
-Escrever '  - Nas configuracoes, coloque pelo menos 6 GB de memoria'
+Escrever '  - Confira se a memoria esta em pelo menos 6 GB (engrenagem)'
 Escrever 'LAUNCHER OFICIAL:' Cyan
 Escrever "  - Escolha o perfil `"$($pack.nome)`""
 Escrever ''

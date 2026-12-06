@@ -27,7 +27,12 @@
   .balao.seta-baixo::after { left: 24px; bottom: -23px; border-top-color: #ffd60a; }
   .balao.seta-cima::after { left: 24px; top: -23px; border-bottom-color: #ffd60a; }
   .balao.seta-esq::after { left: -23px; top: 50%; margin-top: -10px; border-right-color: #ffd60a; }
-  .cursor { position: absolute; width: 28px; height: 28px; z-index: 30; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  .real { position: absolute; display: block; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+  .caixa { position: absolute; border: 4px solid #ff3b30; z-index: 15; }
+  .tampa { position: absolute; background: #fff; font: 12px "Segoe UI", sans-serif; color: #222; padding: 4px 2px; z-index: 12; }
+  .inset { position: absolute; left: 90px; top: 30px; border: 3px solid #111; box-shadow: 6px 6px 0 rgba(0,0,0,.55); z-index: 14; }
+  .inset img { display: block; }
+  .inset .caixa { border-width: 3px; }  .cursor { position: absolute; width: 28px; height: 28px; z-index: 30; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
 
   /* explorador */
   .exp-body { display: flex; height: calc(100% - 38px - 46px); background: #fff; }
@@ -281,44 +286,25 @@ Pressione qualquer tecla para continuar. . .</div>
   <div class="balao seta-esq" style="left:640px; top:452px">Espere aparecer PRONTO! (leva 1 ou 2 minutos)</div>
 </section>
 
-<!-- 9. tlauncher: memoria -->
+<!-- 10. tlauncher: memoria (print real) -->
 <section class="cena" id="s10">
-  <div class="tl"></div>
-  <div class="cfg">
-    <div class="cfg-h">Configurações</div>
-    <div class="cfg-tabs"><div class="on">Minecraft</div><div>Launcher</div></div>
-    <div class="cfg-row"><span class="lbl">Pasta do jogo</span><div class="mb" style="flex:1; text-align:left; color:#666">C:\Users\Você\AppData\Roaming\.minecraft</div></div>
-    <div class="cfg-row"><span class="lbl">Resolução</span><div class="mb">925</div>×<div class="mb">530</div></div>
-    <div class="cfg-row alvo" style="margin:8px 14px; border-radius:6px"><span class="lbl"><b>Memória (RAM)</b></span>
-      <div class="slider"><div class="fill" style="width:62%"></div><div class="knob" style="left:calc(62% - 12px)"></div></div>
-      <div class="mb"><b>6144</b> MB</div></div>
-    <div class="cfg-row"><span class="lbl">Argumentos Java</span><div class="mb" style="flex:1"></div></div>
-    <div style="position:absolute; right:26px; bottom:22px"><span class="btn-w pri" style="background:#4caf50; border-color:#4caf50">Salvar</span></div>
-  </div>
-  <div class="balao seta-cima" style="left:430px; top:400px">Coloque pelo menos 6144 MB (6 GB) e salve</div>
+  <img class="real" src="real/tl-config.png" style="left:75px; top:17px">
+  <div class="tampa" style="left:470px; top:144px; width:320px; height:25px">C:\Users\Você\AppData\Roaming\.minecraft</div>
+  <div class="caixa" style="left:300px; top:460px; width:610px; height:56px"></div>
+  <div class="caixa" style="left:544px; top:553px; width:148px; height:34px"></div>
+  <div class="caixa" style="left:1068px; top:643px; width:50px; height:48px"></div>
+  <div class="inset"><img src="real/tl-engrenagem.png"><div class="caixa" style="left:30px; top:66px; width:96px; height:26px"></div></div>
+  <div class="balao seta-cima" style="left:88px; top:200px; font-size:17px">⚙ → Configurações</div>
+  <div class="balao seta-baixo" style="left:560px; top:392px; font-size:18px">Pelo menos 6144 MB e clique em Salvar</div>
 </section>
 
-<!-- 10. tlauncher: versao -->
+<!-- 9. tlauncher: versao (print real) -->
 <section class="cena" id="s9">
-  <div class="tl"></div>
-  <div class="tl-bar">
-    <div class="tl-field" style="width:230px; color:#666">Seu nick</div>
-    <div class="tl-field alvo" style="width:330px; justify-content:space-between"><b>fabric-loader-0.20.1-1.21.1</b><span>▾</span></div>
-    <div class="tl-gear">⚙</div>
-    <div style="flex:1"></div>
-    <div class="tl-play">Entrar no jogo</div>
-  </div>
-  <div class="drop" style="left:274px; bottom:104px">
-    <div>Release 1.21.11</div>
-    <div>Release 1.21.1</div>
-    <div class="hl">fabric-loader-0.20.1-1.21.1</div>
-    <div>ForgeOptiFine 1.20.1</div>
-  </div>
-  <svg class="cursor" style="left:470px; top:560px"><use href="#cur"/></svg>
-  <div class="balao seta-baixo" style="left:274px; top:400px">Escolha a versão fabric-loader-0.20.1-1.21.1</div>
-  <div class="balao" style="left:640px; top:540px; font-size:16px">⚙ = configurações (memória)</div>
+  <img class="real" src="real/tl-lista.png" style="left:75px; top:17px">
+  <div class="caixa" style="left:360px; top:491px; width:244px; height:32px"></div>
+  <div class="balao seta-esq" style="left:640px; top:484px; font-size:18px">Escolha fabric-loader-0.20.1-1.21.1</div>
+  <div class="balao seta-baixo" style="left:700px; top:590px; font-size:16px">Depois clique em Entrar no jogo</div>
 </section>
-
 <!-- 11. multiplayer -->
 <section class="cena" id="s11">
   <div class="mc">
