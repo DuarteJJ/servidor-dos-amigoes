@@ -22,13 +22,13 @@ O passo a passo com imagens está na [página de instalação](https://duartejj.
 
 ## Imagens do tutorial
 
-As imagens em `docs/img`, os slides e o vídeo `docs/video/tutorial.mp4` são gerados por:
+As imagens dos slides (`docs/img/passo-N.png`) são desenhadas em `ferramentas/tutorial/cenas.html`. Depois de mudar uma tela, rode:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File ferramentas\tutorial\gerar-video.ps1
+powershell -ExecutionPolicy Bypass -File ferramentas\tutorial\gerar-imagens.ps1
 ```
 
-Para mudar uma tela, edite `ferramentas/tutorial/cenas.html`; para mudar os textos do vídeo, `ferramentas/tutorial/slides.html`.
+Os textos dos slides ficam no fim de `docs/index.html` (lista `passos`).
 
 ## Publicar uma versão nova (para o dono do modpack)
 
