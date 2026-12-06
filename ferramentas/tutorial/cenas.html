@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 720px; overflow: hidden; }
+  body { font: 15px "Segoe UI", system-ui, sans-serif; color: #1b1b1b; }
+  .cena { display: none; width: 1200px; height: 720px; position: relative; overflow: hidden;
+          background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%); }
+  .cena.on { display: block; }
+
+  /* janela estilo Windows 11 */
+  .win { position: absolute; background: #f3f3f3; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.45); overflow: hidden; border: 1px solid #00000030; }
+  .titlebar { height: 38px; display: flex; align-items: center; padding: 0 0 0 14px; font-size: 13px; background: #eef0f3; }
+  .titlebar .t { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .titlebar .ctl { display: flex; }
+  .titlebar .ctl span { width: 46px; height: 38px; display: grid; place-items: center; font-size: 12px; color: #333; }
+  .dark .titlebar { background: #1f1f1f; color: #ddd; }
+  .dark .titlebar .ctl span { color: #ccc; }
+
+  /* destaque */
+  .alvo { outline: 4px solid #ff3b30; outline-offset: 3px; border-radius: 6px; animation: none; }
+  .balao { position: absolute; background: #ffd60a; color: #111; font-weight: 700; font-size: 20px; padding: 10px 16px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.35); white-space: nowrap; z-index: 20; }
+  .balao.seta-baixo::after, .balao.seta-cima::after, .balao.seta-esq::after { content: ""; position: absolute; border: 10px solid transparent; }
+  .balao.seta-baixo::after { left: 24px; bottom: -20px; border-top-color: #ffd60a; }
+  .balao.seta-cima::after { left: 24px; top: -20px; border-bottom-color: #ffd60a; }
+  .balao.seta-esq::after { left: -20px; top: 50%; margin-top: -10px; border-right-color: #ffd60a; }
+  .cursor { position: absolute; width: 28px; height: 28px; z-index: 30; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+
+  /* explorador */
+  .exp-body { display: flex; height: calc(100% - 38px - 46px); background: #fff; }
+  .exp-bar { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: #f9f9f9; border-bottom: 1px solid #e5e5e5; font-size: 13px; color: #444; }
+  .exp-bar .addr { flex: 1; background: #fff; border: 1px solid #d0d0d0; border-radius: 4px; padding: 5px 10px; }
+  .side { width: 190px; background: #f9f9f9; border-right: 1px solid #eee; padding: 12px 10px; font-size: 13px; color: #333; }
+  .side div { padding: 6px 8px; border-radius: 4px; }
+  .side .sel { background: #e0ecfa; }
+  .files { flex: 1; padding: 8px 0; }
+  .fh { display: grid; grid-template-columns: 1fr 170px 160px 90px; padding: 6px 18px; font-size: 12px; color: #666; border-bottom: 1px solid #eee; }
+  .f { display: grid; grid-template-columns: 1fr 170px 160px 90px; padding: 7px 18px; font-size: 13px; align-items: center; }
+  .f .n { display: flex; align-items: center; gap: 10px; }
+  .f.sel { background: #cce4f7; }
+  .ico { width: 22px; height: 22px; border-radius: 3px; display: inline-block; flex: none; }
+  .ico.zip { background: linear-gradient(#f6c344, #e2a21a); position: relative; }
+  .ico.zip::after { content: ""; position: absolute; left: 9px; top: 0; width: 4px; height: 22px; background: repeating-linear-gradient(#555 0 3px, transparent 3px 6px); }
+  .ico.pasta { background: linear-gradient(#ffd766, #f0b429); border-radius: 2px 6px 3px 3px; }
+  .ico.bat { background: #2d2d2d; color: #fff; font: 700 9px Consolas, monospace; display: grid; place-items: center; }
+  .ico.doc { background: #fff; border: 1px solid #999; }
+
+  .menu { position: absolute; background: #f9f9f9; border: 1px solid #ccc; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.3); padding: 6px; font-size: 14px; width: 290px; z-index: 10; }
+  .menu div { padding: 8px 14px; border-radius: 4px; }
+  .menu hr { border: 0; border-top: 1px solid #ddd; margin: 4px 0; }
+  .menu .hl { background: #dbe9f8; }
+
+  .btn-w { display: inline-block; padding: 7px 22px; border-radius: 5px; border: 1px solid #c8c8c8; background: #fdfdfd; font-size: 14px; }
+  .btn-w.pri { background: #0067c0; color: #fff; border-color: #0067c0; }
+
+  /* console */
+  .console { background: #0c0c0c; color: #cccccc; font: 15px/1.45 Consolas, "Cascadia Mono", monospace; padding: 14px 18px; height: calc(100% - 38px); white-space: pre; }
+  .c-g { color: #16c60c; } .c-c { color: #61d6d6; } .c-y { color: #f9f1a5; } .c-gr { color: #767676; }
+
+  /* launcher */
+  .tl { position: absolute; inset: 0; background: linear-gradient(#5aa9e6 0%, #7fc8f8 55%, #6cbf4c 55.1%, #4f9a35 100%); }
+  .tl .bloco { position: absolute; width: 60px; height: 60px; background: #6cbf4c; border-top: 14px solid #7ed957; box-shadow: inset 0 -46px 0 #8b5a2b; }
+  .tl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: #1e2a33; display: flex; align-items: center; gap: 18px; padding: 0 26px; }
+  .tl-field { background: #fff; border-radius: 4px; height: 44px; display: flex; align-items: center; padding: 0 14px; font-size: 16px; color: #222; }
+  .tl-play { background: #4caf50; color: #fff; font-weight: 700; font-size: 20px; height: 56px; padding: 0 34px; border-radius: 4px; display: grid; place-items: center; }
+  .tl-gear { width: 44px; height: 44px; border-radius: 4px; background: #33444f; color: #fff; display: grid; place-items: center; font-size: 24px; }
+  .drop { position: absolute; background: #fff; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.4); font-size: 15px; width: 330px; overflow: hidden; }
+  .drop div { padding: 9px 14px; border-bottom: 1px solid #eee; }
+  .drop .hl { background: #e3f2fd; font-weight: 700; }
+
+  .cfg { position: absolute; left: 230px; top: 90px; width: 740px; height: 500px; background: #fff; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.45); overflow: hidden; }
+  .cfg-h { background: #1e2a33; color: #fff; padding: 14px 20px; font-size: 18px; font-weight: 600; }
+  .cfg-tabs { display: flex; border-bottom: 1px solid #ddd; font-size: 14px; }
+  .cfg-tabs div { padding: 10px 18px; color: #555; }
+  .cfg-tabs .on { color: #111; border-bottom: 3px solid #4caf50; font-weight: 600; }
+  .cfg-row { padding: 18px 26px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid #f0f0f0; font-size: 15px; }
+  .cfg-row .lbl { width: 170px; color: #333; }
+  .slider { flex: 1; height: 8px; background: #ddd; border-radius: 4px; position: relative; }
+  .slider .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #4caf50; }
+  .slider .knob { position: absolute; top: -8px; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid #4caf50; }
+  .mb { width: 110px; border: 1px solid #ccc; border-radius: 4px; padding: 6px 10px; text-align: right; }
+
+  /* minecraft */
+  .mc { position: absolute; inset: 0; background-color: #3b2a1d;
+        background-image: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+          repeating-linear-gradient(0deg, #6b4a2f 0 8px, #5a3d26 8px 16px, #4a321f 16px 24px),
+          repeating-linear-gradient(90deg, rgba(0,0,0,.15) 0 8px, rgba(255,255,255,.04) 8px 16px); }
+  .mc-t { color: #fff; text-align: center; font: 700 22px "Segoe UI", sans-serif; text-shadow: 2px 2px 0 #3f3f3f; padding-top: 26px; }
+  .mc-list { position: absolute; left: 250px; right: 250px; top: 80px; bottom: 150px; background: rgba(0,0,0,.45); border-top: 2px solid #000; border-bottom: 2px solid #000; padding: 10px; }
+  .mc-srv { display: flex; gap: 14px; padding: 8px; border: 2px solid transparent; font-family: "Segoe UI", sans-serif; }
+  .mc-srv.sel { border-color: #fff; background: rgba(0,0,0,.4); }
+  .mc-srv .ic { width: 64px; height: 64px; flex: none; image-rendering: pixelated; background: #7ed957; box-shadow: inset 0 -40px 0 #8b5a2b; }
+  .mc-srv .nm { color: #fff; font-size: 17px; text-shadow: 2px 2px 0 #3f3f3f; }
+  .mc-srv .md { color: #aaa; font-size: 15px; text-shadow: 2px 2px 0 #222; margin-top: 4px; }
+  .mc-srv .pg { margin-left: auto; color: #aaa; font-size: 14px; text-shadow: 2px 2px 0 #222; }
+  .mc-btns { position: absolute; left: 250px; right: 250px; bottom: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mc-b { background: #6f6f6f; border: 2px solid #000; box-shadow: inset 2px 2px 0 #a8a8a8, inset -2px -2px 0 #555; color: #fff; text-align: center; padding: 9px 0; font: 600 16px "Segoe UI", sans-serif; text-shadow: 2px 2px 0 #3f3f3f; }
+  .mc-world { position: absolute; inset: 0; background: linear-gradient(#78a7ff 0%, #a9c9ff 50%, #5d9b3b 50.1%, #4a7f2e 100%); }
+  .mc-chat { position: absolute; left: 10px; bottom: 60px; width: 640px; font: 600 17px "Segoe UI", sans-serif; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; }
+  .mc-chat div { background: rgba(0,0,0,.5); padding: 3px 8px; }
+  .mc-input { position: absolute; left: 6px; right: 6px; bottom: 10px; height: 36px; background: rgba(0,0,0,.6); color: #fff; font: 600 18px "Segoe UI", sans-serif; padding: 6px 10px; text-shadow: 2px 2px 0 #3f3f3f; }
+
+  .navegador .barra { height: 44px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #ddd; }
+  .navegador .url { flex: 1; background: #f1f3f4; border-radius: 16px; padding: 6px 16px; font-size: 14px; color: #333; }
+  .pagina { background: #14161a; color: #e8e6e3; height: calc(100% - 38px - 44px); padding: 34px 60px; font-family: system-ui, "Segoe UI", sans-serif; }
+  .pagina h1 { color: #5fbf4a; font-size: 40px; }
+  .pagina .bt { display: inline-block; background: #5fbf4a; color: #0d1a09; font-weight: 700; font-size: 20px; padding: 16px 28px; border-radius: 8px; margin-top: 26px; }
+  .dl { position: absolute; right: 20px; top: 92px; width: 360px; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 14px 16px; font-size: 14px; z-index: 5; }
+  .dl .row { display: flex; align-items: center; gap: 12px; }
+  .dl small { color: #666; display: block; }
+
+  .ss { position: absolute; left: 290px; top: 110px; width: 620px; height: 470px; background: #0063b1; color: #fff; padding: 40px 44px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .ss h2 { font-weight: 300; font-size: 34px; line-height: 1.15; margin-bottom: 22px; }
+  .ss p { font-size: 15px; line-height: 1.5; margin-bottom: 14px; }
+  .ss .lk { text-decoration: underline; font-weight: 600; display: inline-block; }
+  .ss .bts { position: absolute; right: 44px; bottom: 34px; display: flex; gap: 10px; }
+  .ss .b { border: 2px solid #fff; padding: 7px 26px; font-size: 15px; }
+  .ss .b.sol { background: transparent; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- 1. baixar -->
+<section class="cena" id="s1">
+  <div class="win navegador" style="left:60px; top:40px; width:1080px; height:640px;">
+    <div class="titlebar"><div class="t">Servidor dos Amigões — Modpack</div><div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+    <div class="barra"><span>←</span><span>→</span><span>⟳</span><div class="url">duartejj.github.io/servidor-dos-amigoes</div></div>
+    <div class="pagina">
+      <h1>Servidor dos Amigões</h1>
+      <p style="color:#e3b341; font-size:18px; margin-top:6px">Modpack oficial do servidor</p>
+      <div class="bt alvo" style="margin-top:60px">⬇ Baixar instalador</div>
+    </div>
+  </div>
+  <div class="dl"><div class="row"><span class="ico zip"></span><div><b>Instalador-Servidor-dos-Amigoes.zip</b><small>158 KB • Concluído</small></div></div></div>
+  <svg class="cursor" style="left:300px; top:356px"><use href="#cur"/></svg>
+  <div class="balao seta-baixo" style="left:190px; top:250px">Clique em "Baixar instalador"</div>
+</section>
+
+<!-- 2. extrair: menu -->
+<section class="cena" id="s2">
+  <div class="win" style="left:60px; top:40px; width:1080px; height:640px;">
+    <div class="titlebar"><div class="t">📥 Downloads</div><div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+    <div class="exp-bar"><span>←</span><span>→</span><span>↑</span><div class="addr">Este Computador › Downloads</div></div>
+    <div class="exp-body">
+      <div class="side"><div>🏠 Início</div><div>🖥️ Área de Trabalho</div><div class="sel">📥 Downloads</div><div>📄 Documentos</div><div>🖼️ Imagens</div></div>
+      <div class="files">
+        <div class="fh"><span>Nome</span><span>Data de modificação</span><span>Tipo</span><span>Tamanho</span></div>
+        <div class="f sel"><span class="n"><span class="ico zip"></span>Instalador-Servidor-dos-Amigoes.zip</span><span>hoje</span><span>Pasta compactada</span><span>158 KB</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="menu" style="left:400px; top:200px;">
+    <div>Abrir</div>
+    <div class="hl alvo">Extrair Tudo...</div>
+    <hr>
+    <div>Compartilhar</div><div>Copiar como caminho</div><div>Propriedades</div>
+  </div>
+  <svg class="cursor" style="left:520px; top:252px"><use href="#cur"/></svg>
+  <div class="balao seta-esq" style="left:730px; top:232px">Botão direito no arquivo → "Extrair Tudo..."</div>
+</section>
+
+<!-- 3. extrair: dialogo -->
+<section class="cena" id="s3">
+  <div class="win" style="left:250px; top:110px; width:700px; height:470px; background:#fff">
+    <div class="titlebar" style="background:#fff"><div class="t">Extrair Pastas Compactadas (zipadas)</div><div class="ctl"><span>✕</span></div></div>
+    <div style="padding:26px 34px; font-size:15px">
+      <p style="font-size:20px; color:#1a4d8f; margin-bottom:24px">Selecione um Destino e Extraia Arquivos</p>
+      <p style="margin-bottom:8px">Os arquivos serão extraídos para esta pasta:</p>
+      <div style="display:flex; gap:10px"><div style="flex:1; border:1px solid #aaa; padding:7px 10px">C:\Users\Você\Downloads\Instalador-Servidor-dos-Amigoes</div><span class="btn-w">Procurar...</span></div>
+      <p style="margin-top:18px">☑ Mostrar arquivos extraídos ao concluir</p>
+    </div>
+    <div style="position:absolute; right:30px; bottom:26px; display:flex; gap:10px"><span class="btn-w pri alvo">Extrair</span><span class="btn-w">Cancelar</span></div>
+  </div>
+  <svg class="cursor" style="left:810px; top:532px"><use href="#cur"/></svg>
+  <div class="balao seta-baixo" style="left:700px; top:430px">Clique em "Extrair"</div>
+</section>
+
+<!-- 4. pasta extraida -->
+<section class="cena" id="s4">
+  <div class="win" style="left:60px; top:40px; width:1080px; height:640px;">
+    <div class="titlebar"><div class="t">📁 Instalador-Servidor-dos-Amigoes</div><div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+    <div class="exp-bar"><span>←</span><span>→</span><span>↑</span><div class="addr">Downloads › Instalador-Servidor-dos-Amigoes › Instalador-Servidor-dos-Amigoes</div></div>
+    <div class="exp-body">
+      <div class="side"><div>🏠 Início</div><div>🖥️ Área de Trabalho</div><div class="sel">📥 Downloads</div><div>📄 Documentos</div></div>
+      <div class="files">
+        <div class="fh"><span>Nome</span><span>Data de modificação</span><span>Tipo</span><span>Tamanho</span></div>
+        <div class="f"><span class="n"><span class="ico pasta"></span>config</span><span>hoje</span><span>Pasta de arquivos</span><span></span></div>
+        <div class="f"><span class="n"><span class="ico pasta"></span>versions</span><span>hoje</span><span>Pasta de arquivos</span><span></span></div>
+        <div class="f sel"><span class="n alvo" style="padding:2px 6px"><span class="ico bat">C:\</span><b>INSTALAR</b></span><span>hoje</span><span>Arquivo em lotes do Windows</span><span>1 KB</span></div>
+        <div class="f"><span class="n"><span class="ico doc"></span>instalar</span><span>hoje</span><span>Script do Windows PowerShell</span><span>12 KB</span></div>
+        <div class="f"><span class="n"><span class="ico doc"></span>modpack</span><span>hoje</span><span>Arquivo JSON</span><span>30 KB</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="cursor" style="left:345px; top:226px"><use href="#cur"/></svg>
+  <div class="balao seta-esq" style="left:440px; top:200px">Dois cliques em INSTALAR</div>
+</section>
+
+<!-- 5. smartscreen 1 -->
+<section class="cena" id="s5">
+  <div class="ss">
+    <h2>O Windows protegeu o computador</h2>
+    <p>O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido. A execução desse aplicativo pode colocar seu computador em risco.</p>
+    <p class="lk alvo">Mais informações</p>
+    <div class="bts"><span class="b">Não executar</span></div>
+  </div>
+  <svg class="cursor" style="left:400px; top:330px"><use href="#cur"/></svg>
+  <div class="balao seta-esq" style="left:520px; top:300px">Se aparecer isso, clique em "Mais informações"</div>
+</section>
+
+<!-- 6. smartscreen 2 -->
+<section class="cena" id="s6">
+  <div class="ss">
+    <h2>O Windows protegeu o computador</h2>
+    <p>O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido. A execução desse aplicativo pode colocar seu computador em risco.</p>
+    <p>Aplicativo: INSTALAR.bat<br>Fornecedor: Fornecedor desconhecido</p>
+    <div class="bts"><span class="b alvo">Executar assim mesmo</span><span class="b">Não executar</span></div>
+  </div>
+  <svg class="cursor" style="left:640px; top:540px"><use href="#cur"/></svg>
+  <div class="balao seta-baixo" style="left:520px; top:440px">Depois em "Executar assim mesmo"</div>
+</section>
+
+<!-- 7. console: confirmar -->
+<section class="cena" id="s7">
+  <div class="win dark" style="left:110px; top:50px; width:980px; height:620px;">
+    <div class="titlebar"><div class="t">Instalador - Servidor dos Amigoes</div><div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="console"><span class="c-g">=====================================================
+   Servidor dos Amigões - instalador do modpack v1.0.0
+   Minecraft 1.21.1 + Fabric 0.20.1 - 92 mods
+=====================================================</span>
+
+Pasta do Minecraft: C:\Users\Você\AppData\Roaming\.minecraft
+
+O instalador vai:
+  1. Instalar o Fabric
+  2. Guardar seus mods atuais em uma pasta de backup
+  3. Baixar os mods do modpack (direto do CurseForge)
+  4. Copiar as configs do modpack
+  5. Deixar o jogo em portugues e ajustar as teclas
+  6. Adicionar o servidor amigoes.jogar.io na lista de multiplayer
+  7. Criar o perfil no launcher oficial (se voce usar)
+
+<span class="c-y">FECHE o Minecraft e o launcher antes de continuar!</span>
+
+Continuar? (S/N): <span class="alvo" style="color:#fff; padding:0 4px">S</span>█</div>
+  </div>
+  <div class="balao seta-esq" style="left:420px; top:580px">Digite S e aperte Enter</div>
+</section>
+
+<!-- 8. console: pronto -->
+<section class="cena" id="s8">
+  <div class="win dark" style="left:110px; top:50px; width:980px; height:620px;">
+    <div class="titlebar"><div class="t">Instalador - Servidor dos Amigoes</div><div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="console"><span class="c-c">[3/7] Baixando 92 mods...</span>
+<span class="c-gr">      [90/92] waystones-fabric-1.21.1-21.1.48.jar
+      [91/92] xaerominimap-fabric-1.21.1-26.6.0.jar
+      [92/92] YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar</span>
+<span class="c-g">      Todos os mods baixados e conferidos.</span>
+<span class="c-c">[4/7] Copiando configs...</span>
+<span class="c-g">      OK</span>
+<span class="c-c">[5/7] Idioma portugues e teclas...</span>
+<span class="c-g">      OK</span>
+<span class="c-c">[6/7] Adicionando servidor na lista de multiplayer...</span>
+<span class="c-g">      Servidor adicionado no topo da lista.</span>
+<span class="c-c">[7/7] Perfil no launcher oficial...</span>
+<span class="c-g">      Launcher oficial nao encontrado, pulando (normal no TLauncher).</span>
+
+<span class="c-g alvo" style="display:inline-block; padding:2px 6px">=====================================================
+   PRONTO! Modpack instalado.
+=====================================================</span>
+
+Pressione qualquer tecla para continuar. . .</div>
+  </div>
+  <div class="balao seta-esq" style="left:640px; top:452px">Espere aparecer PRONTO! (leva 1 ou 2 minutos)</div>
+</section>
+
+<!-- 9. tlauncher: memoria -->
+<section class="cena" id="s10">
+  <div class="tl"></div>
+  <div class="cfg">
+    <div class="cfg-h">Configurações</div>
+    <div class="cfg-tabs"><div class="on">Minecraft</div><div>Launcher</div></div>
+    <div class="cfg-row"><span class="lbl">Pasta do jogo</span><div class="mb" style="flex:1; text-align:left; color:#666">C:\Users\Você\AppData\Roaming\.minecraft</div></div>
+    <div class="cfg-row"><span class="lbl">Resolução</span><div class="mb">925</div>×<div class="mb">530</div></div>
+    <div class="cfg-row alvo" style="margin:8px 14px; border-radius:6px"><span class="lbl"><b>Memória (RAM)</b></span>
+      <div class="slider"><div class="fill" style="width:62%"></div><div class="knob" style="left:calc(62% - 12px)"></div></div>
+      <div class="mb"><b>6144</b> MB</div></div>
+    <div class="cfg-row"><span class="lbl">Argumentos Java</span><div class="mb" style="flex:1"></div></div>
+    <div style="position:absolute; right:26px; bottom:22px"><span class="btn-w pri" style="background:#4caf50; border-color:#4caf50">Salvar</span></div>
+  </div>
+  <div class="balao seta-cima" style="left:430px; top:400px">Coloque pelo menos 6144 MB (6 GB) e salve</div>
+</section>
+
+<!-- 10. tlauncher: versao -->
+<section class="cena" id="s9">
+  <div class="tl"></div>
+  <div class="tl-bar">
+    <div class="tl-field" style="width:230px; color:#666">Seu nick</div>
+    <div class="tl-field alvo" style="width:330px; justify-content:space-between"><b>fabric-loader-0.20.1-1.21.1</b><span>▾</span></div>
+    <div class="tl-gear">⚙</div>
+    <div style="flex:1"></div>
+    <div class="tl-play">Entrar no jogo</div>
+  </div>
+  <div class="drop" style="left:274px; bottom:104px">
+    <div>Release 1.21.11</div>
+    <div>Release 1.21.1</div>
+    <div class="hl">fabric-loader-0.20.1-1.21.1</div>
+    <div>ForgeOptiFine 1.20.1</div>
+  </div>
+  <svg class="cursor" style="left:470px; top:560px"><use href="#cur"/></svg>
+  <div class="balao seta-baixo" style="left:274px; top:400px">Escolha a versão fabric-loader-0.20.1-1.21.1</div>
+  <div class="balao" style="left:640px; top:540px; font-size:16px">⚙ = configurações (memória)</div>
+</section>
+
+<!-- 11. multiplayer -->
+<section class="cena" id="s11">
+  <div class="mc">
+    <div class="mc-t">Jogar Multijogador</div>
+    <div class="mc-list">
+      <div class="mc-srv sel alvo">
+        <div class="ic"></div>
+        <div><div class="nm">Servidor dos Amigões</div><div class="md" style="color:#55aa55">Servidor dos Amigões</div></div>
+        <div class="pg">3/16 ▮▮▮▮</div>
+      </div>
+      <div class="mc-srv">
+        <div class="ic" style="background:#888; box-shadow:none"></div>
+        <div><div class="nm">Outro servidor que você já tinha</div><div class="md">Seus servidores antigos continuam aqui</div></div>
+      </div>
+    </div>
+    <div class="mc-btns">
+      <div class="mc-b alvo">Entrar no servidor</div><div class="mc-b">Conexão direta</div><div class="mc-b">Adicionar servidor</div>
+    </div>
+  </div>
+  <div class="balao seta-baixo" style="left:250px; top:500px">Multijogador → Servidor dos Amigões → Entrar</div>
+</section>
+
+<!-- 12. register -->
+<section class="cena" id="s12">
+  <div class="mc-world"></div>
+
+  <div class="mc-input alvo">/register minhasenha123 minhasenha123</div>
+  <div class="balao seta-baixo" style="left:40px; top:470px">Na 1ª vez: /register senha senha · nas próximas: /login senha</div>
+</section>
+
+<script>
+  var s = (location.hash || '#s1').slice(1);
+  document.getElementById(s).classList.add('on');
+</script>
+</body>
+</html>

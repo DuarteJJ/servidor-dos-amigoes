@@ -4,45 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Servidor dos Amigões — Modpack</title>
-<meta name="description" content="Instalação do modpack do Servidor dos Amigões: Minecraft 1.21.1 com Fabric.">
+<meta name="description" content="Como instalar o modpack do Servidor dos Amigões: Minecraft 1.21.1 com Fabric.">
 <style>
   :root {
     --bg: #14161a; --card: #1d2026; --line: #2c3038; --text: #e8e6e3; --muted: #9aa0a8;
-    --green: #5fbf4a; --green-dark: #3f8f2f; --gold: #e3b341;
+    --green: #5fbf4a; --gold: #e3b341;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 20px 80px; }
   h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 4px; color: var(--green); letter-spacing: -0.02em; }
-  h2 { font-size: 1.35rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-  h3 { font-size: 1.05rem; margin: 0 0 8px; }
-  p { margin: 0 0 12px; }
-  .sub { color: var(--gold); font-size: 1.1rem; margin-bottom: 24px; }
+  h2 { font-size: 1.5rem; margin: 64px 0 8px; }
+  .sub { color: var(--gold); font-size: 1.15rem; margin: 0 0 24px; }
   .muted { color: var(--muted); }
-  .ip { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
-  .ip code { font-size: 1.25rem; color: var(--text); background: none; padding: 0; }
-  .ip .lbl { color: var(--muted); }
-  button, .btn { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 10px 18px; text-decoration: none; display: inline-block; font-weight: 600; }
-  .btn-main { background: var(--green); color: #0d1a09; font-size: 1.1rem; padding: 14px 24px; }
-  .btn-main:hover { background: #72d35c; }
-  .btn-sec { background: var(--card); color: var(--text); border: 1px solid var(--line); }
-  .btn-sec:hover { border-color: var(--green); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .card.destaque { border-color: var(--green-dark); }
-  ol { padding-left: 22px; margin: 0; }
-  ol li { margin-bottom: 6px; }
-  code { background: #2a2e36; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
-  kbd { background: #2a2e36; border: 1px solid #3a3f48; border-bottom-width: 3px; border-radius: 5px; padding: 1px 8px; font-family: inherit; font-size: 0.92em; }
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { margin: 10px 0 0; }
   .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
   .tag { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 0.9rem; color: var(--muted); }
-  footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; }
+  .topo { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
+  .ip { flex: 1 1 300px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .ip code { font-size: 1.25rem; }
+  .ip .lbl { color: var(--muted); }
+  button, .btn { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 10px 18px; text-decoration: none; display: inline-flex; align-items: center; font-weight: 700; }
+  .btn-main { background: var(--green); color: #0d1a09; font-size: 1.15rem; padding: 16px 28px; }
+  .btn-main:hover { background: #72d35c; }
+  .btn-sec { background: #2a2e36; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
+  .btn-sec:hover { border-color: var(--green); }
+  code { background: #2a2e36; padding: 2px 7px; border-radius: 4px; font-size: 0.92em; }
+  .passo { margin-top: 40px; }
+  .passo-h { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
+  .num { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: #0d1a09; font-weight: 800; display: grid; place-items: center; font-size: 1.1rem; transform: translateY(6px); }
+  .passo-h h3 { margin: 0; font-size: 1.2rem; }
+  .passo-h p { margin: 4px 0 0; color: var(--muted); }
+  .passo img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+  .aviso { background: #2b2412; border: 1px solid #5a4a1c; border-radius: 12px; padding: 14px 18px; margin-top: 16px; }
+  .aviso b { color: var(--gold); }
+  footer { margin-top: 64px; color: var(--muted); font-size: 0.9rem; }
 </style>
 </head>
 <body>
@@ -51,116 +46,85 @@
   <p class="sub">Modpack oficial do servidor</p>
   <div class="tags">
     <span class="tag">Minecraft 1.21.1</span>
-    <span class="tag">Fabric 0.20.1</span>
+    <span class="tag">Fabric</span>
     <span class="tag">92 mods</span>
     <span class="tag">Voice chat</span>
+    <span class="tag">TLauncher e launcher oficial</span>
   </div>
 
-  <div class="ip">
-    <span class="lbl">IP do servidor:</span>
-    <code id="ip">amigoes.jogar.io</code>
-    <button class="btn-sec" id="copiar" type="button">Copiar</button>
-  </div>
-
-  <h2>1. Baixe o instalador do seu launcher</h2>
-  <div class="grid">
-    <div class="card destaque">
-      <h3>TLauncher ou launcher oficial</h3>
-      <p class="muted">A maioria vai usar este.</p>
-      <a class="btn btn-main" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Instalador-Servidor-dos-Amigoes.zip">Baixar instalador</a>
-    </div>
-    <div class="card">
-      <h3>CurseForge, Prism ou MultiMC</h3>
-      <p class="muted">Importa como modpack dentro do app.</p>
-      <a class="btn btn-sec" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Servidor-dos-Amigoes-CurseForge.zip">Baixar pacote</a>
+  <div class="topo">
+    <a class="btn btn-main" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Instalador-Servidor-dos-Amigoes.zip">⬇ Baixar instalador</a>
+    <div class="ip">
+      <span class="lbl">IP:</span>
+      <code id="ip">amigoes.jogar.io</code>
+      <button class="btn-sec" id="copiar" type="button">Copiar</button>
     </div>
   </div>
 
-  <h2>2. Instale</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>TLauncher / launcher oficial</h3>
-      <ol>
-        <li>Feche o Minecraft e o launcher.</li>
-        <li>Clique com o botão direito no <code>.zip</code> → <b>Extrair tudo</b>.</li>
-        <li>Abra a pasta e dê dois cliques em <code>INSTALAR.bat</code>.</li>
-        <li>Se aparecer <i>"O Windows protegeu seu computador"</i>: <b>Mais informações</b> → <b>Executar assim mesmo</b>.</li>
-        <li>Digite <code>S</code> e aperte Enter. Ele baixa tudo sozinho.</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3>CurseForge</h3>
-      <ol>
-        <li><b>Create Custom Profile</b> → <b>Import</b>.</li>
-        <li>Escolha o <code>.zip</code> baixado.</li>
-      </ol>
-      <h3 style="margin-top:16px">Prism / MultiMC</h3>
-      <ol>
-        <li><b>Adicionar instância</b> → <b>Importar</b>.</li>
-        <li>Escolha o <code>.zip</code> baixado.</li>
-      </ol>
-    </div>
-  </div>
+  <h2>Como instalar</h2>
+  <p class="muted">Leva uns 5 minutos. Siga as imagens.</p>
 
-  <h2>3. Jogue</h2>
-  <div class="card">
-    <ol>
-      <li><b>TLauncher:</b> escolha a versão <code>fabric-loader-0.20.1-1.21.1</code> e, nas configurações, coloque <b>pelo menos 6 GB</b> de memória.</li>
-      <li><b>Launcher oficial:</b> escolha o perfil <b>Servidor dos Amigões</b>.</li>
-      <li>O servidor já aparece na aba <b>Multijogador</b>. É só entrar.</li>
-      <li>Na primeira vez, crie sua senha: <code>/register suasenha suasenha</code>. Nas próximas: <code>/login suasenha</code>.</li>
-    </ol>
-  </div>
+  <section class="passo">
+    <div class="passo-h"><span class="num">1</span><div><h3>Baixe o instalador</h3><p>Clique no botão verde lá em cima. O arquivo vai para a pasta Downloads.</p></div></div>
+    <img src="img/passo-1.png" alt="Botão Baixar instalador na página" loading="lazy" width="1200" height="720">
+  </section>
 
-  <h2>Teclas já configuradas</h2>
-  <div class="card">
-    <table>
-      <thead><tr><th>Tecla</th><th>Função</th></tr></thead>
-      <tbody>
-        <tr><td><kbd>V</kbd></td><td>Falar no voice chat (segure)</td></tr>
-        <tr><td><kbd>Ç</kbd></td><td>Menu do voice chat</td></tr>
-        <tr><td><kbd>I</kbd></td><td>Mutar microfone</td></tr>
-        <tr><td><kbd>.</kbd></td><td>Menu de schematics</td></tr>
-        <tr><td><kbd>,</kbd></td><td>Ferramenta de schematics</td></tr>
-        <tr><td><kbd>J</kbd></td><td>Aljava (Supplementaries)</td></tr>
-        <tr><td><kbd>M</kbd></td><td>Mapa-múndi</td></tr>
-        <tr><td><kbd>P</kbd></td><td>Novo waypoint no mapa</td></tr>
-        <tr><td><kbd>B</kbd></td><td>Abrir mochila</td></tr>
-        <tr><td><kbd>Z</kbd></td><td>Zoom</td></tr>
-      </tbody>
-    </table>
-    <p class="muted" style="margin-top:12px">Dá pra mudar em Opções → Controles. Se você já tinha mudado alguma dessas teclas, o instalador mantém a sua escolha.</p>
-  </div>
+  <section class="passo">
+    <div class="passo-h"><span class="num">2</span><div><h3>Extraia o arquivo</h3><p>Na pasta Downloads, clique com o <b>botão direito</b> no arquivo e escolha <b>Extrair Tudo...</b></p></div></div>
+    <img src="img/passo-2.png" alt="Menu do botão direito com a opção Extrair Tudo" loading="lazy" width="1200" height="720">
+  </section>
 
-  <h2>Comandos úteis</h2>
-  <div class="card">
-    <table>
-      <tbody>
-        <tr><td><code>/register senha senha</code></td><td>Cria sua senha (primeira vez)</td></tr>
-        <tr><td><code>/login senha</code></td><td>Entra na sua conta</td></tr>
-        <tr><td><code>/skin set mojang Nick</code></td><td>Usa a skin de uma conta original</td></tr>
-        <tr><td><code>/skin set web classic LINK</code></td><td>Usa uma skin de um link <code>.png</code> (<code>slim</code> para braço fino)</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <section class="passo">
+    <div class="passo-h"><span class="num">3</span><div><h3>Confirme</h3><p>Clique em <b>Extrair</b>. A pasta vai abrir sozinha.</p></div></div>
+    <img src="img/passo-3.png" alt="Janela de extração com o botão Extrair" loading="lazy" width="1200" height="720">
+  </section>
 
-  <h2>Problemas comuns</h2>
-  <details>
-    <summary>O jogo fecha ou trava ao abrir</summary>
-    <p>Quase sempre é memória. Coloque pelo menos 6 GB no launcher. Se o seu PC tiver só 8 GB de RAM, use 5 GB e feche o navegador.</p>
-  </details>
-  <details>
-    <summary>Perdi meus mods antigos?</summary>
-    <p>Não. Eles ficam em <code>%APPDATA%\.minecraft\mods_backup_(data)</code>. Para voltar, apague a pasta <code>mods</code> e renomeie o backup para <code>mods</code>.</p>
-  </details>
-  <details>
-    <summary>O modpack foi atualizado, o que eu faço?</summary>
-    <p>Baixe o instalador de novo e rode. Os mods que não mudaram não são baixados outra vez.</p>
-  </details>
-  <details>
-    <summary>Deu erro ao baixar os mods</summary>
-    <p>Verifique a internet e rode o instalador de novo. Se continuar, mande um print no grupo.</p>
-  </details>
+  <section class="passo">
+    <div class="passo-h"><span class="num">4</span><div><h3>Abra o instalador</h3><p>Feche o Minecraft e o launcher. Depois dê <b>dois cliques</b> em <b>INSTALAR</b>.</p></div></div>
+    <img src="img/passo-4.png" alt="Pasta extraída com o arquivo INSTALAR destacado" loading="lazy" width="1200" height="720">
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">5</span><div><h3>Se o Windows avisar, libere</h3><p>Pode aparecer uma tela azul. Isso é normal com arquivos baixados. Clique em <b>Mais informações</b>…</p></div></div>
+    <img src="img/passo-5.png" alt="Aviso do SmartScreen com o link Mais informações" loading="lazy" width="1200" height="720">
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">6</span><div><h3>…e em Executar assim mesmo</h3><p>Se a tela azul não apareceu, pule este passo.</p></div></div>
+    <img src="img/passo-6.png" alt="Aviso do SmartScreen com o botão Executar assim mesmo" loading="lazy" width="1200" height="720">
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">7</span><div><h3>Confirme a instalação</h3><p>Uma janela preta vai abrir. Digite <code>S</code> e aperte <b>Enter</b>.</p></div></div>
+    <img src="img/passo-7.png" alt="Janela do instalador perguntando Continuar S/N" loading="lazy" width="1200" height="720">
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">8</span><div><h3>Espere terminar</h3><p>Ele baixa os 92 mods sozinho. Quando aparecer <b>PRONTO!</b>, aperte qualquer tecla para fechar.</p></div></div>
+    <img src="img/passo-8.png" alt="Instalador mostrando PRONTO! Modpack instalado" loading="lazy" width="1200" height="720">
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">9</span><div><h3>No TLauncher, escolha a versão</h3><p>Abra o TLauncher e, na lista de versões, escolha <code>fabric-loader-0.20.1-1.21.1</code>.</p></div></div>
+    <img src="img/passo-9.png" alt="TLauncher com a versão fabric-loader-0.20.1-1.21.1 selecionada" loading="lazy" width="1200" height="720">
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">10</span><div><h3>Aumente a memória</h3><p>Clique na <b>engrenagem ⚙</b> e coloque a memória em <b>pelo menos 6144 MB</b> (6 GB). Salve e clique em <b>Entrar no jogo</b>.</p></div></div>
+    <img src="img/passo-10.png" alt="Configurações do TLauncher com a memória em 6144 MB" loading="lazy" width="1200" height="720">
+    <div class="aviso"><b>Usa o launcher oficial?</b> Pule os passos 9 e 10: só escolha o perfil <b>Servidor dos Amigões</b> ao lado do botão Jogar. A memória já vem configurada.</div>
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">11</span><div><h3>Entre no servidor</h3><p>O jogo já abre em português. Vá em <b>Multijogador</b>: o servidor já está no topo da lista.</p></div></div>
+    <img src="img/passo-11.png" alt="Lista de servidores com o Servidor dos Amigões no topo" loading="lazy" width="1200" height="720">
+  </section>
+
+  <section class="passo">
+    <div class="passo-h"><span class="num">12</span><div><h3>Crie sua senha</h3><p>Na primeira vez, aperte <code>T</code> e digite <code>/register suasenha suasenha</code>. Nas próximas vezes, use <code>/login suasenha</code>.</p></div></div>
+    <img src="img/passo-12.png" alt="Chat do jogo com o comando register" loading="lazy" width="1200" height="720">
+    <div class="aviso"><b>Importante:</b> crie a senha logo na primeira vez que entrar. Ela protege o seu nick: sem ela, outra pessoa poderia entrar com o seu nome.</div>
+  </section>
 
   <footer>Servidor dos Amigões · Os mods são baixados direto do CurseForge e pertencem aos seus autores.</footer>
 </main>
