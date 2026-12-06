@@ -22,48 +22,96 @@ if (-not (Test-Path $packFile)) {
 $pack = [IO.File]::ReadAllText($packFile, [Text.Encoding]::UTF8) | ConvertFrom-Json
 $VersionId = $pack.versionId
 
-Clear-Host
-$rosto = @'
-                                                         .
-                            ..::::-::                   ::
-                             .:::-==+=-.                ::
-                 ..:::::::::::::----==++=:              .:
-              ::---=====++++++++*********++=             :
-            .:-=+++++*******#############*++=:           .
-          .:-=+++*****##########%#%%%%%%%%%#+*=
-        .:--==+****##########%%%%%%%%%%%%%@@%*%+.
-       :---==++***###############%%%%%%%%%@@%##@#.
-   :------=+++*******##############%%%%%%%%@@%%@@#
-   -==----=++***********#########%%%%%%%%%%@@%%@@@=
-  .====--=+++*********########%%%%%%%%%%%%%%%####%#
-   ====--==+++******#######%%%%%%%%#******###*-:=+*.
-   -==----=+++*###*#########%%%#*++++***###%%%%-#@*:::
-   :-=---===++***++++=======++=-+++=====++++#%@*+@###*:
-    -=:------==+++**+==++:  -=:=%#*==--=+++**#%#+@%%**+
-    ::  -::--=+==++=-===++.-*##+*@%#########%%%*+@%%##=
-       :::---+=-===++*+==+:-*#%@**%@@%%%%%%###**%@%@##..
-      ::::===+++*####**+*+.-+##%@*+*####*****#%@@%%@%@+ .
-  ------:::**##**#######+::-=*%%%%%#*****##%@@@@@@%@@@@=
-  :--------=+########*+=----=*#%%%%%%#**#%%%@@@@@@@%@@@@-
-   :=--=-:-++=-====+++*+=--=+*#%%%%%%%#*++*##%%@@@@%@@@@@-
-    :-----:====+*#%%%%#+----=*##%%%%%%%%#*++*#%%%@@%@@@@@%
-      :---:--=+*######+=------=**##%%%%%%%%#++#%%%%%@@@@@@
-       :--::--=**####*++==----=+*#%%%%%%%%###*#%%%%%@@@@@@
-        .:::--++*####**++==++*#%%#######=+###*#%%%%%@@@@@@
-           :--+**#%%#**+++++=+++###@%%%*+#%%%#%%%%%%@@@@@@
-           .:-+***%%%##*+--=**##@@#%#+*#@@@%%%%%%%%%@@@@@@
-            :-=***#%@@%###***+***#**#%@@@@@%%%%%%%%%@@@@@@
-             --=****%%@%#******#####%%%%%@@%%@@@%%@#----==
-             :--+*#***%@#*******#####%%%%@%@@@@@%%@+---:::
-              :=-=*%#*+#%#*****#####%%%%%%@%@@@@%%%-:----:
-          :.   :--=*%%*+*###*#####%%%%%%%@@@@@%%%@*  .----
-     ..  .:::   :---+#%*=+*#########%%%%@@@@%%%%%@-    ::-
-      .:::::::    :--+*#*+==+**#####%%%%%%%%%%%%%+       :
-:      ::-::::      :-+***+====+**##**##**#%%%%%*-
-:::    .::--::.       :-=+*++====++++++**#%%%#*+==- -
+# ---------------------------------------------------------------- fogo (so enfeite)
+# Simulacao classica de fogo: o calor nasce na base, sobe e esfria aos poucos.
+$fogoCs = @'
+using System;
+using System.Text;
+using System.Threading;
+using System.Runtime.InteropServices;
+public static class Fogo {
+    [DllImport("kernel32.dll")] static extern IntPtr GetStdHandle(int n);
+    [DllImport("kernel32.dll")] static extern bool GetConsoleMode(IntPtr h, out uint m);
+    [DllImport("kernel32.dll")] static extern bool SetConsoleMode(IntPtr h, uint m);
+    static readonly string Rampa = " .,:;-=+*#%@";
+    static readonly int[] Cor = { 16, 52, 88, 124, 160, 196, 202, 208, 214, 220, 226, 228, 229, 230, 231 };
+    const int Max = 40;
+    public static bool Cores() {
+        IntPtr h = GetStdHandle(-11); uint m;
+        if (!GetConsoleMode(h, out m)) return false;
+        return SetConsoleMode(h, m | 0x0004);
+    }
+    public static void Rodar(int ms, string texto) {
+        int w = Math.Min(Console.WindowWidth - 1, 140), hh = 13;
+        if (w < 30) return;
+        Random r = new Random();
+        int[,] q = new int[hh + 1, w];
+        double[] bx = new double[40], by = new double[40], bv = new double[40];
+        for (int i = 0; i < bx.Length; i++) { bx[i] = -1; }
+        for (int i = 0; i < hh; i++) Console.WriteLine();
+        int topo = Console.CursorTop - hh;
+        Console.Write("\x1b[?25l");
+        DateTime fim = DateTime.Now.AddMilliseconds(ms);
+        int quadro = 0;
+        StringBuilder sb = new StringBuilder();
+        while (DateTime.Now < fim) {
+            // combustivel na base, com falhas para tremular
+            double rampaIni = Math.Min(1.0, quadro / 12.0);
+            for (int x = 0; x < w; x++) q[hh, x] = (int)((r.Next(10) < 8 ? Max - r.Next(6) : r.Next(Max / 2)) * rampaIni);
+            // o calor sobe, espalha para os lados e esfria
+            for (int y = 0; y < hh; y++) {
+                for (int x = 0; x < w; x++) {
+                    int sx = Math.Min(w - 1, Math.Max(0, x + r.Next(3) - 1));
+                    int v = q[y + 1, sx] - r.Next(7) - (r.Next(4) == 0 ? 2 : 0);
+                    q[y, x] = v < 0 ? 0 : v;
+                }
+            }
+            // brasas que sobem soltas
+            for (int i = 0; i < bx.Length; i++) {
+                if (bx[i] < 0) { if (r.Next(8) == 0) { bx[i] = r.Next(w); by[i] = hh - 1; bv[i] = 0.3 + r.NextDouble() * 0.6; } continue; }
+                by[i] -= bv[i]; bx[i] += r.NextDouble() - 0.5;
+                if (by[i] < 0 || bx[i] < 0 || bx[i] >= w) bx[i] = -1;
+            }
+            sb.Length = 0;
+            int ultima = -1;
+            for (int y = 0; y < hh; y++) {
+                sb.Append("\x1b[").Append(topo + y + 1).Append(";1H");
+                int tx = -1;
+                if (texto != null && y == hh / 2) tx = (w - texto.Length) / 2;
+                for (int x = 0; x < w; x++) {
+                    if (tx >= 0 && x >= tx && x < tx + texto.Length) {
+                        sb.Append("\x1b[1;38;5;231m").Append(texto[x - tx]).Append("\x1b[22m"); ultima = -1; continue;
+                    }
+                    bool brasa = false;
+                    for (int i = 0; i < bx.Length; i++) if (bx[i] >= 0 && (int)bx[i] == x && (int)by[i] == y) { brasa = true; break; }
+                    int v = q[y, x];
+                    if (brasa && v < Max / 3) {
+                        sb.Append("\x1b[38;5;214m").Append(r.Next(2) == 0 ? '\'' : '.'); ultima = -1; continue;
+                    }
+                    int ci = v * (Cor.Length - 1) / Max;
+                    if (ci != ultima) { sb.Append("\x1b[38;5;").Append(Cor[ci]).Append('m'); ultima = ci; }
+                    sb.Append(Rampa[v * (Rampa.Length - 1) / Max]);
+                }
+            }
+            sb.Append("\x1b[0m");
+            Console.Write(sb.ToString());
+            quadro++;
+            Thread.Sleep(33);
+        }
+        Console.Write("\x1b[0m\x1b[" + (topo + hh + 1) + ";1H\x1b[?25h");
+    }
+}
 '@
-Write-Host $rosto -ForegroundColor Yellow
-Write-Host ''
+function MostrarFogo($ms, $texto) {
+    try {
+        if ([Console]::IsOutputRedirected) { return }
+        if (-not ('Fogo' -as [type])) { Add-Type -TypeDefinition $fogoCs -ErrorAction Stop }
+        if ([Fogo]::Cores()) { [Fogo]::Rodar($ms, $texto) }
+    } catch { }
+}
+
+Clear-Host
+MostrarFogo 3000 ' SERVIDOR DOS AMIGOES '
 Escrever '=====================================================' Green
 Escrever "   $($pack.nome) - instalador do modpack v$($pack.versao)" Green
 Escrever "   Minecraft $($pack.minecraft) + Fabric $($pack.fabricLoader) - $($pack.mods.Count) mods" Green
@@ -364,6 +412,7 @@ if (Test-Path $tlProps) {
 }
 
 Escrever ''
+MostrarFogo 3000 ' PRONTO! BOA JOGATINA '
 Escrever '=====================================================' Green
 Escrever '   PRONTO! Modpack instalado.' Green
 Escrever '=====================================================' Green
