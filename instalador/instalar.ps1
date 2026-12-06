@@ -1,0 +1,231 @@
+# Instalador do modpack do Servidor dos Amigoes
+# Funciona com TLauncher e com o launcher oficial do Minecraft.
+# Os mods sao baixados direto do CurseForge e conferidos por SHA-256.
+
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$src   = $PSScriptRoot
+$mc    = Join-Path $env:APPDATA '.minecraft'
+$stamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
+$utf8  = New-Object Text.UTF8Encoding($false)
+
+function Escrever($txt, $cor = 'White') { Write-Host $txt -ForegroundColor $cor }
+function Sair($cod) { exit $cod }
+
+$packFile = Join-Path $src 'modpack.json'
+if (-not (Test-Path $packFile)) {
+    Escrever 'ERRO: arquivo modpack.json nao encontrado.' Red
+    Escrever 'Extraia o .zip inteiro antes de rodar o instalador.' Yellow
+    Sair 1
+}
+$pack = [IO.File]::ReadAllText($packFile, [Text.Encoding]::UTF8) | ConvertFrom-Json
+$VersionId = $pack.versionId
+
+Clear-Host
+Escrever '=====================================================' Green
+Escrever "   $($pack.nome) - instalador do modpack v$($pack.versao)" Green
+Escrever "   Minecraft $($pack.minecraft) + Fabric $($pack.fabricLoader) - $($pack.mods.Count) mods" Green
+Escrever '=====================================================' Green
+Escrever ''
+Escrever "Pasta do Minecraft: $mc"
+Escrever ''
+Escrever 'O instalador vai:'
+Escrever '  1. Instalar o Fabric'
+Escrever '  2. Guardar seus mods atuais em uma pasta de backup'
+Escrever '  3. Baixar os mods do modpack (direto do CurseForge)'
+Escrever '  4. Copiar as configs do modpack'
+Escrever '  5. Deixar o jogo em portugues e ajustar as teclas'
+Escrever "  6. Adicionar o servidor $($pack.servidor.ip) na lista de multiplayer"
+Escrever '  7. Criar o perfil no launcher oficial (se voce usar)'
+Escrever ''
+Escrever 'FECHE o Minecraft e o launcher antes de continuar!' Yellow
+Escrever ''
+$r = Read-Host 'Continuar? (S/N)'
+if ($r -notmatch '^[sSyY]') { Escrever 'Cancelado.'; Sair 0 }
+Escrever ''
+
+New-Item -ItemType Directory -Force $mc | Out-Null
+
+# ---------------------------------------------------------------- 1. Fabric
+Escrever '[1/7] Instalando Fabric...' Cyan
+$verDst = Join-Path $mc "versions\$VersionId"
+New-Item -ItemType Directory -Force $verDst | Out-Null
+Copy-Item (Join-Path $src "versions\$VersionId\$VersionId.json") $verDst -Force
+$jar = Join-Path $verDst "$VersionId.jar"
+if (-not (Test-Path $jar)) { New-Item -ItemType File $jar | Out-Null }
+Escrever '      OK' Green
+
+# ---------------------------------------------------------------- 2. Backup
+Escrever '[2/7] Fazendo backup dos mods atuais...' Cyan
+$modsDst = Join-Path $mc 'mods'
+$bk = $null
+if ((Test-Path $modsDst) -and (Get-ChildItem $modsDst -Force | Select-Object -First 1)) {
+    $bk = Join-Path $mc "mods_backup_$stamp"
+    Rename-Item $modsDst $bk
+    Escrever "      Mods antigos guardados em: $bk" Green
+} else {
+    Escrever '      Nenhum mod antigo encontrado.' Green
+}
+New-Item -ItemType Directory -Force $modsDst | Out-Null
+
+# ---------------------------------------------------------------- 3. Mods
+Escrever "[3/7] Baixando $($pack.mods.Count) mods..." Cyan
+function Hash($p) { (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() }
+$wc = New-Object Net.WebClient
+$wc.Headers.Add('User-Agent', 'amigoes-modpack-installer/1.0')
+$falhas = @()
+$i = 0
+foreach ($m in $pack.mods) {
+    $i++
+    $dst = Join-Path $modsDst $m.arquivo
+    # reaproveita o mod se ja existia igual no backup (reinstalacao/atualizacao)
+    if ($bk) {
+        $old = Join-Path $bk $m.arquivo
+        if ((Test-Path $old) -and ((Hash $old) -eq $m.sha256)) {
+            Copy-Item $old $dst
+            Escrever ("      [{0,2}/{1}] {2} (ja tinha)" -f $i, $pack.mods.Count, $m.arquivo) DarkGray
+            continue
+        }
+    }
+    $ok = $false
+    for ($t = 1; $t -le 3 -and -not $ok; $t++) {
+        try {
+            $wc.DownloadFile($m.url, $dst)
+            if ((Hash $dst) -eq $m.sha256) { $ok = $true } else { Remove-Item $dst -Force }
+        } catch { Start-Sleep -Seconds 2 }
+    }
+    if ($ok) {
+        Escrever ("      [{0,2}/{1}] {2}" -f $i, $pack.mods.Count, $m.arquivo)
+    } else {
+        Escrever ("      [{0,2}/{1}] {2} FALHOU" -f $i, $pack.mods.Count, $m.arquivo) Red
+        $falhas += $m.arquivo
+    }
+}
+if ($falhas.Count -gt 0) {
+    Escrever ''
+    Escrever "ERRO: $($falhas.Count) mod(s) nao baixaram. Verifique sua internet e rode o instalador de novo." Red
+    Escrever 'Mods que falharam:' Red
+    $falhas | ForEach-Object { Escrever "   $_" Red }
+    Sair 1
+}
+Escrever '      Todos os mods baixados e conferidos.' Green
+
+# ---------------------------------------------------------------- 4. Configs
+Escrever '[4/7] Copiando configs...' Cyan
+$cfgDst = Join-Path $mc 'config'
+if (Test-Path $cfgDst) { Copy-Item $cfgDst (Join-Path $mc "config_backup_$stamp") -Recurse }
+New-Item -ItemType Directory -Force $cfgDst | Out-Null
+Copy-Item (Join-Path $src 'config\*') $cfgDst -Recurse -Force
+Escrever '      OK' Green
+
+# ---------------------------------------------------------------- 5. Idioma e teclas
+Escrever '[5/7] Idioma portugues e teclas...' Cyan
+$opt = Join-Path $mc 'options.txt'
+$linhas = New-Object System.Collections.ArrayList
+if (Test-Path $opt) {
+    Copy-Item $opt (Join-Path $mc "options_backup_$stamp.txt")
+    [void]$linhas.AddRange([string[]][IO.File]::ReadAllLines($opt, [Text.Encoding]::UTF8))
+}
+function Definir($chave, $valor, $seAtual) {
+    for ($k = 0; $k -lt $linhas.Count; $k++) {
+        if ($linhas[$k].StartsWith("$chave`:")) {
+            $atual = $linhas[$k].Substring($chave.Length + 1)
+            if ($null -eq $seAtual -or $seAtual -contains $atual) { $linhas[$k] = "$chave`:$valor" }
+            return
+        }
+    }
+    [void]$linhas.Add("$chave`:$valor")
+}
+Definir 'lang' $pack.idioma $null
+foreach ($t in $pack.teclas) { Definir $t.chave $t.valor @($t.seAtual) }
+[IO.File]::WriteAllLines($opt, [string[]]$linhas, $utf8)
+Escrever '      OK' Green
+
+# ---------------------------------------------------------------- 6. Servidor
+Escrever '[6/7] Adicionando servidor na lista de multiplayer...' Cyan
+function NbtStr([string]$s) {
+    $b = $utf8.GetBytes($s)
+    [byte[]](@([byte](($b.Length -shr 8) -band 0xFF), [byte]($b.Length -band 0xFF)) + $b)
+}
+function NbtTagStr($nome, $valor) { [byte[]](@([byte]8) + (NbtStr $nome) + (NbtStr $valor)) }
+$entrada = [byte[]]((NbtTagStr 'name' $pack.servidor.nome) + (NbtTagStr 'ip' $pack.servidor.ip) + @([byte]0))
+$sd = Join-Path $mc 'servers.dat'
+try {
+    if (Test-Path $sd) {
+        $b = [IO.File]::ReadAllBytes($sd)
+        $txt = [Text.Encoding]::ASCII.GetString($b)
+        if ($txt.Contains($pack.servidor.ip)) {
+            Escrever '      O servidor ja estava na lista.' Green
+        } else {
+            $cab = [byte[]](@(10, 0, 0, 9) + (NbtStr 'servers'))
+            $igual = $b.Length -ge 18
+            for ($k = 0; $igual -and $k -lt $cab.Length; $k++) { if ($b[$k] -ne $cab[$k]) { $igual = $false } }
+            if (-not $igual) { throw 'formato desconhecido' }
+            Copy-Item $sd (Join-Path $mc "servers_backup_$stamp.dat")
+            $n = ([int]$b[14] -shl 24) -bor ([int]$b[15] -shl 16) -bor ([int]$b[16] -shl 8) -bor [int]$b[17]
+            $n++
+            $b[13] = 10
+            $b[14] = [byte](($n -shr 24) -band 0xFF); $b[15] = [byte](($n -shr 16) -band 0xFF)
+            $b[16] = [byte](($n -shr 8) -band 0xFF);  $b[17] = [byte]($n -band 0xFF)
+            $novo = New-Object byte[] ($b.Length + $entrada.Length)
+            [Array]::Copy($b, 0, $novo, 0, 18)
+            [Array]::Copy($entrada, 0, $novo, 18, $entrada.Length)
+            [Array]::Copy($b, 18, $novo, 18 + $entrada.Length, $b.Length - 18)
+            [IO.File]::WriteAllBytes($sd, $novo)
+            Escrever '      Servidor adicionado no topo da lista.' Green
+        }
+    } else {
+        $novo = [byte[]](@(10, 0, 0, 9) + (NbtStr 'servers') + @(10, 0, 0, 0, 1) + $entrada + @([byte]0))
+        [IO.File]::WriteAllBytes($sd, $novo)
+        Escrever '      Servidor adicionado.' Green
+    }
+} catch {
+    Escrever "      Nao consegui adicionar automaticamente. Adicione na mao: $($pack.servidor.ip)" Yellow
+}
+
+# ---------------------------------------------------------------- 7. Perfil launcher oficial
+Escrever '[7/7] Perfil no launcher oficial...' Cyan
+$lp = Join-Path $mc 'launcher_profiles.json'
+if (Test-Path $lp) {
+    $lpBk = Join-Path $mc "launcher_profiles_backup_$stamp.json"
+    Copy-Item $lp $lpBk
+    try {
+        $json = [IO.File]::ReadAllText($lp, [Text.Encoding]::UTF8) | ConvertFrom-Json
+        if (-not $json.profiles) { $json | Add-Member -NotePropertyName profiles -NotePropertyValue ([pscustomobject]@{}) }
+        $agora = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+        $perfil = [pscustomobject]@{
+            name          = $pack.nome
+            type          = 'custom'
+            icon          = 'Grass'
+            lastVersionId = $VersionId
+            created       = $agora
+            lastUsed      = $agora
+            javaArgs      = "-Xmx$($pack.memoria) -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M"
+        }
+        $json.profiles | Add-Member -NotePropertyName 'servidor-dos-amigoes' -NotePropertyValue $perfil -Force
+        [IO.File]::WriteAllText($lp, ($json | ConvertTo-Json -Depth 32), $utf8)
+        Escrever "      Perfil criado (RAM: $($pack.memoria))." Green
+    } catch {
+        Copy-Item $lpBk $lp -Force
+        Escrever "      Nao consegui criar o perfil. No launcher, crie uma instalacao com a versao $VersionId." Yellow
+    }
+} else {
+    Escrever '      Launcher oficial nao encontrado, pulando (normal no TLauncher).' Green
+}
+
+Escrever ''
+Escrever '=====================================================' Green
+Escrever '   PRONTO! Modpack instalado.' Green
+Escrever '=====================================================' Green
+Escrever ''
+Escrever 'TLAUNCHER:' Cyan
+Escrever "  - Escolha a versao: $VersionId"
+Escrever '  - Nas configuracoes, coloque pelo menos 6 GB de memoria'
+Escrever 'LAUNCHER OFICIAL:' Cyan
+Escrever "  - Escolha o perfil `"$($pack.nome)`""
+Escrever ''
+Escrever "O servidor $($pack.servidor.ip) ja esta na aba Multijogador." Green
+Escrever 'Na primeira vez no servidor: /register suasenha suasenha' Yellow
+Escrever ''

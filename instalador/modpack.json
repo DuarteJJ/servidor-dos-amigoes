@@ -1,0 +1,837 @@
+{
+    "nome":  "Servidor dos Amigões",
+    "versao":  "1.0.0",
+    "minecraft":  "1.21.1",
+    "fabricLoader":  "0.20.1",
+    "versionId":  "fabric-loader-0.20.1-1.21.1",
+    "memoria":  "6G",
+    "servidor":  {
+                     "nome":  "Servidor dos Amigões",
+                     "ip":  "amigoes.jogar.io"
+                 },
+    "idioma":  "pt_br",
+    "teclas":  [
+                   {
+                       "chave":  "key_key.voice_chat",
+                       "valor":  "key.keyboard.semicolon",
+                       "seAtual":  [
+                                       "key.keyboard.v"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_key.push_to_talk",
+                       "valor":  "key.keyboard.v",
+                       "seAtual":  [
+                                       "key.keyboard.caps.lock"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_key.simpleschematics.menu",
+                       "valor":  "key.keyboard.period",
+                       "seAtual":  [
+                                       "key.keyboard.v"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_key.simpleschematics.tool",
+                       "valor":  "key.keyboard.comma",
+                       "seAtual":  [
+                                       "key.keyboard.g"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_supplementaries.keybind.quiver",
+                       "valor":  "key.keyboard.j",
+                       "seAtual":  [
+                                       "key.keyboard.v"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_key.mute_microphone",
+                       "valor":  "key.keyboard.i",
+                       "seAtual":  [
+                                       "key.keyboard.m"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_key.hide_icons",
+                       "valor":  "key.keyboard.unknown",
+                       "seAtual":  [
+                                       "key.keyboard.h"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_gui.xaero_new_waypoint",
+                       "valor":  "key.keyboard.p",
+                       "seAtual":  [
+                                       "key.keyboard.b"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_gui.xaero_enlarge_map",
+                       "valor":  "key.keyboard.unknown",
+                       "seAtual":  [
+                                       "key.keyboard.z"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_justzoom.keybinds.keybind.open_options",
+                       "valor":  "key.keyboard.unknown",
+                       "seAtual":  [
+                                       "key.keyboard.b"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_keybind.sophisticatedbackpacks.toggle_upgrade_1",
+                       "valor":  "key.keyboard.unknown",
+                       "seAtual":  [
+                                       "key.keyboard.z"
+                                   ]
+                   },
+                   {
+                       "chave":  "key_keybind.sophisticatedbackpacks.toggle_upgrade_2",
+                       "valor":  "key.keyboard.unknown",
+                       "seAtual":  [
+                                       "key.keyboard.x"
+                                   ]
+                   }
+               ],
+    "mods":  [
+                 {
+                     "arquivo":  "accessories-fabric-1.1.0-beta.54+1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9216/448/accessories-fabric-1.1.0-beta.54%2b1.21.1.jar",
+                     "tamanho":  1103673,
+                     "sha256":  "5edab210a283ac66ae1126adf8f43d7f30a8bdcf54ee5fafcf127ad5ddbb0a2a",
+                     "cfProjeto":  938917,
+                     "cfArquivo":  9216448
+                 },
+                 {
+                     "arquivo":  "alexsmobsfabric-1.21.1-1.4.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/8704/287/alexsmobsfabric-1.21.1-1.4.0.jar",
+                     "tamanho":  26672998,
+                     "sha256":  "26282bd72c68837a590de8e45f19d738769349c6881e0ae44872e2fd6d501159",
+                     "cfProjeto":  1472153,
+                     "cfArquivo":  8704287
+                 },
+                 {
+                     "arquivo":  "amendments-1.21-2.3.5-fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/10047/750/amendments-1.21-2.3.5-fabric.jar",
+                     "tamanho":  1244582,
+                     "sha256":  "a64608b1bc793e776a7290cf832550fb4e9e649805f262cfe1831d7452790899",
+                     "cfProjeto":  896746,
+                     "cfArquivo":  10047750
+                 },
+                 {
+                     "arquivo":  "appleskin-fabric-mc1.21-3.0.6.jar",
+                     "url":  "https://edge.forgecdn.net/files/5864/741/appleskin-fabric-mc1.21-3.0.6.jar",
+                     "tamanho":  1082585,
+                     "sha256":  "9a19cec1294b1bc708392a08e6926dcb85d7378ec5ad909a4b6fcb8bc3bfeaa2",
+                     "cfProjeto":  248787,
+                     "cfArquivo":  5864741
+                 },
+                 {
+                     "arquivo":  "architectury-13.0.12-fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/9608/862/architectury-13.0.12-fabric.jar",
+                     "tamanho":  600949,
+                     "sha256":  "6caac47b3cdae0bcc6ccfbe31dbecc87dab5f43ac461a87f21c63498e8e90ca5",
+                     "cfProjeto":  419699,
+                     "cfArquivo":  9608862
+                 },
+                 {
+                     "arquivo":  "artifacts-fabric-13.2.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/8786/27/artifacts-fabric-13.2.4.jar",
+                     "tamanho":  1487812,
+                     "sha256":  "d8dee0003b294039c3ae8b1be09da3eb402a288690664005106f852f67e6502f",
+                     "cfProjeto":  312353,
+                     "cfArquivo":  8786027
+                 },
+                 {
+                     "arquivo":  "athena-fabric-1.21.1-4.0.6.jar",
+                     "url":  "https://edge.forgecdn.net/files/8061/949/athena-fabric-1.21.1-4.0.6.jar",
+                     "tamanho":  88425,
+                     "sha256":  "e17aad84c690ac4e46300a4180b3ae4077ffa4f526dbc82d117afbbff4ee83e4",
+                     "cfProjeto":  841890,
+                     "cfArquivo":  8061949
+                 },
+                 {
+                     "arquivo":  "balm-fabric-1.21.1-21.0.68.jar",
+                     "url":  "https://edge.forgecdn.net/files/10032/227/balm-fabric-1.21.1-21.0.68.jar",
+                     "tamanho":  808195,
+                     "sha256":  "a45f04cb12cc3e46018e8e06afb486b02a3672d9761304441a23ce167e940c24",
+                     "cfProjeto":  531761,
+                     "cfArquivo":  10032227
+                 },
+                 {
+                     "arquivo":  "BetterAdvancements-Fabric-1.21.1-0.4.3.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/5850/588/BetterAdvancements-Fabric-1.21.1-0.4.3.21.jar",
+                     "tamanho":  100151,
+                     "sha256":  "7542d8f2f280fad5698f114ab28c28300e52bdcf80622f3c104b96434162fcf5",
+                     "cfProjeto":  272515,
+                     "cfArquivo":  5850588
+                 },
+                 {
+                     "arquivo":  "BetterThirdPerson-Fabric-1.21-1.9.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/5439/141/BetterThirdPerson-Fabric-1.21-1.9.0.jar",
+                     "tamanho":  52188,
+                     "sha256":  "f9ec9dc6508b20d32a3c770ecc77641e8f87c98e298d58e2757a6ef14abbb457",
+                     "cfProjeto":  435044,
+                     "cfArquivo":  5439141
+                 },
+                 {
+                     "arquivo":  "bookshelf-fabric-1.21.1-21.1.81.jar",
+                     "url":  "https://edge.forgecdn.net/files/7606/241/bookshelf-fabric-1.21.1-21.1.81.jar",
+                     "tamanho":  330355,
+                     "sha256":  "df2dd3a3e75f2dbf56baf9bdb6cc0007f9c0efb0f2b2067f047ddf98ea1b49d8",
+                     "cfProjeto":  228525,
+                     "cfArquivo":  7606241
+                 },
+                 {
+                     "arquivo":  "carryon-fabric-1.21.1-2.2.6.13.jar",
+                     "url":  "https://edge.forgecdn.net/files/8512/882/carryon-fabric-1.21.1-2.2.6.13.jar",
+                     "tamanho":  365419,
+                     "sha256":  "76b57c1b25a0f3727fa7c3d6688f12c5fbdca346f2f3c7ec5d3d82575e43ca18",
+                     "cfProjeto":  274259,
+                     "cfArquivo":  8512882
+                 },
+                 {
+                     "arquivo":  "chipped-fabric-1.21.1-4.0.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/5813/118/chipped-fabric-1.21.1-4.0.2.jar",
+                     "tamanho":  15016830,
+                     "sha256":  "1721c94365fd8d2d3c3fdcac7efbfd7e605daa7dfb8adc4c126c5bbde2820c79",
+                     "cfProjeto":  456956,
+                     "cfArquivo":  5813118
+                 },
+                 {
+                     "arquivo":  "citadelfabric-1.21.1-1.2.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/8704/274/citadelfabric-1.21.1-1.2.0.jar",
+                     "tamanho":  898275,
+                     "sha256":  "46fc51b5912248b3756d9225fc789ae4c458e05d09903bbd18acc206c2b868e6",
+                     "cfProjeto":  1472150,
+                     "cfArquivo":  8704274
+                 },
+                 {
+                     "arquivo":  "cloth-config-15.0.140-fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/5729/125/cloth-config-15.0.140-fabric.jar",
+                     "tamanho":  1157166,
+                     "sha256":  "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+                     "cfProjeto":  348521,
+                     "cfArquivo":  5729125
+                 },
+                 {
+                     "arquivo":  "Clumps-fabric-1.21.1-19.0.0.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/5623/729/Clumps-fabric-1.21.1-19.0.0.1.jar",
+                     "tamanho":  20723,
+                     "sha256":  "49e406cb2872e24a2d2dbe461b93f0c8fbee1748d14c2a941e54f785e3a1e1a7",
+                     "cfProjeto":  256717,
+                     "cfArquivo":  5623729
+                 },
+                 {
+                     "arquivo":  "collective-1.21.1-8.88.jar",
+                     "url":  "https://edge.forgecdn.net/files/9754/866/collective-1.21.1-8.88.jar",
+                     "tamanho":  1634642,
+                     "sha256":  "4db27de0aca605045ba3a1229b6f7e21ac2bcbb26c70a892f305978f6ba65800",
+                     "cfProjeto":  342584,
+                     "cfArquivo":  9754866
+                 },
+                 {
+                     "arquivo":  "comforts-fabric-9.0.5+1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/7515/856/comforts-fabric-9.0.5%2b1.21.1.jar",
+                     "tamanho":  914494,
+                     "sha256":  "73ff17028967a2e30731ea79aee2e18dd8e2d59a5dcd075facd6491cae1b2231",
+                     "cfProjeto":  276951,
+                     "cfArquivo":  7515856
+                 },
+                 {
+                     "arquivo":  "Controlling-fabric-1.21.1-19.0.7.jar",
+                     "url":  "https://edge.forgecdn.net/files/9874/875/Controlling-fabric-1.21.1-19.0.7.jar",
+                     "tamanho":  83680,
+                     "sha256":  "152fae24e4a1fccf11f27c2feddba113a81592f24f016736b5fbecf63fd69ad4",
+                     "cfProjeto":  250398,
+                     "cfArquivo":  9874875
+                 },
+                 {
+                     "arquivo":  "Corgilib-Fabric-1.21.1-5.0.0.10.jar",
+                     "url":  "https://edge.forgecdn.net/files/9113/610/Corgilib-Fabric-1.21.1-5.0.0.10.jar",
+                     "tamanho":  692966,
+                     "sha256":  "f5b50463e508d78dead427ccb33cbe1186cd8b2c368930ae4e14e6b1fd146a91",
+                     "cfProjeto":  693313,
+                     "cfArquivo":  9113610
+                 },
+                 {
+                     "arquivo":  "coroutil-fabric-1.21.1-1.3.8.jar",
+                     "url":  "https://edge.forgecdn.net/files/6295/463/coroutil-fabric-1.21.1-1.3.8.jar",
+                     "tamanho":  2956258,
+                     "sha256":  "d4664c92c17ce9608ab4b36f760b2e988ae2de1660d70d746badb3ed5a033e30",
+                     "cfProjeto":  237749,
+                     "cfArquivo":  6295463
+                 },
+                 {
+                     "arquivo":  "DiagonalFences-v21.1.1-1.21.1-Fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/5918/198/DiagonalFences-v21.1.1-1.21.1-Fabric.jar",
+                     "tamanho":  165134,
+                     "sha256":  "98431343875ef8b10fb332faa3021faa416aef60fb87943f64d82458aa5f182a",
+                     "cfProjeto":  458048,
+                     "cfArquivo":  5918198
+                 },
+                 {
+                     "arquivo":  "doubledoors-1.21.1-7.5.jar",
+                     "url":  "https://edge.forgecdn.net/files/9255/519/doubledoors-1.21.1-7.5.jar",
+                     "tamanho":  71436,
+                     "sha256":  "378216c5b294d66975c8e1cbe01bb814af0f61426e9d3e515f535810a20e08e5",
+                     "cfProjeto":  348831,
+                     "cfArquivo":  9255519
+                 },
+                 {
+                     "arquivo":  "durabilitytooltip-1.2.0-fabric-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/8830/200/durabilitytooltip-1.2.0-fabric-mc1.21.jar",
+                     "tamanho":  20845,
+                     "sha256":  "ae316ec0842b8544e7b6d5c07e8c5bdcfa187f2f18a86154d12190c38ca4c999",
+                     "cfProjeto":  511040,
+                     "cfArquivo":  8830200
+                 },
+                 {
+                     "arquivo":  "EasyMagic-v21.1.4-1.21.1-Fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7151/98/EasyMagic-v21.1.4-1.21.1-Fabric.jar",
+                     "tamanho":  140897,
+                     "sha256":  "14b4837b5ec8cff7e7fdaa8f141498bfae7224a251c987fab77cee7ec55da157",
+                     "cfProjeto":  456239,
+                     "cfArquivo":  7151098
+                 },
+                 {
+                     "arquivo":  "elytraslot-fabric-9.0.1+1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/5770/52/elytraslot-fabric-9.0.1%2b1.21.1.jar",
+                     "tamanho":  63519,
+                     "sha256":  "4977286cca3effb10309aa03f246fdb6dbc15a05333ef3a4856c8d26585020a4",
+                     "cfProjeto":  317716,
+                     "cfArquivo":  5770052
+                 },
+                 {
+                     "arquivo":  "enchdesc-fabric-1.21.1-21.1.11.jar",
+                     "url":  "https://edge.forgecdn.net/files/8693/17/enchdesc-fabric-1.21.1-21.1.11.jar",
+                     "tamanho":  84229,
+                     "sha256":  "fbcfb017a4c533f7e5b47a20f44d3ce50e381e5316d82a9afe733d77501b73a8",
+                     "cfProjeto":  250419,
+                     "cfArquivo":  8693017
+                 },
+                 {
+                     "arquivo":  "ExtremeSoundMuffler-3.57_Fabric-1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/9039/352/ExtremeSoundMuffler-3.57_Fabric-1.21.jar",
+                     "tamanho":  475485,
+                     "sha256":  "1a7e03875fee38daaf5100606cc7da75c794e1098e6bf2f8edbc93b143462da1",
+                     "cfProjeto":  566140,
+                     "cfArquivo":  9039352
+                 },
+                 {
+                     "arquivo":  "fabric-api-0.116.19-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10034/317/fabric-api-0.116.19-1.21.1.jar",
+                     "tamanho":  2453994,
+                     "sha256":  "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+                     "cfProjeto":  306612,
+                     "cfArquivo":  10034317
+                 },
+                 {
+                     "arquivo":  "fabric-language-kotlin-1.14.4-kotlin.2.5.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/9968/262/fabric-language-kotlin-1.14.4-kotlin.2.5.0.jar",
+                     "tamanho":  8344584,
+                     "sha256":  "d26682a52384a51f63d5e052e62d18629c4465edaa39a6d2d094046a3add277b",
+                     "cfProjeto":  308769,
+                     "cfArquivo":  9968262
+                 },
+                 {
+                     "arquivo":  "FallingTree-1.21.1-1.21.1.11.jar",
+                     "url":  "https://edge.forgecdn.net/files/6835/168/FallingTree-1.21.1-1.21.1.11.jar",
+                     "tamanho":  496356,
+                     "sha256":  "70ee147602d2239e7a093e166fdf0c0abcef959d5d457c0f8f3669ef9b483dc4",
+                     "cfProjeto":  349559,
+                     "cfArquivo":  6835168
+                 },
+                 {
+                     "arquivo":  "FarmersDelight-1.21.1-3.3.6+refabricated.jar",
+                     "url":  "https://edge.forgecdn.net/files/8779/534/FarmersDelight-1.21.1-3.3.6%2brefabricated.jar",
+                     "tamanho":  3243316,
+                     "sha256":  "c719a1e92f1e16f953265069afa9b5d52f2119b434e1f6e0ad4d7a1e449941dc",
+                     "cfProjeto":  993166,
+                     "cfArquivo":  8779534
+                 },
+                 {
+                     "arquivo":  "ferritecore-7.0.3-fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7524/152/ferritecore-7.0.3-fabric.jar",
+                     "tamanho":  123450,
+                     "sha256":  "98c3ab1d5aab8f14b5d082d3f1a467727fd335f02d124555c94339761c4c18f2",
+                     "cfProjeto":  459857,
+                     "cfArquivo":  7524152
+                 },
+                 {
+                     "arquivo":  "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7213/608/ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+                     "tamanho":  633065,
+                     "sha256":  "2e3a8f0e3bda85a7d722720e7ce879cbd9d028d9395c6fc224d329b3c982d9b1",
+                     "cfProjeto":  547434,
+                     "cfArquivo":  7213608
+                 },
+                 {
+                     "arquivo":  "framework-fabric-1.21.1-0.13.11.jar",
+                     "url":  "https://edge.forgecdn.net/files/7530/359/framework-fabric-1.21.1-0.13.11.jar",
+                     "tamanho":  1647903,
+                     "sha256":  "5d15360a4fffa8699562c700b5b0e97f0fd0b63006f0c1dbe2fec2b60022117d",
+                     "cfProjeto":  549225,
+                     "cfArquivo":  7530359
+                 },
+                 {
+                     "arquivo":  "fzzy_config-0.7.7+1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/8883/577/fzzy_config-0.7.7%2b1.21.jar",
+                     "tamanho":  2387721,
+                     "sha256":  "8183d6bf61e2b222bd628e0d3f6a01da50839244054e27ba4532e1768d709b8f",
+                     "cfProjeto":  1005914,
+                     "cfArquivo":  8883577
+                 },
+                 {
+                     "arquivo":  "geckolib-fabric-1.21.1-4.9.6.jar",
+                     "url":  "https://edge.forgecdn.net/files/9938/989/geckolib-fabric-1.21.1-4.9.6.jar",
+                     "tamanho":  669054,
+                     "sha256":  "e43820bb3e833aa04d7ceeedbb577e7d09402494920dceb1c782ad5ebb64da8b",
+                     "cfProjeto":  388172,
+                     "cfArquivo":  9938989
+                 },
+                 {
+                     "arquivo":  "immersivelanterns-fabric-1.0.6-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/6052/950/immersivelanterns-fabric-1.0.6-1.21.1.jar",
+                     "tamanho":  802245,
+                     "sha256":  "2eafb83673b1408c279dff076ae620c7f8209d9e53108e058fdc18a8e1ac697f",
+                     "cfProjeto":  1116812,
+                     "cfArquivo":  6052950
+                 },
+                 {
+                     "arquivo":  "immersive_melodies-fabric-0.8.6-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/10061/554/immersive_melodies-fabric-0.8.6-1.21.1.jar",
+                     "tamanho":  5584567,
+                     "sha256":  "82528f4288452d298ea66a991f5f27dba2656f3848b6dc513d5e125e9429cd19",
+                     "cfProjeto":  904471,
+                     "cfArquivo":  10061554
+                 },
+                 {
+                     "arquivo":  "immersive_paintings-fabric-1.21.1-0.8.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/10043/936/immersive_paintings-fabric-1.21.1-0.8.2.jar",
+                     "tamanho":  5586753,
+                     "sha256":  "d395c6792bc1584803134b4f022b5927fe3a1e9387f710064c17ee0a5eb57c69",
+                     "cfProjeto":  639584,
+                     "cfArquivo":  10043936
+                 },
+                 {
+                     "arquivo":  "iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/8242/801/iris-fabric-1.8.14-beta.1%2bmc1.21.1.jar",
+                     "tamanho":  2791343,
+                     "sha256":  "0ceb694040b4628bf3fa02286cfe5f0db833195669ab07f8caa4001359763eff",
+                     "cfProjeto":  455508,
+                     "cfArquivo":  8242801
+                 },
+                 {
+                     "arquivo":  "Jade-1.21.1-Fabric-15.10.6.jar",
+                     "url":  "https://edge.forgecdn.net/files/8591/528/Jade-1.21.1-Fabric-15.10.6.jar",
+                     "tamanho":  740746,
+                     "sha256":  "fb834cc77804a6f509690c54b4af56305ce7a7f3171f8616310710f0af1f673a",
+                     "cfProjeto":  324717,
+                     "cfArquivo":  8591528
+                 },
+                 {
+                     "arquivo":  "jamlib-fabric-1.3.6+1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/7766/751/jamlib-fabric-1.3.6%2b1.21.1.jar",
+                     "tamanho":  187766,
+                     "sha256":  "84c3a6813d6fdb0446092a477a0bfde0238ab9a49efc1ab110ae4871cc3e20da",
+                     "cfProjeto":  623764,
+                     "cfArquivo":  7766751
+                 },
+                 {
+                     "arquivo":  "jei-1.21.1-fabric-19.76.1.484.jar",
+                     "url":  "https://edge.forgecdn.net/files/9882/341/jei-1.21.1-fabric-19.76.1.484.jar",
+                     "tamanho":  7141160,
+                     "sha256":  "5d39ca877a54e5dc647faa8482bdd4270fc6de3038a71e46f6ca71ff3cebacff",
+                     "cfProjeto":  238222,
+                     "cfArquivo":  9882341
+                 },
+                 {
+                     "arquivo":  "justzoom_fabric_3.1.0_MC_1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9325/458/justzoom_fabric_3.1.0_MC_1.21.1.jar",
+                     "tamanho":  351227,
+                     "sha256":  "bcbe3cc7602f7f5125fef0e05a03299ff0e513be9c398d94e1e4c1df89dcae60",
+                     "cfProjeto":  561885,
+                     "cfArquivo":  9325458
+                 },
+                 {
+                     "arquivo":  "konkrete_fabric_1.9.9_MC_1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/5430/434/konkrete_fabric_1.9.9_MC_1.21.jar",
+                     "tamanho":  786695,
+                     "sha256":  "06e912f99d59bf81c0676f1db936150ad4443d5674f59b3c55604540ba620841",
+                     "cfProjeto":  416797,
+                     "cfArquivo":  5430434
+                 },
+                 {
+                     "arquivo":  "LeavesBeGone-v21.1.1-1.21.1-Fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/8036/396/LeavesBeGone-v21.1.1-1.21.1-Fabric.jar",
+                     "tamanho":  55826,
+                     "sha256":  "a723684cf396e3eced0467b45b3cb03c5bfebf89a5a935813861fedc523a139d",
+                     "cfProjeto":  686435,
+                     "cfArquivo":  8036396
+                 },
+                 {
+                     "arquivo":  "mcw-bridges-3.1.2-mc1.21.1fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7628/29/mcw-bridges-3.1.2-mc1.21.1fabric.jar",
+                     "tamanho":  666524,
+                     "sha256":  "0ee00ccd82865e987ca4c0f1a57614c288385b93aa7daac8c81c5eb359934279",
+                     "cfProjeto":  351725,
+                     "cfArquivo":  7628029
+                 },
+                 {
+                     "arquivo":  "mcw-doors-1.1.5-mc1.21.1fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7618/800/mcw-doors-1.1.5-mc1.21.1fabric.jar",
+                     "tamanho":  1219302,
+                     "sha256":  "36b12175ad87cefcbde35b187b9a1c5ce9e1af1471edf6c5064ebd1a8c868ef1",
+                     "cfProjeto":  378646,
+                     "cfArquivo":  7618800
+                 },
+                 {
+                     "arquivo":  "mcw-mcwfences-1.2.1-mc1.21.1fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7308/375/mcw-mcwfences-1.2.1-mc1.21.1fabric.jar",
+                     "tamanho":  651571,
+                     "sha256":  "32408564efb67ed8b02023365d19a31e80c859dbfc0e977790eb12e3a6095cba",
+                     "cfProjeto":  453925,
+                     "cfArquivo":  7308375
+                 },
+                 {
+                     "arquivo":  "mcw-mcwwindows-2.4.2-mc1.21.1fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7317/646/mcw-mcwwindows-2.4.2-mc1.21.1fabric.jar",
+                     "tamanho":  1278810,
+                     "sha256":  "c887517505ec2568839475d625967ea2277f190f238043d1caa3f7562ff8f77d",
+                     "cfProjeto":  363569,
+                     "cfArquivo":  7317646
+                 },
+                 {
+                     "arquivo":  "mezz_config-1.21.1-fabric-0.7.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9527/936/mezz_config-1.21.1-fabric-0.7.1.jar",
+                     "tamanho":  395153,
+                     "sha256":  "46a524e3c5bd1bebfd886abfe8b8526e6edd011b123f267b91d892901972d19c",
+                     "cfProjeto":  1689768,
+                     "cfArquivo":  9527936
+                 },
+                 {
+                     "arquivo":  "modernfix-fabric-5.25.1+mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/7200/210/modernfix-fabric-5.25.1%2bmc1.21.1.jar",
+                     "tamanho":  471258,
+                     "sha256":  "3ce5a9ce75066961b7fa5382692bb1387cc3536cc984b064ab7d70b97f3c674c",
+                     "cfProjeto":  790626,
+                     "cfArquivo":  7200210
+                 },
+                 {
+                     "arquivo":  "moonlight-1.21.1-3.9.2-fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/9960/767/moonlight-1.21.1-3.9.2-fabric.jar",
+                     "tamanho":  2428977,
+                     "sha256":  "00627a6e4fc872d6c3c5f9ccd2dc2ada40d97ab8e3c83213accccf634526b770",
+                     "cfProjeto":  499980,
+                     "cfArquivo":  9960767
+                 },
+                 {
+                     "arquivo":  "MouseTweaks-fabric-mc1.21-2.26.jar",
+                     "url":  "https://edge.forgecdn.net/files/5437/294/MouseTweaks-fabric-mc1.21-2.26.jar",
+                     "tamanho":  75984,
+                     "sha256":  "3e9fa4800fafef616fbf1545d62f5898f55c83fbd4126ce2b48b5e0077243fc0",
+                     "cfProjeto":  60089,
+                     "cfArquivo":  5437294
+                 },
+                 {
+                     "arquivo":  "NaturesCompass-1.21.1-2.6.0-fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/7892/952/NaturesCompass-1.21.1-2.6.0-fabric.jar",
+                     "tamanho":  233392,
+                     "sha256":  "ca49039369a0d8a9b8ab0a9e03e838c8ac1a5c7724756ec42762c54e80ed87a3",
+                     "cfProjeto":  252848,
+                     "cfArquivo":  7892952
+                 },
+                 {
+                     "arquivo":  "nerb-fabric-0.6.2-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9565/197/nerb-fabric-0.6.2-1.21.1.jar",
+                     "tamanho":  49522,
+                     "sha256":  "0a6d12305c17fefe1072f35d49ea0556e5a78cb6ff34ad41469d564378ea4a27",
+                     "cfProjeto":  738663,
+                     "cfArquivo":  9565197
+                 },
+                 {
+                     "arquivo":  "netherportalfix-fabric-1.21.1-21.1.3.jar",
+                     "url":  "https://edge.forgecdn.net/files/6204/47/netherportalfix-fabric-1.21.1-21.1.3.jar",
+                     "tamanho":  213294,
+                     "sha256":  "c6589e3a95ee6dbced2442682caeec53789999bc6a2883f9919e039b1bee98c6",
+                     "cfProjeto":  241160,
+                     "cfArquivo":  6204047
+                 },
+                 {
+                     "arquivo":  "OctoLib-FABRIC-0.6.3.3-1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/9809/318/OctoLib-FABRIC-0.6.3.3-1.21.jar",
+                     "tamanho":  545017,
+                     "sha256":  "5e2a27c5d0a038096cf2c6a4efaf3e206b45b58701eb7c616663040ab1cfcc43",
+                     "cfProjeto":  916747,
+                     "cfArquivo":  9809318
+                 },
+                 {
+                     "arquivo":  "Oh-The-Biomes-Weve-Gone-Fabric-2.6.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/9839/877/Oh-The-Biomes-Weve-Gone-Fabric-2.6.4.jar",
+                     "tamanho":  20478054,
+                     "sha256":  "a2e724f93c380301acdf64cf62bda801205284b0591cfc99ea1daf48d730cd50",
+                     "cfProjeto":  1070751,
+                     "cfArquivo":  9839877
+                 },
+                 {
+                     "arquivo":  "Oh-The-Trees-Youll-Grow-fabric-1.21.1-5.3.6.jar",
+                     "url":  "https://edge.forgecdn.net/files/9467/820/Oh-The-Trees-Youll-Grow-fabric-1.21.1-5.3.6.jar",
+                     "tamanho":  174280,
+                     "sha256":  "d14b77b03c1e8bd2f7333e4b6c6687bc3d00f20b205af428393a0b4dffa4834d",
+                     "cfProjeto":  962544,
+                     "cfArquivo":  9467820
+                 },
+                 {
+                     "arquivo":  "owo-lib-0.12.15.4+1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/6446/6/owo-lib-0.12.15.4%2b1.21.jar",
+                     "tamanho":  1183559,
+                     "sha256":  "825180ce17bc012fb450653b14df9f32479dcdd073fc3f133bb47462f5a63cec",
+                     "cfProjeto":  532610,
+                     "cfArquivo":  6446006
+                 },
+                 {
+                     "arquivo":  "polymorph-fabric-1.1.0+1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/6794/587/polymorph-fabric-1.1.0%2b1.21.1.jar",
+                     "tamanho":  320928,
+                     "sha256":  "bc47b33c864b463167998680c296f513e6d06b42de6db03db0f274ae1f2ee671",
+                     "cfProjeto":  388800,
+                     "cfArquivo":  6794587
+                 },
+                 {
+                     "arquivo":  "prickle-fabric-1.21.1-21.1.11.jar",
+                     "url":  "https://edge.forgecdn.net/files/6961/454/prickle-fabric-1.21.1-21.1.11.jar",
+                     "tamanho":  87229,
+                     "sha256":  "d6d639078aecb72770f287d8253e4634114e2536ac9a2ad6ec5f442eb27dd07f",
+                     "cfProjeto":  1023259,
+                     "cfArquivo":  6961454
+                 },
+                 {
+                     "arquivo":  "puzzleslib-v21.1.66-mc1.21.1+fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/9331/323/puzzleslib-v21.1.66-mc1.21.1%2bfabric.jar",
+                     "tamanho":  1507756,
+                     "sha256":  "1a2a15f46bff3585ed2be60fb2bf46ff547187d8d5cc6c8f51fa4322802188ab",
+                     "cfProjeto":  495476,
+                     "cfArquivo":  9331323
+                 },
+                 {
+                     "arquivo":  "refurbished_furniture-fabric-1.21.1-1.0.22.jar",
+                     "url":  "https://edge.forgecdn.net/files/7473/562/refurbished_furniture-fabric-1.21.1-1.0.22.jar",
+                     "tamanho":  6965259,
+                     "sha256":  "ccf5a4b585c41b9e629aedceb269e01b7488708f5440351e4a6862903dfe8ef4",
+                     "cfProjeto":  897116,
+                     "cfArquivo":  7473562
+                 },
+                 {
+                     "arquivo":  "resourcefullib-fabric-1.21-3.0.12.jar",
+                     "url":  "https://edge.forgecdn.net/files/5973/189/resourcefullib-fabric-1.21-3.0.12.jar",
+                     "tamanho":  485586,
+                     "sha256":  "93064c5aff85bf5e6385470f311fd1c7de172f58b02fefb1d2920db76f8cd8b5",
+                     "cfProjeto":  570073,
+                     "cfArquivo":  5973189
+                 },
+                 {
+                     "arquivo":  "rightclickharvest-fabric-4.7.2-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9750/980/rightclickharvest-fabric-4.7.2-1.21.1.jar",
+                     "tamanho":  287566,
+                     "sha256":  "882d6943a72b7e47f6248b7aa5e1ef08d94fcb908b28933ac00752084e013150",
+                     "cfProjeto":  452834,
+                     "cfArquivo":  9750980
+                 },
+                 {
+                     "arquivo":  "Searchables-fabric-1.21.1-1.0.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/5831/690/Searchables-fabric-1.21.1-1.0.2.jar",
+                     "tamanho":  79531,
+                     "sha256":  "0b58a40a41db4a4af4ef84475b0ea330be3b18fdcac2eca68ede46d9f4df3d76",
+                     "cfProjeto":  858542,
+                     "cfArquivo":  5831690
+                 },
+                 {
+                     "arquivo":  "simpleschematics-fabric-1.21.1-0.7.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9510/882/simpleschematics-fabric-1.21.1-0.7.1.jar",
+                     "tamanho":  1340165,
+                     "sha256":  "fb837981ae998091d4485f4f7da9409c0d7b428f8a8ba2ef5f3768f3592e006e",
+                     "cfProjeto":  1715746,
+                     "cfArquivo":  9510882
+                 },
+                 {
+                     "arquivo":  "skinlayers3d-fabric-1.11.4-mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/9243/654/skinlayers3d-fabric-1.11.4-mc1.21.1.jar",
+                     "tamanho":  1914438,
+                     "sha256":  "af04f7c2d59aa72ff8c872a348b0e0eef65d25e1ae73bfe2abac0732a6709814",
+                     "cfProjeto":  521480,
+                     "cfArquivo":  9243654
+                 },
+                 {
+                     "arquivo":  "sodium-fabric-0.8.13+mc1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/8756/581/sodium-fabric-0.8.13%2bmc1.21.1.jar",
+                     "tamanho":  1574609,
+                     "sha256":  "3d43c14985a4deb19c654aad3393b454cf57e1ebcbba86c4ae6a98dfc60eca2d",
+                     "cfProjeto":  394468,
+                     "cfArquivo":  8756581
+                 },
+                 {
+                     "arquivo":  "sophisticatedbackpacks-1.21.1-3.23.4.3.106.jar",
+                     "url":  "https://edge.forgecdn.net/files/6844/426/sophisticatedbackpacks-1.21.1-3.23.4.3.106.jar",
+                     "tamanho":  988478,
+                     "sha256":  "bbcd0d01b204efa0d51d7426d9ff08db2d2206017782c21306c500a9c294967e",
+                     "cfProjeto":  979322,
+                     "cfArquivo":  6844426
+                 },
+                 {
+                     "arquivo":  "sophisticatedcore-1.21.1-1.2.9.21.168.jar",
+                     "url":  "https://edge.forgecdn.net/files/7344/653/sophisticatedcore-1.21.1-1.2.9.21.168.jar",
+                     "tamanho":  2996065,
+                     "sha256":  "48e99847012a2319fa76b9ae9f277b675d6e60008a5e587c6b966126c092e914",
+                     "cfProjeto":  979317,
+                     "cfArquivo":  7344653
+                 },
+                 {
+                     "arquivo":  "sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/9279/981/sound-physics-remastered-fabric-1.21.1-1.5.2.jar",
+                     "tamanho":  205305,
+                     "sha256":  "ace731943db3a02c375e401d18bab3756be4582015066643db9b4a9dead87fbb",
+                     "cfProjeto":  535489,
+                     "cfArquivo":  9279981
+                 },
+                 {
+                     "arquivo":  "supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/5546/988/supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
+                     "tamanho":  206993,
+                     "sha256":  "63a29f2acf4be2c5ca89a81a046c1100111ad2865d9638f638e27ca161e7211c",
+                     "cfProjeto":  438332,
+                     "cfArquivo":  5546988
+                 },
+                 {
+                     "arquivo":  "supermartijn642corelib-1.1.26b-fabric-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/9689/615/supermartijn642corelib-1.1.26b-fabric-mc1.21.jar",
+                     "tamanho":  653183,
+                     "sha256":  "d7d1eca6c2dbaac7f8e13b762c28820d5251c4485b3616a1092370638035410d",
+                     "cfProjeto":  454372,
+                     "cfArquivo":  9689615
+                 },
+                 {
+                     "arquivo":  "supplementaries-1.21.1-4.1.4-fabric.jar",
+                     "url":  "https://edge.forgecdn.net/files/9724/359/supplementaries-1.21.1-4.1.4-fabric.jar",
+                     "tamanho":  13777542,
+                     "sha256":  "0d4bc3d1a6787177c744b11b1a6c195493696f1903815fe8fd57338d14682869",
+                     "cfProjeto":  412082,
+                     "cfArquivo":  9724359
+                 },
+                 {
+                     "arquivo":  "TerraBlender-fabric-1.21.1-4.1.0.8.jar",
+                     "url":  "https://edge.forgecdn.net/files/6054/948/TerraBlender-fabric-1.21.1-4.1.0.8.jar",
+                     "tamanho":  337989,
+                     "sha256":  "5f2d25306abfed8c6c6291e8904ae1a9f6a8ab4f1bf5f3a21f7e263a5bf217a6",
+                     "cfProjeto":  565956,
+                     "cfArquivo":  6054948
+                 },
+                 {
+                     "arquivo":  "trashcans-1.1.2-fabric-mc1.21.jar",
+                     "url":  "https://edge.forgecdn.net/files/9289/286/trashcans-1.1.2-fabric-mc1.21.jar",
+                     "tamanho":  187182,
+                     "sha256":  "04a77e00af6cc77eefd48ae29a7be909bfb15e05e8ac9e9f5cc1a2f3a4bed875",
+                     "cfProjeto":  394535,
+                     "cfArquivo":  9289286
+                 },
+                 {
+                     "arquivo":  "trashslot-fabric-1.21.1-21.1.11.jar",
+                     "url":  "https://edge.forgecdn.net/files/8163/132/trashslot-fabric-1.21.1-21.1.11.jar",
+                     "tamanho":  78842,
+                     "sha256":  "28b1ed22a2968e9d1b2760ef8dfeb2a95ab89036d13968182f4d8c326e3763fd",
+                     "cfProjeto":  235577,
+                     "cfArquivo":  8163132
+                 },
+                 {
+                     "arquivo":  "trinkets-3.10.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/5534/317/trinkets-3.10.0.jar",
+                     "tamanho":  272944,
+                     "sha256":  "349fd2aa8930b232050ee5304db55e4ef738b017971afe7c84acd589a95fda2f",
+                     "cfProjeto":  341284,
+                     "cfArquivo":  5534317
+                 },
+                 {
+                     "arquivo":  "txnilib-fabric-1.0.24-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/6533/722/txnilib-fabric-1.0.24-1.21.1.jar",
+                     "tamanho":  1303092,
+                     "sha256":  "814ea0db4bddf0bbc7beb316490e5f709e067203bbe1b8780ef3b2dde267ccc3",
+                     "cfProjeto":  1104882,
+                     "cfArquivo":  6533722
+                 },
+                 {
+                     "arquivo":  "voicechat-fabric-1.21.1-2.6.22.jar",
+                     "url":  "https://edge.forgecdn.net/files/8601/219/voicechat-fabric-1.21.1-2.6.22.jar",
+                     "tamanho":  5369475,
+                     "sha256":  "972a01592f670aa57f2dc2e3587a656b798106037468c61e4bfb49eba7d6ae36",
+                     "cfProjeto":  416089,
+                     "cfArquivo":  8601219
+                 },
+                 {
+                     "arquivo":  "watut-fabric-1.21.0-1.2.7.jar",
+                     "url":  "https://edge.forgecdn.net/files/6418/565/watut-fabric-1.21.0-1.2.7.jar",
+                     "tamanho":  839492,
+                     "sha256":  "4abc97c0a011794929278e460cd438ff356d3cc560e7500d7faea6edf7bd2b92",
+                     "cfProjeto":  945479,
+                     "cfArquivo":  6418565
+                 },
+                 {
+                     "arquivo":  "waystones-fabric-1.21.1-21.1.48.jar",
+                     "url":  "https://edge.forgecdn.net/files/10031/523/waystones-fabric-1.21.1-21.1.48.jar",
+                     "tamanho":  1284831,
+                     "sha256":  "f2a170b9171eaf48bff698a34c5b9c3f3483a8a2a79b0564f61098d94f1a4fd0",
+                     "cfProjeto":  245755,
+                     "cfArquivo":  10031523
+                 },
+                 {
+                     "arquivo":  "xaerominimap-fabric-1.21.1-26.6.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/9067/178/xaerominimap-fabric-1.21.1-26.6.0.jar",
+                     "tamanho":  2234556,
+                     "sha256":  "86bdc4282a73ed55e6a4903a7ba65940a6aed20404f7ab7c96f8d94078accd1b",
+                     "cfProjeto":  263420,
+                     "cfArquivo":  9067178
+                 },
+                 {
+                     "arquivo":  "xaeroworldmap-fabric-1.21.1-1.47.0.jar",
+                     "url":  "https://edge.forgecdn.net/files/9067/275/xaeroworldmap-fabric-1.21.1-1.47.0.jar",
+                     "tamanho":  1456162,
+                     "sha256":  "3e8211e02681f8bc17e1a066b3fcffddfa969cff03f48a5400016f587ba5f8f2",
+                     "cfProjeto":  317780,
+                     "cfArquivo":  9067275
+                 },
+                 {
+                     "arquivo":  "YungsApi-1.21.1-Fabric-5.1.9.jar",
+                     "url":  "https://edge.forgecdn.net/files/8894/734/YungsApi-1.21.1-Fabric-5.1.9.jar",
+                     "tamanho":  1284146,
+                     "sha256":  "cd935a9ba45a51bba370fdf77f83db7450cdc533664a4f3d24f2c56f7460f5f3",
+                     "cfProjeto":  421649,
+                     "cfArquivo":  8894734
+                 },
+                 {
+                     "arquivo":  "YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar",
+                     "url":  "https://edge.forgecdn.net/files/5954/809/YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar",
+                     "tamanho":  909660,
+                     "sha256":  "69fe7d93afa1803d7658df3f861213f8255f68d4e976d66ddce66fba08d120bc",
+                     "cfProjeto":  525586,
+                     "cfArquivo":  5954809
+                 },
+                 {
+                     "arquivo":  "YungsBetterEndIsland-1.21.1-Fabric-3.1.2.jar",
+                     "url":  "https://edge.forgecdn.net/files/6300/966/YungsBetterEndIsland-1.21.1-Fabric-3.1.2.jar",
+                     "tamanho":  522278,
+                     "sha256":  "9a398731319f53458abedf6295d63dc140c82d81cfa89e088526b0821375af59",
+                     "cfProjeto":  901350,
+                     "cfArquivo":  6300966
+                 },
+                 {
+                     "arquivo":  "YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar",
+                     "url":  "https://edge.forgecdn.net/files/6606/622/YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar",
+                     "tamanho":  736418,
+                     "sha256":  "77a258e499559f1190c872277f8eecf202dd4ef0681674dce941003fa4367f78",
+                     "cfProjeto":  817666,
+                     "cfArquivo":  6606622
+                 }
+             ]
+}
