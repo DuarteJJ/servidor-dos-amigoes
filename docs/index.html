@@ -216,6 +216,7 @@
     ['Crie sua senha', 'Na primeira vez, aperte <code>T</code> e digite <code>/register suasenha suasenha</code>. Nas próximas, <code>/login suasenha</code>.',
       '<b>Importante:</b> a senha protege o seu nick. Sem ela, outra pessoa poderia entrar com o seu nome.']
   ];
+  var versaoImg = '202612060456';
   var total = passos.length, atual = 0;
   var foto = document.getElementById('sl-foto'), pontos = document.getElementById('pontos');
   var ant = document.getElementById('ant'), prox = document.getElementById('prox');
@@ -223,7 +224,7 @@
     var im = document.createElement('img');
     im.alt = 'Passo ' + (i + 1) + ': ' + p[0];
     im.width = 1200; im.height = 720;
-    im.dataset.src = 'img/passo-' + (i + 1) + '.png';
+    im.dataset.src = 'img/passo-' + (i + 1) + '.png?v=' + versaoImg;
     foto.appendChild(im);
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Passo ' + (i + 1));

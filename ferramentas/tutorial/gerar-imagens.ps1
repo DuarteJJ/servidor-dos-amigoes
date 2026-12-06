@@ -15,4 +15,10 @@ foreach ($n in 1..12) {
     & $edge --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --user-data-dir="$perfil" `
         --force-device-scale-factor=1 --virtual-time-budget=3000 --window-size=1200,720 --screenshot="$saida" "$cenas#s$n" 2>$null | Out-Null
 }
+# muda a versao das imagens na pagina para o navegador nao mostrar as antigas do cache
+$index = Join-Path $docs 'index.html'
+$v = Get-Date -Format 'yyyyMMddHHmm'
+$html = [IO.File]::ReadAllText($index)
+$html = [regex]::Replace($html, "var versaoImg = '[^']*';", "var versaoImg = '$v';")
+[IO.File]::WriteAllText($index, $html, (New-Object Text.UTF8Encoding($false)))
 Write-Host 'Imagens geradas em docs\img'
