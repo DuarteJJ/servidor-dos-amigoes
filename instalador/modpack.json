@@ -833,5 +833,10 @@
                      "cfProjeto":  817666,
                      "cfArquivo":  6606622
                  }
-             ]
+             ],
+    "clienteJar":  {
+                       "url":  "https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar",
+                       "sha1":  "30c73b1c5da787909b2f73340419fdf13b9def88",
+                       "tamanho":  26836906
+                   }
 }

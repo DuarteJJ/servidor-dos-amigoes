@@ -84,8 +84,32 @@ Escrever '[1/7] Instalando Fabric...' Cyan
 $verDst = Join-Path $mc "versions\$VersionId"
 New-Item -ItemType Directory -Force $verDst | Out-Null
 Copy-Item (Join-Path $src "versions\$VersionId\$VersionId.json") $verDst -Force
+# O TLauncher usa este jar como o proprio jogo, entao ele precisa ser o
+# Minecraft de verdade (baixado da Mojang), e nao um arquivo vazio.
 $jar = Join-Path $verDst "$VersionId.jar"
-if (-not (Test-Path $jar)) { New-Item -ItemType File $jar | Out-Null }
+$cj = $pack.clienteJar
+function Sha1($p) { (Get-FileHash $p -Algorithm SHA1).Hash.ToLower() }
+$jarOk = (Test-Path $jar) -and ((Get-Item $jar).Length -eq $cj.tamanho) -and ((Sha1 $jar) -eq $cj.sha1)
+if (-not $jarOk) {
+    $jarCache = Join-Path $cache 'client-1.21.1.jar'
+    if ((Test-Path $jarCache) -and ((Sha1 $jarCache) -eq $cj.sha1)) {
+        Copy-Item $jarCache $jar -Force; $jarOk = $true
+    } else {
+        Escrever '      Baixando o Minecraft 1.21.1 (27 MB, direto da Mojang)...'
+        $wcj = New-Object Net.WebClient
+        for ($t = 1; $t -le 3 -and -not $jarOk; $t++) {
+            try {
+                $wcj.DownloadFile($cj.url, $jar)
+                if ((Sha1 $jar) -eq $cj.sha1) { $jarOk = $true; Copy-Item $jar $jarCache -Force }
+            } catch { Start-Sleep -Seconds 2 }
+        }
+    }
+}
+if (-not $jarOk) {
+    if (Test-Path $jar) { Remove-Item $jar -Force }
+    Escrever '      ERRO: nao consegui baixar o Minecraft 1.21.1. Verifique sua internet e rode de novo.' Red
+    Sair 1
+}
 Escrever '      OK' Green
 
 # ---------------------------------------------------------------- 2. Backup
