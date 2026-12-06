@@ -71,6 +71,28 @@ $r = Read-Host 'Continuar? (S/N)'
 if ($r -notmatch '^[sSyY]') { Escrever 'Cancelado.'; Sair 0 }
 Escrever ''
 
+# O TLauncher aberto (as vezes escondido perto do relogio) regrava as configs dele ao fechar
+function LauncherAberto {
+    @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
+        ($_.Name -match '^(java|javaw|TLauncher.*)\.exe$') -and $_.CommandLine -and
+        ($_.CommandLine -match '\.tlauncher|TLauncher|KnotClient|net\.minecraft')
+    })
+}
+$abertos = LauncherAberto
+if ($abertos.Count -gt 0) {
+    Escrever 'O TLauncher ou o Minecraft ainda esta aberto (pode estar escondido perto do relogio).' Yellow
+    $r = Read-Host 'Posso fechar ele para voce? (S/N)'
+    if ($r -match '^[sSyY]') {
+        $abertos | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+        Start-Sleep -Seconds 2
+        Escrever '      Fechado.' Green
+    } else {
+        Escrever 'Feche o TLauncher e o Minecraft e rode o instalador de novo.' Yellow
+        Sair 1
+    }
+    Escrever ''
+}
+
 function Hash($p) { (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() }
 $cache = Join-Path $env:TEMP 'amigoes-modpack-cache'
 New-Item -ItemType Directory -Force $cache | Out-Null
@@ -288,11 +310,15 @@ if (Test-Path $tlProps) {
         if ($props[$k] -match '^(minecraft\.memory\.ram\d*)=(\d+)$' -and [int]$matches[2] -lt $minMb) {
             $props[$k] = "$($matches[1])=$minMb"; $mudou = $true
         }
+        # "Usar o idioma do TLauncher no Minecraft" troca o pt_br por pt_pt a cada vez que o jogo abre
+        if ($props[$k] -eq 'minecraft.language=true') {
+            $props[$k] = 'minecraft.language=false'; $mudou = $true
+        }
     }
     if ($mudou) {
         Copy-Item $tlProps "$tlProps.backup_$stamp"
         [IO.File]::WriteAllLines($tlProps, $props)
-        Escrever "Memoria do TLauncher ajustada para $minMb MB." Green
+        Escrever "TLauncher ajustado (memoria minima $minMb MB, idioma portugues do Brasil)." Green
     }
 }
 
