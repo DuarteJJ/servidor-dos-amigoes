@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;image-rendering:pixelated}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script>
+// Arte original gerada por código: paisagem de blocos (#hero) e textura de terra (#terra)
+var modo = (location.hash || '#hero').slice(1);
+var c = document.getElementById('c'), x = c.getContext('2d');
+var seed = 7;
+function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+function px(cx, cy, cor) { x.fillStyle = cor; x.fillRect(cx, cy, 1, 1); }
+function varia(base, v) { // base [r,g,b]
+  var k = (rnd() - 0.5) * v; return 'rgb(' + base.map(function (n) { return Math.max(0, Math.min(255, Math.round(n + k))); }).join(',') + ')';
+}
+// textura 16x16 de um tipo de bloco
+function tex(tipo) {
+  var t = document.createElement('canvas'); t.width = t.height = 16; var g = t.getContext('2d');
+  for (var i = 0; i < 16; i++) for (var j = 0; j < 16; j++) {
+    var cor;
+    if (tipo === 'terra') cor = varia(rnd() < 0.12 ? [92, 64, 44] : [134, 96, 67], 26);
+    else if (tipo === 'grama') {
+      var borda = j < 3 + Math.floor(rnd() * 2);
+      cor = borda ? varia([106, 170, 64], 30) : varia(rnd() < 0.12 ? [92, 64, 44] : [134, 96, 67], 26);
+    }
+    else if (tipo === 'pedra') cor = varia(rnd() < 0.15 ? [100, 100, 100] : [125, 125, 125], 20);
+    else if (tipo === 'tronco') cor = varia((i % 4 === 0) ? [80, 58, 34] : [104, 78, 46], 14);
+    else if (tipo === 'folha') cor = rnd() < 0.18 ? 'rgba(0,0,0,0)' : varia([58, 120, 40], 40);
+    else if (tipo === 'agua') cor = varia([52, 92, 200], 18);
+    g.fillStyle = cor; g.fillRect(i, j, 1, 1);
+  }
+  return t;
+}
+
+if (modo === 'terra') {
+  c.width = c.height = 16; x.drawImage(tex('terra'), 0, 0);
+} else {
+  var B = 48, W = 1920, H = 900; c.width = W; c.height = H;
+  // céu
+  var g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#5b8fe0'); g.addColorStop(0.55, '#9cc4f5'); g.addColorStop(1, '#cfe3fb');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.imageSmoothingEnabled = false;
+  // sol
+  x.fillStyle = '#fff6c9'; x.fillRect(1480, 110, 96, 96);
+  // nuvens em blocos
+  x.fillStyle = 'rgba(255,255,255,.92)';
+  [[120, 90, 7], [640, 150, 9], [1120, 70, 6], [1640, 180, 8]].forEach(function (n) {
+    x.fillRect(n[0], n[1], n[2] * 32, 32); x.fillRect(n[0] + 32, n[1] - 24, (n[2] - 3) * 32, 24);
+  });
+  // montanhas ao fundo (silhueta azulada)
+  for (var col = 0; col * 32 < W; col++) {
+    var h = 330 + Math.round(Math.sin(col * 0.21) * 70 + Math.sin(col * 0.07 + 1) * 90);
+    x.fillStyle = '#7fa1c9'; x.fillRect(col * 32, h, 32, H - h);
+  }
+  var T = { terra: tex('terra'), grama: tex('grama'), pedra: tex('pedra'), tronco: tex('tronco'), folha: tex('folha'), agua: tex('agua') };
+  function bloco(t, bx, by) { x.drawImage(T[t], bx * B, by * B, B, B); }
+  var cols = Math.ceil(W / B), rows = Math.ceil(H / B), alt = [];
+  for (var i = 0; i < cols; i++) {
+    var a = Math.round(11.5 + Math.sin(i * 0.23) * 2.2 + Math.sin(i * 0.61 + 2) * 1.1);
+    alt.push(a);
+  }
+  var agua = 13;
+  for (var i = 0; i < cols; i++) {
+    for (var j = alt[i]; j < rows; j++) {
+      var t = j === alt[i] ? 'grama' : (j < alt[i] + 3 ? 'terra' : 'pedra');
+      bloco(t, i, j);
+    }
+    for (var j = agua; j < alt[i]; j++) { x.globalAlpha = 0.85; bloco('agua', i, j); x.globalAlpha = 1; }
+  }
+  // árvores
+  [4, 15, 27, 33].forEach(function (i) {
+    if (alt[i] >= agua) return;
+    var topo = alt[i] - 4;
+    for (var j = topo; j < alt[i]; j++) bloco('tronco', i, j);
+    for (var dx = -2; dx <= 2; dx++) for (var dy = -2; dy <= 0; dy++) {
+      if (Math.abs(dx) === 2 && dy === -2) continue;
+      if (dx === 0 && dy === 0) continue;
+      bloco('folha', i + dx, topo + dy);
+    }
+    bloco('folha', i, topo - 3);
+  });
+}
+</script>
+</body></html>

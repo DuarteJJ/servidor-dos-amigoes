@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../docs/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  body { font-family: "Noto Sans", sans-serif; color: #fff; }
+  .s { position: absolute; inset: 0; display: none; }
+  .s.on { display: block; }
+  .terra { background-color: #1b1410; background-image: linear-gradient(rgba(12,8,5,.78), rgba(12,8,5,.78)), url(../../docs/img/terra.png); background-size: auto, 96px 96px; image-rendering: pixelated; }
+  .heroimg { background: url(../../docs/img/hero.png) center bottom / cover; image-rendering: pixelated; }
+  .heroimg::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.45) 55%, rgba(0,0,0,.8)); }
+  .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; image-rendering: auto; }
+  .tit { font: 400 84px/1.3 "Press Start 2P"; text-shadow: 8px 8px 0 #2b2b2b; letter-spacing: 2px; }
+  .sub { font: 600 46px "Noto Sans"; margin-top: 34px; text-shadow: 3px 3px 0 rgba(0,0,0,.6); }
+  .selo { margin-top: 50px; font: 400 28px/1.3 "Press Start 2P"; background: #3c8527; border: 4px solid #000; padding: 14px 40px 22px; box-shadow: inset 0 -8px 0 #1d4d13, inset 0 5px 0 #52a535; text-transform: uppercase; letter-spacing: 2px; }
+  .ip { margin-top: 44px; background: rgba(0,0,0,.7); border: 4px solid #000; padding: 18px 36px; font: 400 44px "Press Start 2P"; }
+  .ip small { font: 600 34px "Noto Sans"; color: #b4b4ba; margin-right: 22px; }
+  .url { margin-top: 30px; font: 600 34px "Noto Sans"; color: #e8e8e8; text-shadow: 2px 2px 0 #000; }
+
+  .topo { position: absolute; left: 0; right: 0; top: 0; height: 178px; display: flex; align-items: center; gap: 34px; padding: 0 80px; background: #0f0f10; border-bottom: 4px solid #000; }
+  .num { flex: none; font: 400 30px/1.3 "Press Start 2P"; color: #0f0f10; background: #ffd60a; border: 4px solid #000; padding: 8px 26px 12px; letter-spacing: 2px; box-shadow: 6px 6px 0 rgba(0,0,0,.6); }
+  .topo h2 { font: 400 40px/1.3 "Press Start 2P"; letter-spacing: 1px; }
+  .topo p { font: 400 30px/1.3 "Noto Sans"; color: #d4d4d8; margin-top: 8px; }
+  .topo p b { color: #fff; }
+  .topo code { font: 700 28px Consolas, monospace; background: #000; border: 2px solid #3a3a3e; padding: 0 10px; }
+  .foto { position: absolute; left: 50%; top: 214px; width: 1380px; height: 828px; margin-left: -690px; border: 4px solid #000; box-shadow: 12px 12px 0 rgba(0,0,0,.6); background: #000; }
+  .foto img { width: 100%; height: 100%; display: block; }
+  .barra { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #1d4d13; }
+  .barra i { display: block; height: 100%; background: #52a535; }
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+  var passos = [
+    ['Baixe o instalador', 'Na página, clique em <b>Baixar instalador</b>. Ele vai para a pasta Downloads.'],
+    ['Extraia o arquivo', 'Botão direito no arquivo → <b>Extrair Tudo...</b>'],
+    ['Confirme', 'Clique em <b>Extrair</b>. A pasta abre sozinha.'],
+    ['Abra o INSTALAR', 'Feche o Minecraft e o launcher. <b>Dois cliques</b> em INSTALAR.'],
+    ['Tela azul? Normal.', 'O Windows avisa em arquivos baixados. Clique em <b>Mais informações</b>.'],
+    ['Executar assim mesmo', 'Clique em <b>Executar assim mesmo</b>. Sem tela azul? Pule este passo.'],
+    ['Digite S', 'Na janela preta, digite <code>S</code> e aperte <b>Enter</b>.'],
+    ['Espere o PRONTO!', 'Ele baixa os 92 mods sozinho (1 ou 2 minutos).'],
+    ['Escolha a versão', 'No TLauncher, selecione <code>fabric-loader-0.20.1-1.21.1</code>.'],
+    ['Mais memória', 'Na engrenagem ⚙, coloque <b>6144 MB</b> ou mais. Salve e entre no jogo.'],
+    ['Entre no servidor', 'Em <b>Multijogador</b>, o servidor já está no topo da lista.'],
+    ['Crie sua senha', 'Na 1ª vez: <code>/register senha senha</code> · Nas próximas: <code>/login senha</code>']
+  ];
+  var id = (location.hash || '#intro').slice(1), h = '';
+  if (id === 'intro') {
+    h = '<div class="s on heroimg"><div class="centro"><div class="tit">Servidor dos Amigões</div>' +
+        '<div class="sub">Como instalar o modpack</div><div class="selo">Tutorial · 12 passos</div></div></div>';
+  } else if (id === 'fim') {
+    h = '<div class="s on heroimg"><div class="centro"><div class="tit">Bora jogar!</div>' +
+        '<div class="ip"><small>IP</small>amigoes.jogar.io</div>' +
+        '<div class="url">duartejj.github.io/servidor-dos-amigoes</div></div></div>';
+  } else {
+    var n = parseInt(id.slice(1), 10), p = passos[n - 1];
+    h = '<div class="s on terra"><div class="topo"><span class="num">PASSO ' + n + '</span><div><h2>' + p[0] + '</h2><p>' + p[1] + '</p></div></div>' +
+        '<div class="foto"><img src="../../docs/img/passo-' + n + '.png"></div>' +
+        '<div class="barra"><i style="width:' + (n / 12 * 100) + '%"></i></div></div>';
+  }
+  document.getElementById('raiz').innerHTML = h;
+</script>
+</body>
+</html>

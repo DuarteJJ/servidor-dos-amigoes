@@ -5,129 +5,217 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Servidor dos Amigões — Modpack</title>
 <meta name="description" content="Como instalar o modpack do Servidor dos Amigões: Minecraft 1.21.1 com Fabric.">
+<link rel="stylesheet" href="fonts.css">
 <style>
   :root {
-    --bg: #14161a; --card: #1d2026; --line: #2c3038; --text: #e8e6e3; --muted: #9aa0a8;
-    --green: #5fbf4a; --gold: #e3b341;
+    --preto: #0f0f10; --escuro: #1a1a1c; --card: #232326; --linha: #3a3a3e;
+    --texto: #f2f2f2; --suave: #b4b4ba;
+    --verde: #3c8527; --verde-claro: #52a535; --verde-escuro: #1d4d13;
+    --ouro: #ffd60a;
+    --pixel: "Press Start 2P", "Noto Sans", monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 900px; margin: 0 auto; padding: 48px 20px 80px; }
-  h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 4px; color: var(--green); letter-spacing: -0.02em; }
-  h2 { font-size: 1.5rem; margin: 64px 0 8px; }
-  .sub { color: var(--gold); font-size: 1.15rem; margin: 0 0 24px; }
-  .muted { color: var(--muted); }
-  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-  .tag { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 0.9rem; color: var(--muted); }
-  .topo { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
-  .ip { flex: 1 1 300px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
-  .ip code { font-size: 1.25rem; }
-  .ip .lbl { color: var(--muted); }
-  button, .btn { font: inherit; cursor: pointer; border: 0; border-radius: 8px; padding: 10px 18px; text-decoration: none; display: inline-flex; align-items: center; font-weight: 700; }
-  .btn-main { background: var(--green); color: #0d1a09; font-size: 1.15rem; padding: 16px 28px; }
-  .btn-main:hover { background: #72d35c; }
-  .btn-sec { background: #2a2e36; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
-  .btn-sec:hover { border-color: var(--green); }
-  code { background: #2a2e36; padding: 2px 7px; border-radius: 4px; font-size: 0.92em; }
-  .passo { margin-top: 40px; }
-  .passo-h { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px; }
-  .num { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--green); color: #0d1a09; font-weight: 800; display: grid; place-items: center; font-size: 1.1rem; transform: translateY(6px); }
-  .passo-h h3 { margin: 0; font-size: 1.2rem; }
-  .passo-h p { margin: 4px 0 0; color: var(--muted); }
-  .passo img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
-  .aviso { background: #2b2412; border: 1px solid #5a4a1c; border-radius: 12px; padding: 14px 18px; margin-top: 16px; }
-  .aviso b { color: var(--gold); }
-  footer { margin-top: 64px; color: var(--muted); font-size: 0.9rem; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--escuro); color: var(--texto); font: 17px/1.65 "Noto Sans", system-ui, "Segoe UI", sans-serif; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  /* barra do topo */
+  .nav { position: sticky; top: 0; z-index: 50; background: var(--preto); border-bottom: 2px solid #000; }
+  .nav-in { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; gap: 14px; }
+  .marca { font: 400 .85rem/1.3 var(--pixel); letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; gap: 12px; }
+  .cubo { width: 28px; height: 28px; background: url(img/terra.png) 0 0 / 28px 28px; image-rendering: pixelated; box-shadow: inset 0 9px 0 #5fa83a, 0 0 0 2px #000; }
+  .nav .espaco { flex: 1; }
+  .nav a.link { text-decoration: none; color: var(--suave); font-weight: 600; font-size: .95rem; padding: 6px 10px; }
+  .nav a.link:hover { color: #fff; }
+
+  /* botões em bloco */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 400 .85rem/1.2 var(--pixel); text-transform: uppercase; letter-spacing: 0;
+         text-decoration: none; cursor: pointer; border: 2px solid #000; padding: 14px 26px 18px; color: #fff; user-select: none; }
+  .btn-verde { background: var(--verde); box-shadow: inset 0 -5px 0 var(--verde-escuro), inset 0 3px 0 var(--verde-claro); }
+  .btn-verde:hover { background: #47992f; }
+  .btn-verde:active { box-shadow: inset 0 -2px 0 var(--verde-escuro), inset 0 3px 0 var(--verde-claro); transform: translateY(2px); }
+  .btn-cinza { background: #d0d1d4; color: #1a1a1a; box-shadow: inset 0 -5px 0 #58585a, inset 0 3px 0 #ffffff; }
+  .btn-cinza:hover { background: #e2e3e6; }
+  .btn-peq { font-size: .7rem; padding: 9px 14px 12px; }
+  .btn-peq.btn-verde { box-shadow: inset 0 -4px 0 var(--verde-escuro), inset 0 2px 0 var(--verde-claro); }
+
+  /* hero */
+  .hero { position: relative; min-height: 640px; display: flex; align-items: center; justify-content: center; text-align: center;
+          background: url(img/hero.png) center bottom / cover no-repeat; image-rendering: pixelated; border-bottom: 2px solid #000; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.35) 55%, rgba(0,0,0,.75)); }
+  .hero-in { position: relative; padding: 60px 20px; max-width: 900px; image-rendering: auto; }
+  .hero h1 { font: 400 clamp(1.7rem, 5vw, 3.4rem)/1.35 var(--pixel); margin: 0; color: #fff; letter-spacing: 0;
+             text-shadow: 4px 4px 0 #2b2b2b, 0 0 30px rgba(0,0,0,.4); }
+  .hero .sub { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin: 18px auto 34px; max-width: 620px; text-shadow: 2px 2px 0 rgba(0,0,0,.6); }
+  .acoes { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .ip { margin: 30px auto 0; display: inline-flex; align-items: center; gap: 14px; background: rgba(0,0,0,.65); border: 2px solid #000; box-shadow: inset 0 0 0 2px rgba(255,255,255,.08); padding: 10px 12px 10px 18px; }
+  .ip span { color: var(--suave); font-weight: 600; }
+  .ip code { font: 400 1rem var(--pixel); color: #fff; }
+
+  /* faixas */
+  .faixa-terra { height: 32px; background: url(img/terra.png) 0 0 / 32px 32px; image-rendering: pixelated; border-top: 2px solid #000; border-bottom: 2px solid #000; box-shadow: inset 0 8px 0 #5fa83a; }
+  .secao { max-width: 1200px; margin: 0 auto; padding: 72px 20px; }
+  .secao-h { text-align: center; margin-bottom: 40px; }
+  .secao-h h2 { font: 400 clamp(1.3rem, 3vw, 2rem)/1.4 var(--pixel); margin: 0 0 14px; }
+  .secao-h p { color: var(--suave); margin: 0; }
+
+  /* recursos */
+  .recursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .rec { background: var(--card); border: 2px solid #000; box-shadow: inset 0 0 0 2px var(--linha); padding: 22px 22px 20px; }
+  .rec b { display: block; font: 400 1rem/1.5 var(--pixel); color: var(--ouro); margin-bottom: 8px; }
+  .rec span { color: var(--suave); font-size: .95rem; }
+
+  /* vídeo */
+  .fundo-pedra { background: var(--preto); }
+  .moldura { max-width: 1000px; margin: 0 auto; border: 2px solid #000; box-shadow: inset 0 0 0 2px var(--linha), 8px 8px 0 rgba(0,0,0,.5); background: #000; padding: 6px; }
+  .moldura video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+
+  /* passos */
+  .passos { display: grid; gap: 28px; }
+  .passo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0; background: var(--card); border: 2px solid #000; box-shadow: inset 0 0 0 2px var(--linha); }
+  .passo:nth-child(even) { grid-template-columns: 1fr 1.55fr; }
+  .passo:nth-child(even) .foto { order: 2; }
+  .foto { border-right: 2px solid #000; background: #000; }
+  .passo:nth-child(even) .foto { border-right: 0; border-left: 2px solid #000; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .txt { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }
+  .num { font: 400 .75rem/1.4 var(--pixel); color: #0f0f10; background: var(--ouro); display: inline-block; padding: 3px 12px 5px; border: 2px solid #000; align-self: flex-start; margin-bottom: 14px; letter-spacing: .05em; }
+  .txt h3 { font: 400 1.05rem/1.5 var(--pixel); margin: 0 0 12px; }
+  .txt p { margin: 0; color: #d8d8dc; }
+  .txt code { background: #000; border: 1px solid var(--linha); padding: 1px 7px; font-size: .92em; color: #fff; }
+  .nota { margin-top: 16px; padding: 12px 14px; background: #2d2914; border: 2px solid #000; box-shadow: inset 0 0 0 2px #4d4520; font-size: .95rem; color: #f0e6b4; }
+  .nota b { color: var(--ouro); }
+
+  .final { text-align: center; }
+  .final h2 { font: 400 clamp(1.3rem, 3vw, 2rem)/1.4 var(--pixel); margin: 0 0 26px; }
+
+  footer { background: var(--preto); border-top: 2px solid #000; color: #8c8c92; font-size: .88rem; }
+  footer .secao { padding: 34px 20px; text-align: center; }
+
+  @media (max-width: 820px) {
+    .passo, .passo:nth-child(even) { grid-template-columns: 1fr; }
+    .passo:nth-child(even) .foto { order: 0; border-left: 0; }
+    .foto { border-right: 0; border-bottom: 2px solid #000; }
+    .passo:nth-child(even) .foto { border-bottom: 2px solid #000; }
+    .nav a.link { display: none; }
+    .hero { min-height: 560px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Servidor dos Amigões</h1>
-  <p class="sub">Modpack oficial do servidor</p>
-  <div class="tags">
-    <span class="tag">Minecraft 1.21.1</span>
-    <span class="tag">Fabric</span>
-    <span class="tag">92 mods</span>
-    <span class="tag">Voice chat</span>
-    <span class="tag">TLauncher e launcher oficial</span>
-  </div>
 
-  <div class="topo">
-    <a class="btn btn-main" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Instalador-Servidor-dos-Amigoes.zip">⬇ Baixar instalador</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="marca" href="#"><span class="cubo" aria-hidden="true"></span>Servidor dos Amigões</a>
+    <span class="espaco"></span>
+    <a class="link" href="#video">Vídeo</a>
+    <a class="link" href="#passos">Passo a passo</a>
+    <a class="btn btn-verde btn-peq" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Instalador-Servidor-dos-Amigoes.zip">Baixar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1>Servidor dos Amigões</h1>
+    <p class="sub">O modpack do servidor em um instalador só. Baixa os mods, deixa tudo em português e já coloca o servidor na sua lista.</p>
+    <div class="acoes">
+      <a class="btn btn-verde" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Instalador-Servidor-dos-Amigoes.zip">⬇ Baixar instalador</a>
+      <a class="btn btn-cinza" href="#video">▶ Ver tutorial</a>
+    </div>
     <div class="ip">
-      <span class="lbl">IP:</span>
+      <span>IP</span>
       <code id="ip">amigoes.jogar.io</code>
-      <button class="btn-sec" id="copiar" type="button">Copiar</button>
+      <button class="btn btn-cinza btn-peq" id="copiar" type="button">Copiar</button>
     </div>
   </div>
+</section>
 
-  <h2>Como instalar</h2>
-  <p class="muted">Leva uns 5 minutos. Siga as imagens.</p>
+<section class="secao">
+  <div class="recursos">
+    <div class="rec"><b>1.21.1</b><span>Minecraft com Fabric</span></div>
+    <div class="rec"><b>92 mods</b><span>Baixados direto do CurseForge</span></div>
+    <div class="rec"><b>Voice chat</b><span>Segure <code>V</code> para falar</span></div>
+    <div class="rec"><b>TLauncher</b><span>E também o launcher oficial</span></div>
+  </div>
+</section>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">1</span><div><h3>Baixe o instalador</h3><p>Clique no botão verde lá em cima. O arquivo vai para a pasta Downloads.</p></div></div>
-    <img src="img/passo-1.png" alt="Botão Baixar instalador na página" loading="lazy" width="1200" height="720">
-  </section>
+<div class="faixa-terra" aria-hidden="true"></div>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">2</span><div><h3>Extraia o arquivo</h3><p>Na pasta Downloads, clique com o <b>botão direito</b> no arquivo e escolha <b>Extrair Tudo...</b></p></div></div>
-    <img src="img/passo-2.png" alt="Menu do botão direito com a opção Extrair Tudo" loading="lazy" width="1200" height="720">
-  </section>
+<section class="fundo-pedra" id="video">
+  <div class="secao">
+    <div class="secao-h"><h2>Tutorial em vídeo</h2><p>Pouco mais de um minuto, do download até entrar no servidor.</p></div>
+    <div class="moldura">
+      <video controls preload="metadata" poster="img/video-capa.png">
+        <source src="video/tutorial.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">3</span><div><h3>Confirme</h3><p>Clique em <b>Extrair</b>. A pasta vai abrir sozinha.</p></div></div>
-    <img src="img/passo-3.png" alt="Janela de extração com o botão Extrair" loading="lazy" width="1200" height="720">
-  </section>
+<div class="faixa-terra" aria-hidden="true"></div>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">4</span><div><h3>Abra o instalador</h3><p>Feche o Minecraft e o launcher. Depois dê <b>dois cliques</b> em <b>INSTALAR</b>.</p></div></div>
-    <img src="img/passo-4.png" alt="Pasta extraída com o arquivo INSTALAR destacado" loading="lazy" width="1200" height="720">
-  </section>
+<section class="secao" id="passos">
+  <div class="secao-h"><h2>Passo a passo</h2><p>Prefere ler? Siga as imagens. Leva uns 5 minutos.</p></div>
+  <div class="passos">
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">5</span><div><h3>Se o Windows avisar, libere</h3><p>Pode aparecer uma tela azul. Isso é normal com arquivos baixados. Clique em <b>Mais informações</b>…</p></div></div>
-    <img src="img/passo-5.png" alt="Aviso do SmartScreen com o link Mais informações" loading="lazy" width="1200" height="720">
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-1.png" alt="Botão Baixar instalador na página" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 1</span><h3>Baixe o instalador</h3><p>Clique em <b>Baixar instalador</b>. O arquivo vai para a sua pasta Downloads.</p></div></article>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">6</span><div><h3>…e em Executar assim mesmo</h3><p>Se a tela azul não apareceu, pule este passo.</p></div></div>
-    <img src="img/passo-6.png" alt="Aviso do SmartScreen com o botão Executar assim mesmo" loading="lazy" width="1200" height="720">
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-2.png" alt="Menu do botão direito com Extrair Tudo" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 2</span><h3>Extraia o arquivo</h3><p>Clique com o <b>botão direito</b> no arquivo e escolha <b>Extrair Tudo...</b></p></div></article>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">7</span><div><h3>Confirme a instalação</h3><p>Uma janela preta vai abrir. Digite <code>S</code> e aperte <b>Enter</b>.</p></div></div>
-    <img src="img/passo-7.png" alt="Janela do instalador perguntando Continuar S/N" loading="lazy" width="1200" height="720">
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-3.png" alt="Janela de extração com o botão Extrair" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 3</span><h3>Confirme</h3><p>Clique em <b>Extrair</b>. A pasta abre sozinha quando terminar.</p></div></article>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">8</span><div><h3>Espere terminar</h3><p>Ele baixa os 92 mods sozinho. Quando aparecer <b>PRONTO!</b>, aperte qualquer tecla para fechar.</p></div></div>
-    <img src="img/passo-8.png" alt="Instalador mostrando PRONTO! Modpack instalado" loading="lazy" width="1200" height="720">
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-4.png" alt="Pasta com o arquivo INSTALAR destacado" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 4</span><h3>Abra o INSTALAR</h3><p>Feche o Minecraft e o launcher. Depois dê <b>dois cliques</b> em <b>INSTALAR</b>.</p></div></article>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">9</span><div><h3>No TLauncher, escolha a versão</h3><p>Abra o TLauncher e, na lista de versões, escolha <code>fabric-loader-0.20.1-1.21.1</code>.</p></div></div>
-    <img src="img/passo-9.png" alt="TLauncher com a versão fabric-loader-0.20.1-1.21.1 selecionada" loading="lazy" width="1200" height="720">
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-5.png" alt="Aviso azul do Windows com Mais informações" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 5</span><h3>Tela azul? Normal.</h3><p>O Windows avisa em todo arquivo baixado da internet. Clique em <b>Mais informações</b>.</p></div></article>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">10</span><div><h3>Aumente a memória</h3><p>Clique na <b>engrenagem ⚙</b> e coloque a memória em <b>pelo menos 6144 MB</b> (6 GB). Salve e clique em <b>Entrar no jogo</b>.</p></div></div>
-    <img src="img/passo-10.png" alt="Configurações do TLauncher com a memória em 6144 MB" loading="lazy" width="1200" height="720">
-    <div class="aviso"><b>Usa o launcher oficial?</b> Pule os passos 9 e 10: só escolha o perfil <b>Servidor dos Amigões</b> ao lado do botão Jogar. A memória já vem configurada.</div>
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-6.png" alt="Botão Executar assim mesmo" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 6</span><h3>Executar assim mesmo</h3><p>Clique em <b>Executar assim mesmo</b>. Se a tela azul não apareceu, pule este passo.</p></div></article>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">11</span><div><h3>Entre no servidor</h3><p>O jogo já abre em português. Vá em <b>Multijogador</b>: o servidor já está no topo da lista.</p></div></div>
-    <img src="img/passo-11.png" alt="Lista de servidores com o Servidor dos Amigões no topo" loading="lazy" width="1200" height="720">
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-7.png" alt="Instalador perguntando Continuar S/N" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 7</span><h3>Digite S</h3><p>Na janela preta, digite <code>S</code> e aperte <b>Enter</b>.</p></div></article>
 
-  <section class="passo">
-    <div class="passo-h"><span class="num">12</span><div><h3>Crie sua senha</h3><p>Na primeira vez, aperte <code>T</code> e digite <code>/register suasenha suasenha</code>. Nas próximas vezes, use <code>/login suasenha</code>.</p></div></div>
-    <img src="img/passo-12.png" alt="Chat do jogo com o comando register" loading="lazy" width="1200" height="720">
-    <div class="aviso"><b>Importante:</b> crie a senha logo na primeira vez que entrar. Ela protege o seu nick: sem ela, outra pessoa poderia entrar com o seu nome.</div>
-  </section>
+    <article class="passo"><div class="foto"><img src="img/passo-8.png" alt="Instalador mostrando PRONTO" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 8</span><h3>Espere o PRONTO!</h3><p>Ele baixa os 92 mods sozinho, em 1 ou 2 minutos. Quando aparecer <b>PRONTO!</b>, aperte qualquer tecla.</p></div></article>
 
-  <footer>Servidor dos Amigões · Os mods são baixados direto do CurseForge e pertencem aos seus autores.</footer>
-</main>
+    <article class="passo"><div class="foto"><img src="img/passo-9.png" alt="TLauncher com a versão Fabric selecionada" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 9</span><h3>Escolha a versão</h3><p>No TLauncher, selecione <code>fabric-loader-0.20.1-1.21.1</code> na lista de versões.</p></div></article>
+
+    <article class="passo"><div class="foto"><img src="img/passo-10.png" alt="Configuração de memória em 6144 MB" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 10</span><h3>Mais memória</h3><p>Na <b>engrenagem ⚙</b>, coloque <b>pelo menos 6144 MB</b> de memória, salve e clique em <b>Entrar no jogo</b>.</p>
+        <div class="nota"><b>Launcher oficial?</b> Pule os passos 9 e 10. É só escolher o perfil <b>Servidor dos Amigões</b>.</div></div></article>
+
+    <article class="passo"><div class="foto"><img src="img/passo-11.png" alt="Lista de servidores com o Servidor dos Amigões" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 11</span><h3>Entre no servidor</h3><p>O jogo já abre em português. Em <b>Multijogador</b>, o servidor já está no topo da lista.</p></div></article>
+
+    <article class="passo"><div class="foto"><img src="img/passo-12.png" alt="Chat com o comando register" loading="lazy" width="1200" height="720"></div>
+      <div class="txt"><span class="num">PASSO 12</span><h3>Crie sua senha</h3><p>Na primeira vez, aperte <code>T</code> e digite <code>/register suasenha suasenha</code>. Nas próximas, <code>/login suasenha</code>.</p>
+        <div class="nota"><b>Importante:</b> a senha protege o seu nick. Sem ela, outra pessoa poderia entrar com o seu nome.</div></div></article>
+
+  </div>
+</section>
+
+<div class="faixa-terra" aria-hidden="true"></div>
+
+<section class="fundo-pedra">
+  <div class="secao final">
+    <h2>Bora jogar?</h2>
+    <a class="btn btn-verde" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Instalador-Servidor-dos-Amigoes.zip">⬇ Baixar instalador</a>
+  </div>
+</section>
+
+<footer>
+  <div class="secao">
+    Servidor dos Amigões · Os mods são baixados do CurseForge e pertencem aos seus autores.<br>
+    Não é um produto oficial do Minecraft. Não aprovado pela Mojang ou pela Microsoft, nem associado a elas.
+  </div>
+</footer>
+
 <script>
   document.getElementById('copiar').addEventListener('click', function () {
     var b = this;
