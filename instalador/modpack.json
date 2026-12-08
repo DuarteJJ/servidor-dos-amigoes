@@ -1,6 +1,6 @@
 {
     "nome":  "Servidor dos Amigões",
-    "versao":  "1.0.0",
+    "versao":  "1.0.1",
     "minecraft":  "1.21.1",
     "fabricLoader":  "0.20.1",
     "versionId":  "fabric-loader-0.20.1-1.21.1",
@@ -274,6 +274,14 @@
                      "cfArquivo":  5918198
                  },
                  {
+                     "arquivo":  "disablenarrator-1.0.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/tc1jAIHR/versions/1fux8vSp/disablenarrator-1.0.0.jar",
+                     "tamanho":  55300,
+                     "sha256":  "84acdd702129bc5f2ca325e7bf8d91ac2f78e8e0ac18959e231b4d1d77430005",
+                     "mrProjeto":  "tc1jAIHR",
+                     "mrVersao":  "1fux8vSp"
+                 },
+                 {
                      "arquivo":  "doubledoors-1.21.1-7.5.jar",
                      "url":  "https://edge.forgecdn.net/files/9255/519/doubledoors-1.21.1-7.5.jar",
                      "tamanho":  71436,
@@ -378,6 +386,14 @@
                      "cfArquivo":  7530359
                  },
                  {
+                     "arquivo":  "freecamera-1.21.1-fabric-2.2.0.jar",
+                     "url":  "https://cdn.modrinth.com/data/fqm3K0r7/versions/N5xCz2se/freecamera-1.21.1-fabric-2.2.0.jar",
+                     "tamanho":  41878,
+                     "sha256":  "95924ce5fbd137225ca5fc598ff39d02f402d892dc359d689497ce26566bff1c",
+                     "mrProjeto":  "fqm3K0r7",
+                     "mrVersao":  "N5xCz2se"
+                 },
+                 {
                      "arquivo":  "fzzy_config-0.7.7+1.21.jar",
                      "url":  "https://edge.forgecdn.net/files/8883/577/fzzy_config-0.7.7%2b1.21.jar",
                      "tamanho":  2387721,
@@ -394,14 +410,6 @@
                      "cfArquivo":  9938989
                  },
                  {
-                     "arquivo":  "immersivelanterns-fabric-1.0.6-1.21.1.jar",
-                     "url":  "https://edge.forgecdn.net/files/6052/950/immersivelanterns-fabric-1.0.6-1.21.1.jar",
-                     "tamanho":  802245,
-                     "sha256":  "2eafb83673b1408c279dff076ae620c7f8209d9e53108e058fdc18a8e1ac697f",
-                     "cfProjeto":  1116812,
-                     "cfArquivo":  6052950
-                 },
-                 {
                      "arquivo":  "immersive_melodies-fabric-0.8.6-1.21.1.jar",
                      "url":  "https://edge.forgecdn.net/files/10061/554/immersive_melodies-fabric-0.8.6-1.21.1.jar",
                      "tamanho":  5584567,
@@ -416,6 +424,22 @@
                      "sha256":  "d395c6792bc1584803134b4f022b5927fe3a1e9387f710064c17ee0a5eb57c69",
                      "cfProjeto":  639584,
                      "cfArquivo":  10043936
+                 },
+                 {
+                     "arquivo":  "immersivelanterns-fabric-1.0.6-1.21.1.jar",
+                     "url":  "https://edge.forgecdn.net/files/6052/950/immersivelanterns-fabric-1.0.6-1.21.1.jar",
+                     "tamanho":  802245,
+                     "sha256":  "2eafb83673b1408c279dff076ae620c7f8209d9e53108e058fdc18a8e1ac697f",
+                     "cfProjeto":  1116812,
+                     "cfArquivo":  6052950
+                 },
+                 {
+                     "arquivo":  "InventoryProfilesNext-fabric-1.21.1-2.2.6.jar",
+                     "url":  "https://cdn.modrinth.com/data/O7RBXm3n/versions/h1db7jG7/InventoryProfilesNext-fabric-1.21.1-2.2.6.jar",
+                     "tamanho":  1331935,
+                     "sha256":  "b69ac6f98e99042d6edd755242bf76d35eea4342559d2b1d88160e556c629177",
+                     "mrProjeto":  "O7RBXm3n",
+                     "mrVersao":  "h1db7jG7"
                  },
                  {
                      "arquivo":  "iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
@@ -474,6 +498,14 @@
                      "cfArquivo":  8036396
                  },
                  {
+                     "arquivo":  "libIPN-fabric-1.21.1-6.6.3.jar",
+                     "url":  "https://cdn.modrinth.com/data/onSQdWhM/versions/PSscYPRs/libIPN-fabric-1.21.1-6.6.3.jar",
+                     "tamanho":  636114,
+                     "sha256":  "e26e788c5c3542353c0c45fba231e9208a01b182d890815c22df40a1946b903e",
+                     "mrProjeto":  "onSQdWhM",
+                     "mrVersao":  "PSscYPRs"
+                 },
+                 {
                      "arquivo":  "mcw-bridges-3.1.2-mc1.21.1fabric.jar",
                      "url":  "https://edge.forgecdn.net/files/7628/29/mcw-bridges-3.1.2-mc1.21.1fabric.jar",
                      "tamanho":  666524,
@@ -530,6 +562,14 @@
                      "cfArquivo":  9960767
                  },
                  {
+                     "arquivo":  "moremousetweaks-fabric-1.1.1+1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/S8drsznD/versions/sw6cZo0y/moremousetweaks-fabric-1.1.1%2B1.21.1.jar",
+                     "tamanho":  118214,
+                     "sha256":  "a10b8365593f594a25854f92661d9ef222f5ea472eca4e655fcfc3d266aa3698",
+                     "mrProjeto":  "S8drsznD",
+                     "mrVersao":  "sw6cZo0y"
+                 },
+                 {
                      "arquivo":  "MouseTweaks-fabric-mc1.21-2.26.jar",
                      "url":  "https://edge.forgecdn.net/files/5437/294/MouseTweaks-fabric-mc1.21-2.26.jar",
                      "tamanho":  75984,
@@ -560,6 +600,14 @@
                      "sha256":  "c6589e3a95ee6dbced2442682caeec53789999bc6a2883f9919e039b1bee98c6",
                      "cfProjeto":  241160,
                      "cfArquivo":  6204047
+                 },
+                 {
+                     "arquivo":  "notenoughanimations-fabric-1.12.7-mc1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/MPCX6s5C/versions/pPdRjl6T/notenoughanimations-fabric-1.12.7-mc1.21.1.jar",
+                     "tamanho":  1876209,
+                     "sha256":  "bb80a203642110f110188cca5de0700a04c9004238b58594f3b43394283180c5",
+                     "mrProjeto":  "MPCX6s5C",
+                     "mrVersao":  "pPdRjl6T"
                  },
                  {
                      "arquivo":  "OctoLib-FABRIC-0.6.3.3-1.21.jar",
@@ -600,6 +648,14 @@
                      "sha256":  "bc47b33c864b463167998680c296f513e6d06b42de6db03db0f274ae1f2ee671",
                      "cfProjeto":  388800,
                      "cfArquivo":  6794587
+                 },
+                 {
+                     "arquivo":  "polytone-1.21-5.3.8-fabric.jar",
+                     "url":  "https://cdn.modrinth.com/data/3qAYkBMB/versions/bBFR7qsr/polytone-1.21-5.3.8-fabric.jar",
+                     "tamanho":  1818036,
+                     "sha256":  "4ea58d550d34359a328a5e2d0547e70eddc17862e9ed0dec7cbf528a9c9470d4",
+                     "mrProjeto":  "3qAYkBMB",
+                     "mrVersao":  "bBFR7qsr"
                  },
                  {
                      "arquivo":  "prickle-fabric-1.21.1-21.1.11.jar",
@@ -760,6 +816,22 @@
                      "sha256":  "814ea0db4bddf0bbc7beb316490e5f709e067203bbe1b8780ef3b2dde267ccc3",
                      "cfProjeto":  1104882,
                      "cfArquivo":  6533722
+                 },
+                 {
+                     "arquivo":  "veinminer-client-fabric-2.14.1+1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/dxa0Bm8m/versions/FPuYteZu/veinminer-client-fabric-2.14.1%2B1.21.1.jar",
+                     "tamanho":  269254,
+                     "sha256":  "e93b08565b348471a730e3b0857431fa63d650ec3aea8386d8dab8c8e5b41a7e",
+                     "mrProjeto":  "dxa0Bm8m",
+                     "mrVersao":  "FPuYteZu"
+                 },
+                 {
+                     "arquivo":  "veinminer-fabric-2.14.1+1.21.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/OhduvhIc/versions/54SOuTss/veinminer-fabric-2.14.1%2B1.21.1.jar",
+                     "tamanho":  1300728,
+                     "sha256":  "51e917e33521ea342ee4126ad42c460cb0449a972447f45dfcc2a346c7f08785",
+                     "mrProjeto":  "OhduvhIc",
+                     "mrVersao":  "54SOuTss"
                  },
                  {
                      "arquivo":  "voicechat-fabric-1.21.1-2.6.22.jar",

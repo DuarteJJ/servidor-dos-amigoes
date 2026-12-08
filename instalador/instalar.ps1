@@ -1,6 +1,6 @@
 # Instalador do modpack do Servidor dos Amigoes
 # Funciona com TLauncher e com o launcher oficial do Minecraft.
-# Os mods sao baixados direto do CurseForge e conferidos por SHA-256.
+# Os mods sao baixados direto do CurseForge/Modrinth e conferidos por SHA-256.
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -148,7 +148,7 @@ Escrever ''
 Escrever 'O instalador vai:'
 Escrever '  1. Instalar o Fabric'
 Escrever '  2. Guardar seus mods atuais em uma pasta de backup'
-Escrever '  3. Baixar os mods do modpack (direto do CurseForge)'
+Escrever '  3. Baixar os mods do modpack (direto do CurseForge/Modrinth)'
 Escrever '  4. Copiar as configs do modpack'
 Escrever '  5. Deixar o jogo em portugues e ajustar as teclas'
 Escrever "  6. Adicionar o servidor $($pack.servidor.ip) na lista de multiplayer"

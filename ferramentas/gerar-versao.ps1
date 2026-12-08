@@ -1,5 +1,6 @@
 # Gera uma nova versao do modpack a partir da instancia do CurseForge.
 # Uso: powershell -ExecutionPolicy Bypass -File ferramentas\gerar-versao.ps1 -Versao 1.0.1
+#      (opcional) -PastaMods "$env:APPDATA\.minecraft\mods"   para usar outra pasta de mods
 #
 # - Atualiza instalador\modpack.json (lista de mods, links, SHA-256) e instalador\config
 # - Confere se todos os links do CurseForge funcionam
@@ -8,8 +9,12 @@
 
 param(
     [Parameter(Mandatory = $true)][string]$Versao,
-    [string]$Instancia = 'C:\Users\joaov\curseforge\minecraft\Instances\ifk mine'
+    [string]$Instancia = 'C:\Users\joaov\curseforge\minecraft\Instances\ifk mine',
+    # pasta de onde vem a lista de mods (padrao: a da instancia). Mods que nao
+    # estao registrados no CurseForge sao procurados no Modrinth pelo SHA-1.
+    [string]$PastaMods = ''
 )
+if (-not $PastaMods) { $PastaMods = Join-Path $Instancia 'mods' }
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -26,26 +31,60 @@ $pack = [IO.File]::ReadAllText((Join-Path $ins 'modpack.json'), [Text.Encoding]:
 $inst = [IO.File]::ReadAllText((Join-Path $Instancia 'minecraftinstance.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
 
 # --- mods
-$jars = Get-ChildItem (Join-Path $Instancia 'mods') -Filter *.jar
+$jars = Get-ChildItem $PastaMods -Filter *.jar | Sort-Object Name
 $addons = @{}
-foreach ($a in $inst.installedAddons) { $addons[$a.installedFile.fileName] = $a }
-$semCf = $jars | Where-Object { -not $addons.ContainsKey($_.Name) }
-if ($semCf) { throw "Mods sem registro no CurseForge (adicione pelo app): $($semCf.Name -join ', ')" }
+foreach ($a in $inst.installedAddons) {
+    $h = $null
+    $p = Join-Path (Join-Path $Instancia 'mods') $a.installedFile.fileName
+    if (Test-Path $p) { $h = (Get-FileHash $p -Algorithm SHA256).Hash }
+    $addons[$a.installedFile.fileName] = @{ addon = $a; sha256 = $h }
+}
+# CurseForge so vale se o arquivo for identico ao da instancia
+$semCf = @($jars | Where-Object {
+    -not $addons.ContainsKey($_.Name) -or
+    $addons[$_.Name].sha256 -ne (Get-FileHash $_.FullName -Algorithm SHA256).Hash })
+
+# --- Modrinth (busca pelo SHA-1)
+$modrinth = @{}
+if ($semCf) {
+    $sha1 = @{}
+    foreach ($j in $semCf) { $sha1[$j.Name] = (Get-FileHash $j.FullName -Algorithm SHA1).Hash.ToLower() }
+    $body = @{ hashes = @($sha1.Values); algorithm = 'sha1' } | ConvertTo-Json
+    $resp = Invoke-RestMethod -Method Post 'https://api.modrinth.com/v2/version_files' -Body $body `
+        -ContentType 'application/json' -UserAgent 'amigoes-modpack-build/1.0'
+    foreach ($j in $semCf) {
+        $v = $resp.($sha1[$j.Name])
+        if ($v) { $modrinth[$j.Name] = @{ versao = $v; arquivo = ($v.files | Where-Object { $_.hashes.sha1 -eq $sha1[$j.Name] })[0] } }
+    }
+    $faltando = $semCf | Where-Object { -not $modrinth.ContainsKey($_.Name) }
+    if ($faltando) { throw "Mods sem link no CurseForge nem no Modrinth: $($faltando.Name -join ', ')" }
+}
 
 $mods = @()
 foreach ($j in $jars) {
-    $a = $addons[$j.Name]
-    $url = $a.installedFile.downloadUrl -replace ' ', '%20'
+    if ($modrinth.ContainsKey($j.Name)) {
+        $mr = $modrinth[$j.Name]
+        $url = $mr.arquivo.url
+    } else {
+        $a = $addons[$j.Name].addon
+        $url = $a.installedFile.downloadUrl -replace ' ', '%20'
+    }
     $r = Invoke-WebRequest -UseBasicParsing -Method Head $url -UserAgent 'amigoes-modpack-build/1.0'
     if ([int64]$r.Headers['Content-Length'] -ne $j.Length) { throw "Tamanho diferente no CDN: $($j.Name)" }
-    $mods += [ordered]@{
-        arquivo   = $j.Name
-        url       = $url
-        tamanho   = $j.Length
-        sha256    = (Get-FileHash $j.FullName -Algorithm SHA256).Hash.ToLower()
-        cfProjeto = $a.addonID
-        cfArquivo = $a.installedFile.id
+    $m = [ordered]@{
+        arquivo = $j.Name
+        url     = $url
+        tamanho = $j.Length
+        sha256  = (Get-FileHash $j.FullName -Algorithm SHA256).Hash.ToLower()
     }
+    if ($modrinth.ContainsKey($j.Name)) {
+        $m.mrProjeto = $mr.versao.project_id
+        $m.mrVersao  = $mr.versao.id
+    } else {
+        $m.cfProjeto = $a.addonID
+        $m.cfArquivo = $a.installedFile.id
+    }
+    $mods += $m
 }
 Write-Host "Mods conferidos: $($mods.Count)"
 
