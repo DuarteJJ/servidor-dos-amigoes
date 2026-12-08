@@ -106,6 +106,20 @@ Remove-Item $cfgDst -Recurse -Force -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $Instancia 'config') $cfgDst -Recurse
 foreach ($e in $excluir) { Remove-Item (Join-Path $cfgDst $e) -Recurse -Force -ErrorAction SilentlyContinue }
 
+# configs de mods que nao estao na instancia do CurseForge: vem da pasta config
+# ao lado de -PastaMods (ex.: .minecraft\config). So os arquivos listados aqui.
+$configsExtras = @(
+    'inventoryprofilesnext\inventoryprofiles.json'   # sem a barra de perfis e sem as setas do auto refill
+)
+$cfgExtra = Join-Path (Split-Path $PastaMods -Parent) 'config'
+foreach ($c in $configsExtras) {
+    $o = Join-Path $cfgExtra $c
+    if (-not (Test-Path $o)) { throw "Config extra nao encontrada: $o" }
+    $d = Join-Path $cfgDst $c
+    New-Item -ItemType Directory -Force (Split-Path $d -Parent) | Out-Null
+    Copy-Item $o $d -Force
+}
+
 # zip com "/" nos caminhos (o ZipFile do PowerShell 5.1 usa "\", que quebra CurseForge/Prism/MultiMC)
 function Zipar($pasta, $destino, $prefixo = '') {
     $fs = [IO.File]::Open($destino, 'Create')
