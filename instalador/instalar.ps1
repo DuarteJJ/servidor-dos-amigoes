@@ -1,4 +1,4 @@
-# Instalador do modpack do Servidor dos Amigoes (NeoForge)
+﻿# Instalador do modpack do Servidor dos Amigoes (NeoForge)
 # Funciona com TLauncher e com o launcher oficial do Minecraft.
 # Instala o NeoForge e o modpack completo (mods baixados do CurseForge/Modrinth e
 # conferidos por SHA-256, configs, resourcepacks e shaders). O AutoModpack vai
@@ -397,15 +397,10 @@ Copy-Item $ampJar (Join-Path $modsDst $amp.arquivo) -Force
 # Faz o jogo confiar no servidor de primeira, sem tela de verificacao
 $ampDir = Join-Path $mc 'automodpack'
 New-Item -ItemType Directory -Force $ampDir | Out-Null
-# O AutoModpack compara com o IP:porta de verdade, entao resolve o SRV do dominio agora.
+# O AutoModpack guarda a confianca pelo endereco digitado no multiplayer (com porta 25565
+# quando nao ha porta), entao usa o mesmo endereco da entrada que o instalador cria.
 $boot = [IO.File]::ReadAllText((Join-Path $src 'automodpack-bootstrap.json')) | ConvertFrom-Json
-try {
-    $srv = Resolve-DnsName -Type SRV ('_minecraft._tcp.' + $pack.servidor.ip) -ErrorAction Stop | Where-Object { $_.Type -eq 'SRV' } | Select-Object -First 1
-    $alvo = if ($srv) { $srv.NameTarget } else { $pack.servidor.ip }
-    $porta = if ($srv) { $srv.Port } else { 25565 }
-    $ipv4 = Resolve-DnsName -Type A $alvo -ErrorAction Stop | Where-Object { $_.Type -eq 'A' } | Select-Object -First 1
-    if ($ipv4) { $boot.origin = "$($ipv4.IPAddress):$porta" }
-} catch { }
+$boot.origin = if ($pack.servidor.ip -match ':\d+$') { $pack.servidor.ip } else { "$($pack.servidor.ip):25565" }
 [IO.File]::WriteAllText((Join-Path $ampDir 'automodpack-bootstrap.json'), ($boot | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
 Escrever '      OK' Green
 # ---------------------------------------------------------------- 4. Idioma e teclas
