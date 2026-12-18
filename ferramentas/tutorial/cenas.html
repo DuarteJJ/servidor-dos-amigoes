@@ -238,20 +238,22 @@
   <div class="win dark" style="left:110px; top:50px; width:980px; height:620px;">
     <div class="titlebar"><div class="t">Instalador - Servidor dos Amigoes</div><div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
 <div class="console"><span class="c-g">=====================================================
-   Servidor dos Amigões - instalador do modpack v1.0.0
-   Minecraft 1.21.1 + Fabric 0.20.1 - 92 mods
+   Servidor dos Amigões - instalador do modpack v2.0.0
+   Minecraft 1.21.1 + NeoForge 21.1.268
+   358 mods - atualizam sozinhos pelo AutoModpack
 =====================================================</span>
 
 Pasta do Minecraft: C:\Users\Você\AppData\Roaming\.minecraft
 
 O instalador vai:
-  1. Instalar o Fabric
+  1. Instalar o NeoForge
   2. Guardar seus mods atuais em uma pasta de backup
-  3. Baixar os mods do modpack (direto do CurseForge)
-  4. Copiar as configs do modpack
-  5. Deixar o jogo em portugues e ajustar as teclas
-  6. Adicionar o servidor amigoes.jogar.io na lista de multiplayer
-  7. Criar o perfil no launcher oficial (se voce usar)
+  3. Baixar os 358 mods (direto do CurseForge/Modrinth)
+  4. Copiar configs, resourcepacks e shaders
+  5. Instalar o AutoModpack (ele traz as atualizacoes sozinho)
+  6. Deixar o jogo em portugues e ajustar as teclas
+  7. Adicionar o servidor amigoes.jogar.io na lista de multiplayer
+  8. Criar o perfil no launcher oficial (se voce usar)
 
 <span class="c-y">FECHE o Minecraft e o launcher antes de continuar!</span>
 
@@ -264,18 +266,20 @@ Continuar? (S/N): <span class="alvo" style="color:#fff; padding:0 4px">S</span>�
 <section class="cena" id="s8">
   <div class="win dark" style="left:110px; top:50px; width:980px; height:620px;">
     <div class="titlebar"><div class="t">Instalador - Servidor dos Amigoes</div><div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
-<div class="console"><span class="c-c">[3/7] Baixando 92 mods...</span>
-<span class="c-gr">      [90/92] waystones-fabric-1.21.1-21.1.48.jar
-      [91/92] xaerominimap-fabric-1.21.1-26.6.0.jar
-      [92/92] YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar</span>
+<div class="console"><span class="c-c">[3/8] Baixando 358 mods...</span>
+<span class="c-gr">      [356/358] xaerominimap-neoforge-1.21.1-26.6.0.jar
+      [357/358] xaeroworldmap-neoforge-1.21.1-1.47.0.jar
+      [358/358] ZeroCore2-1.21.1-2.4.21.jar</span>
 <span class="c-g">      Todos os mods baixados e conferidos.</span>
-<span class="c-c">[4/7] Copiando configs...</span>
+<span class="c-c">[4/8] Copiando configs, resourcepacks e shaders...</span>
 <span class="c-g">      OK</span>
-<span class="c-c">[5/7] Idioma portugues e teclas...</span>
+<span class="c-c">[5/8] Instalando o AutoModpack...</span>
 <span class="c-g">      OK</span>
-<span class="c-c">[6/7] Adicionando servidor na lista de multiplayer...</span>
+<span class="c-c">[6/8] Idioma portugues e teclas...</span>
+<span class="c-g">      OK</span>
+<span class="c-c">[7/8] Adicionando servidor na lista de multiplayer...</span>
 <span class="c-g">      Servidor adicionado no topo da lista.</span>
-<span class="c-c">[7/7] Perfil no launcher oficial...</span>
+<span class="c-c">[8/8] Perfil no launcher oficial...</span>
 <span class="c-g">      Launcher oficial nao encontrado, pulando (normal no TLauncher).</span>
 
 <span class="c-g alvo" style="display:inline-block; padding:2px 6px">=====================================================
@@ -284,26 +288,28 @@ Continuar? (S/N): <span class="alvo" style="color:#fff; padding:0 4px">S</span>�
 
 Pressione qualquer tecla para continuar. . .</div>
   </div>
-  <div class="balao seta-esq" style="left:640px; top:452px">Espere aparecer PRONTO! (leva 1 ou 2 minutos)</div>
+  <div class="balao seta-esq" style="left:640px; top:452px">Espere aparecer PRONTO! (leva uns minutos)</div>
 </section>
 
 <!-- 10. tlauncher: memoria (print real) -->
 <section class="cena" id="s10">
   <img class="real" src="real/tl-config.png" style="left:75px; top:17px">
   <div class="tampa" style="left:470px; top:144px; width:320px; height:25px">C:\Users\Você\AppData\Roaming\.minecraft</div>
+  <div class="tampa" style="left:368px; top:645px; width:222px; height:22px; font-size:13px; padding:2px 6px">Versão neoforge-21.1.268</div>
   <div class="caixa" style="left:300px; top:460px; width:610px; height:56px"></div>
   <div class="caixa" style="left:544px; top:553px; width:148px; height:34px"></div>
   <div class="caixa" style="left:1068px; top:643px; width:50px; height:48px"></div>
   <div class="inset"><img src="real/tl-engrenagem.png"><div class="caixa" style="left:30px; top:66px; width:96px; height:26px"></div></div>
   <div class="balao seta-cima" style="left:88px; top:200px; font-size:17px">⚙ → Configurações</div>
-  <div class="balao seta-baixo" style="left:560px; top:392px; font-size:18px">Pelo menos 6144 MB e clique em Salvar</div>
+  <div class="balao seta-baixo" style="left:560px; top:392px; font-size:18px">Pelo menos 8192 MB (ou 6144 se o PC tiver 8 GB) e clique em Salvar</div>
 </section>
 
 <!-- 9. tlauncher: versao (print real) -->
 <section class="cena" id="s9">
   <img class="real" src="real/tl-lista.png" style="left:75px; top:17px">
+  <div class="tampa" style="left:363px; top:496px; width:236px; height:24px; background:#f0f0f0; font-size:13px; padding:3px 6px">Versão neoforge-21.1.268</div>
   <div class="caixa" style="left:360px; top:491px; width:244px; height:32px"></div>
-  <div class="balao seta-esq" style="left:640px; top:484px; font-size:18px">Escolha fabric-loader-0.20.1-1.21.1</div>
+  <div class="balao seta-esq" style="left:640px; top:484px; font-size:18px">Escolha neoforge-21.1.268</div>
   <div class="balao seta-baixo" style="left:700px; top:590px; font-size:16px">Depois clique em Entrar no jogo</div>
 </section>
 <!-- 11. multiplayer (print real) -->
@@ -313,11 +319,38 @@ Pressione qualquer tecla para continuar. . .</div>
   <div class="balao seta-baixo" style="left:120px; top:452px">Clique no servidor e depois em "Entrar no servidor"</div>
 </section>
 
-<!-- 12. chat /register (print real) -->
+<!-- 12. primeira vez no servidor: telas do AutoModpack (prints reais) -->
+<style>
+  .amp { position:absolute; top:150px; width:360px; height:240px; border:4px solid #111; box-shadow:8px 8px 0 rgba(0,0,0,.55); background-repeat:no-repeat; background-size:864px 486px; }
+  .amp-n { position:absolute; top:100px; font:800 26px 'Segoe UI', sans-serif; color:#ffd60a; }
+  .amp-alvo { position:absolute; border:4px solid #ff3b30; z-index:15; }
+  .seta-amp { position:absolute; top:255px; font:900 40px 'Segoe UI', sans-serif; color:#ffd60a; }
+</style>
 <section class="cena" id="s12">
-  <img class="real" src="real/mc-chat.png" style="left:0; top:0; box-shadow:none">
-  <div class="caixa" style="left:2px; top:676px; width:494px; height:42px"></div>
-  <div class="balao seta-baixo" style="left:10px; top:600px; font-size:18px">Aperte T, digite /register suasenha suasenha e aperte Enter</div>
+  <div class="amp-n" style="left:30px">1. Clique em Sync modpack</div>
+  <div class="amp" style="left:24px; background-image:url('real/amp-oferecido.webp'); background-position:-252px -140px"></div>
+  <div class="amp-alvo" style="left:255px; top:279px; width:96px; height:24px"></div>
+  <div class="seta-amp" style="left:395px">➜</div>
+  <div class="amp-n" style="left:430px">2. Clique em Download</div>
+  <div class="amp" style="left:424px; background-image:url('real/amp-download.webp'); background-position:-252px -160px"></div>
+  <div class="amp-alvo" style="left:648px; top:328px; width:104px; height:26px"></div>
+  <div class="seta-amp" style="left:795px">➜</div>
+  <div class="amp-n" style="left:830px">3. Clique em Close game</div>
+  <div class="amp" style="left:824px; background-image:url('real/amp-reiniciar.webp'); background-position:-252px -130px"></div>
+  <div class="amp-alvo" style="left:1054px; top:313px; width:96px; height:24px"></div>
+  <div class="balao" style="left:180px; top:440px; font-size:20px">Só na primeira vez. Ele não baixa os mods de novo, só leva uns segundos.</div>
+  <div class="balao" style="left:300px; top:530px; font-size:20px">Depois abra o jogo outra vez e entre no servidor. Pronto!</div>
+</section>
+
+<!-- 13. atualizacoes automaticas (ilustracao) -->
+<section class="cena" id="s13">
+  <div style="position:absolute; left:150px; top:150px; width:900px; background:rgba(0,0,0,.6); border:4px solid #111; box-shadow:10px 10px 0 rgba(0,0,0,.55); padding:44px 54px; color:#fff; font:22px/1.5 'Segoe UI', sans-serif">
+    <div style="font-size:30px; font-weight:800; color:#ffd60a; margin-bottom:22px">O modpack se atualiza sozinho</div>
+    <div style="margin-bottom:14px"><b style="color:#7cfc00">✔</b> Mod novo ou removido? O <b>AutoModpack</b> baixa as mudanças sozinho ao abrir o jogo.</div>
+    <div style="margin-bottom:14px"><b style="color:#7cfc00">✔</b> Se ele pedir, é só <b>reiniciar o jogo</b>.</div>
+    <div style="margin-bottom:14px"><b style="color:#7cfc00">✔</b> Não precisa rodar o instalador de novo.</div>
+    <div style="margin-top:30px; padding:16px 20px; background:#1d4d1d; border:3px solid #7cfc00; font-size:20px">O login também é automático: o jogo cria e guarda uma senha só sua. Nada de /register.</div>
+  </div>
 </section>
 
 <script>

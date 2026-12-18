@@ -1,0 +1,301 @@
+[debug]
+	#Enable /livestock debug for operators.
+	enableCommands = false
+
+	[mechanics.care]
+		#Loaded ticks before an animal needs food.
+		# Default: 12000
+		# Range: 200 ~ 240000
+		hungerInterval = 12000
+		#Loaded ticks before an animal needs water.
+		# Default: 12000
+		# Range: 200 ~ 240000
+		thirstInterval = 12000
+		#Allowed Values: BOTH, HUNGER, THIRST, VANILLA
+		needsMode = "BOTH"
+		#Allow damage while both hungry and thirsty.
+		starvationDamage = false
+		#Limit enabled starvation damage to farm-fed or tamed animals.
+		damageOnlyFarmFedOrTamed = true
+		disableGrassHungerRestoration = false
+		#Only replenish hunger by grazing after a player or trough meal.
+		onlyFarmFedAnimalsGraze = true
+		# Default: 2400
+		# Range: 20 ~ 240000
+		wellCareTime = 2400
+		# Default: 3
+		# Range: 1 ~ 100
+		wellCareVisits = 3
+		# Default: 4
+		# Range: 1 ~ 8
+		wellCareRadius = 4
+
+	[mechanics.troughs]
+		#Horizontal feeding trough search radius in loaded chunks.
+		# Default: 32
+		# Range: 1 ~ 128
+		foodSearchRadius = 32
+		#Horizontal water trough search radius in loaded chunks.
+		# Default: 32
+		# Range: 1 ~ 128
+		waterSearchRadius = 32
+		#Maximum vertical distance. Zero searches only at the animal's block height.
+		# Default: 3
+		# Range: 0 ~ 16
+		verticalSearchRange = 3
+		#Cap the configured horizontal radius at 12 for animals without a hand or trough meal.
+		onlyFarmFedAnimalsUseExtendedRange = true
+		#Water used by babies at troughs, rounded to half a millibucket.
+		# Default: 62.5
+		# Range: 0.5 ~ 64000.0
+		babyDrinkMilliBuckets = 62.5
+		#Adult water use per entity ID in mB. Use increments of 0.5 mB. The last duplicate wins.
+		#A bucket holds 1000 mB. Unlisted species use their size-based portion.
+		drinkMilliBucketsBySpecies = ["minecraft:chicken=62.5", "minecraft:rabbit=62.5", "minecraft:cow=187.5", "minecraft:mooshroom=187.5", "minecraft:horse=187.5", "minecraft:donkey=187.5", "minecraft:mule=187.5", "minecraft:llama=187.5", "minecraft:trader_llama=187.5", "minecraft:pig=125", "minecraft:sheep=125", "minecraft:goat=125", "minecraft:wolf=125", "minecraft:fox=125", "minecraft:cat=125", "minecraft:ocelot=125", "minecraft:panda=125", "minecraft:camel=125", "minecraft:parrot=125"]
+
+	[mechanics.breeding]
+		#Use normal Minecraft breeding for supported species.
+		useVanillaBreeding = false
+		#Require both parents to have eaten by hand for manual Livestock breeding.
+		#Automatic breeding and species-specific horse and polar bear food rules are separate.
+		requireHandFeedToBreed = false
+		#Double natural growth time for farm offspring, including sheltered chicks.
+		#About 40 loaded minutes by default. False restores vanilla speed. Feeding boosts and adult cooldowns are unchanged.
+		doubleJuvenileGrowthTime = true
+		#Require both parents to have eaten from a player or trough for automatic breeding.
+		onlyFarmFedAnimalsBreed = true
+		#Chance per automatic mating check. Set to 0 to disable automatic breeding.
+		# Default: 25
+		# Range: 0 ~ 100
+		naturalBreedChancePercent = 25
+		#Base pregnancy duration in loaded ticks.
+		# Default: 6000
+		# Range: 200 ~ 240000
+		gestationTime = 6000
+		#Recovery after delivery in loaded ticks.
+		# Default: 6000
+		# Range: 200 ~ 240000
+		recoveryTime = 6000
+		#Pregnancy speed as a percentage while fed, hydrated and comfortable.
+		# Default: 125
+		# Range: 100 ~ 200
+		gestationCareSpeedPercent = 125
+
+	[mechanics.population]
+		#Local limit for starting an automatic mating. Set to 0 to disable this limit.
+		# Default: 16
+		# Range: 0 ~ 1024
+		naturalBreedPopulationLimit = 16
+		# Default: 16
+		# Range: 1 ~ 64
+		naturalBreedPopulationRadius = 16
+		#Regional limit for starting an automatic mating. Set to 0 to disable this limit.
+		# Default: 64
+		# Range: 0 ~ 4096
+		naturalBreedRegionalPopulationLimit = 64
+		# Default: 64
+		# Range: 1 ~ 128
+		naturalBreedRegionalPopulationRadius = 64
+
+	[mechanics.sleep]
+		enableSleep = true
+
+	[mechanics.quality]
+		enableAnimalQuality = true
+		#Ticks of excellent care to reach maximum animal quality.
+		# Default: 36000
+		# Range: 1200 ~ 240000
+		qualityCareTime = 36000
+
+	[animals.enabled]
+		#Enable Livestock mechanics for cows and mooshrooms.
+		enableCows = true
+		enableSheep = true
+		enableWolves = true
+		enablePigs = true
+		enableChickens = true
+		enableRabbits = true
+		enableGoats = true
+		#Enable Livestock care for horses, donkeys and mules.
+		enableHorses = true
+		#Enable Livestock care for llamas, including trader llamas.
+		enableLlamas = true
+
+	[animals.horses]
+		#Allow tamed, cared-for horses and donkeys to mate automatically after both eat golden food.
+		automaticBreeding = true
+
+	[animals.wildlife]
+		#Enable Livestock care and breeding for polar bears. Restart after changing.
+		enablePolarBears = true
+		#Enable Livestock parrot care and roosts. Restart after changing.
+		enableParrots = true
+		enableFrogs = true
+		#Enable fox care while preserving native fleeing, hunting and sleep.
+		enableFoxes = true
+		enableCats = true
+		enableOcelots = true
+		#Enable panda care and gestation while keeping native bamboo requirements and genes.
+		enablePandas = true
+		#Enable camel care and gestation while preserving native riding and poses.
+		enableCamels = true
+		#Enable axolotl hunger and feeding by hunting or from a small trough.
+		enableAxolotlHuntCare = true
+		hunger = true
+		thirst = true
+		sex = true
+
+	[animals.frogs]
+		#Allow slimeballs eaten from a small trough to start native frog breeding.
+		troughBreeding = false
+
+	[animals.polarBears]
+		#Allow polar bears raised with sustained care to gain trust and be tamed.
+		enableTaming = true
+		#Let polar bears start breeding after eating raw salmon from a trough.
+		troughBreeding = false
+
+	[animals.parrots]
+		#Enable seed courtship, egg laying and hatching for parrots.
+		enableBreeding = true
+		# Default: 2
+		# Range: 1 ~ 4
+		eggsPerMating = 2
+		# Default: 24000
+		# Range: 6000 ~ 240000
+		eggInterval = 24000
+		# Default: 2400
+		# Range: 200 ~ 24000
+		fertilizedEggLayInterval = 2400
+		# Default: 12000
+		# Range: 200 ~ 240000
+		hatchTime = 12000
+
+	[animals.pigs]
+		#Pregnancy duration in loaded ticks.
+		# Default: 12000
+		# Range: 200 ~ 240000
+		pigGestationTime = 12000
+		#Recovery after delivery in loaded ticks.
+		# Default: 12000
+		# Range: 200 ~ 240000
+		pigRecoveryTime = 12000
+
+	[animals.rabbits]
+		#Pregnancy duration in loaded ticks.
+		# Default: 9600
+		# Range: 200 ~ 240000
+		rabbitGestationTime = 9600
+		#Recovery after delivery in loaded ticks.
+		# Default: 7200
+		# Range: 200 ~ 240000
+		rabbitRecoveryTime = 7200
+
+	[animals.goats]
+		#Pregnancy duration in loaded ticks.
+		# Default: 14400
+		# Range: 200 ~ 240000
+		goatGestationTime = 14400
+		#Recovery after delivery in loaded ticks.
+		# Default: 9600
+		# Range: 200 ~ 240000
+		goatRecoveryTime = 9600
+
+	[animals.llamas]
+		#Pregnancy duration in loaded ticks.
+		# Default: 18000
+		# Range: 200 ~ 240000
+		llamaGestationTime = 18000
+		#Recovery after delivery in loaded ticks.
+		# Default: 12000
+		# Range: 200 ~ 240000
+		llamaRecoveryTime = 12000
+		#Allow automatic breeding after both tamed llamas eat hay.
+		automaticBreeding = false
+
+		[animals.chickens.eggs]
+			# Default: 12000
+			# Range: 6000 ~ 24000
+			chickenEggInterval = 12000
+			# Default: 1200
+			# Range: 200 ~ 12000
+			fertilizedEggLayInterval = 1200
+			# Default: 4
+			# Range: 1 ~ 5
+			fertilizedEggsPerMating = 4
+			# Default: 12000
+			# Range: 200 ~ 240000
+			fertilizedEggHatchTime = 12000
+			# Default: 4
+			# Range: 1 ~ 20
+			fertilizedEggInventorySlowdown = 4
+			# Default: 85
+			# Range: 0 ~ 100
+			fertilizedEggReadyHatchChance = 85
+			#Laying speed inside a chicken house. 115 means 15% faster.
+			# Default: 115
+			# Range: 100 ~ 300
+			chickenHouseEggSpeedPercent = 115
+
+		[animals.chickens.feathers]
+			#Allow quality adult chickens to shed feathers and be sheared.
+			enableFeathers = true
+			allowGroundFeatherDrops = true
+			# Default: 12000
+			# Range: 200 ~ 240000
+			featherInterval = 12000
+			# Default: 6000
+			# Range: 200 ~ 240000
+			featherCaredInterval = 6000
+			#Ticks of excellent care to reach maximum chicken quality.
+			# Default: 36000
+			# Range: 1200 ~ 240000
+			qualityCareTime = 36000
+
+	[animals.milk]
+		# Default: 6000
+		# Range: 200 ~ 240000
+		milkInterval = 6000
+		# Default: 3600
+		# Range: 200 ~ 240000
+		milkCaredInterval = 3600
+		# Default: 2400
+		# Range: 200 ~ 240000
+		milkPostpartumInterval = 2400
+		# Default: 3
+		# Range: 1 ~ 30
+		milkPostpartumDays = 3
+
+[world]
+	allowNaturalNestCreation = true
+	enableNaturalGrassGrowth = true
+
+	[world.salting]
+		enableLandSalting = true
+		#Exact item IDs that cannot salt land even when tagged as c:salt. Crafting is unaffected.
+		#An empty list allows every tagged salt.
+		excludedSaltItems = ["spelunkery:salt"]
+
+[visuals]
+	showGenderIndicator = true
+	showCareIcons = true
+
+[support]
+	#Give each player the Patchouli handbook once when they join.
+	giveStarterGuideBook = true
+	#Hide Jade's vanilla egg timer on chickens managed by Livestock breeding.
+	hideJadeChickenEgg = true
+	#Default profiles for external animals. World profiles override these settings.
+	defaultAnimalProfiles = []
+
+	[support.compatibility]
+		#Bridge animal progress and product tiers to Quality Food when installed.
+		qualityFood = true
+		#Show Livestock tooltips in Jade.
+		jade = true
+		#Enable the Patchouli handbook. Existing book items remain registered.
+		patchouli = true
+		#Manage Incubation nests. Existing eggs remain collectible when disabled.
+		incubation = true
+		#Allow water transfer through fluid pipes. Buckets and animals are independent.
+		fluidPipes = true

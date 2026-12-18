@@ -1,6 +1,8 @@
-# Instalador do modpack do Servidor dos Amigoes
+# Instalador do modpack do Servidor dos Amigoes (NeoForge)
 # Funciona com TLauncher e com o launcher oficial do Minecraft.
-# Os mods sao baixados direto do CurseForge/Modrinth e conferidos por SHA-256.
+# Instala o NeoForge e o modpack completo (mods baixados do CurseForge/Modrinth e
+# conferidos por SHA-256, configs, resourcepacks e shaders). O AutoModpack vai
+# junto: ele traz sozinho as mudancas do modpack toda vez que o jogo abre.
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -114,7 +116,8 @@ Clear-Host
 MostrarFogo 3000 ' SERVIDOR DOS AMIGOES '
 Escrever '=====================================================' Green
 Escrever "   $($pack.nome) - instalador do modpack v$($pack.versao)" Green
-Escrever "   Minecraft $($pack.minecraft) + Fabric $($pack.fabricLoader) - $($pack.mods.Count) mods" Green
+Escrever "   Minecraft $($pack.minecraft) + NeoForge $($pack.neoforge)" Green
+Escrever "   $($pack.mods.Count) mods - atualizam sozinhos pelo AutoModpack" Green
 Escrever '=====================================================' Green
 Escrever ''
 
@@ -146,13 +149,14 @@ Escrever ''
 foreach ($d in $destinos) { Escrever "Pasta do Minecraft: $d" }
 Escrever ''
 Escrever 'O instalador vai:'
-Escrever '  1. Instalar o Fabric'
+Escrever '  1. Instalar o NeoForge'
 Escrever '  2. Guardar seus mods atuais em uma pasta de backup'
-Escrever '  3. Baixar os mods do modpack (direto do CurseForge/Modrinth)'
-Escrever '  4. Copiar as configs do modpack'
-Escrever '  5. Deixar o jogo em portugues e ajustar as teclas'
-Escrever "  6. Adicionar o servidor $($pack.servidor.ip) na lista de multiplayer"
-Escrever '  7. Criar o perfil no launcher oficial (se voce usar)'
+Escrever "  3. Baixar os $($pack.mods.Count) mods (direto do CurseForge/Modrinth)"
+Escrever '  4. Copiar configs, resourcepacks e shaders'
+Escrever '  5. Instalar o AutoModpack (ele traz as atualizacoes sozinho)'
+Escrever '  6. Deixar o jogo em portugues e ajustar as teclas'
+Escrever "  7. Adicionar o servidor $($pack.servidor.ip) na lista de multiplayer"
+Escrever '  8. Criar o perfil no launcher oficial (se voce usar)'
 Escrever ''
 Escrever 'FECHE o Minecraft e o launcher antes de continuar!' Yellow
 Escrever ''
@@ -164,7 +168,7 @@ Escrever ''
 function LauncherAberto {
     @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
         ($_.Name -match '^(java|javaw|TLauncher.*)\.exe$') -and $_.CommandLine -and
-        ($_.CommandLine -match '\.tlauncher|TLauncher|KnotClient|net\.minecraft')
+        ($_.CommandLine -match '\.tlauncher|TLauncher|KnotClient|net\.minecraft|neoforged')
     })
 }
 $abertos = LauncherAberto
@@ -182,31 +186,112 @@ if ($abertos.Count -gt 0) {
     Escrever ''
 }
 
-function Hash($p) { (Get-FileHash $p -Algorithm SHA256).Hash.ToLower() }
+function Sha256($p) { (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower() }
+function Sha1($p) { (Get-FileHash -LiteralPath $p -Algorithm SHA1).Hash.ToLower() }
 $cache = Join-Path $env:TEMP 'amigoes-modpack-cache'
 New-Item -ItemType Directory -Force $cache | Out-Null
+
+# Baixa para o cache (com 3 tentativas) e confere o SHA-256
+function Baixar($info, $nome, $rotulo) {
+    $dst = Join-Path $cache $nome
+    if ((Test-Path $dst) -and ((Sha256 $dst) -eq $info.sha256)) { return $dst }
+    Escrever "      Baixando $rotulo..."
+    $wc = New-Object Net.WebClient
+    $wc.Headers.Add('User-Agent', 'amigoes-modpack-installer/2.0')
+    for ($t = 1; $t -le 3; $t++) {
+        try {
+            $wc.DownloadFile($info.url, $dst)
+            if ((Sha256 $dst) -eq $info.sha256) { return $dst }
+        } catch { Start-Sleep -Seconds 2 }
+    }
+    if (Test-Path $dst) { Remove-Item $dst -Force }
+    Escrever "      ERRO: nao consegui baixar $rotulo. Verifique sua internet e rode de novo." Red
+    Sair 1
+}
+
+# ---------------------------------------------------------------- Java (so para instalar o NeoForge)
+# Qualquer Java 8 ou mais novo serve. Procura o do TLauncher/launcher/CurseForge antes de baixar um.
+function AcharJava {
+    # o java escreve a versao no stderr: com 'Stop' o PowerShell 5.1 trataria isso como erro
+    $ErrorActionPreference = 'Continue'
+    $c = @()
+    $cmd = Get-Command java.exe -ErrorAction SilentlyContinue
+    if ($cmd) { $c += $cmd.Source }
+    $raizes = @(
+        (Join-Path $env:APPDATA '.tlauncher'),
+        (Join-Path $env:APPDATA '.minecraft\runtime'),
+        (Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.4297127D64EC6_8wekyb3d8bbwe\LocalCache\Local\runtime'),
+        (Join-Path $env:USERPROFILE 'curseforge\minecraft\Install\java'),
+        (Join-Path $env:ProgramFiles 'Java'),
+        (Join-Path $env:ProgramFiles 'Eclipse Adoptium'),
+        (Join-Path $cache 'java')
+    )
+    foreach ($rz in $raizes) {
+        if (Test-Path $rz) { $c += @(Get-ChildItem $rz -Recurse -Filter java.exe -ErrorAction SilentlyContinue | ForEach-Object FullName) }
+    }
+    foreach ($j in $c) {
+        try {
+            $null = & $j -version 2>&1
+            if ($LASTEXITCODE -eq 0) { return $j }
+        } catch { }
+    }
+    return $null
+}
+$java = $null
 
 foreach ($mc in $destinos) {
 if ($destinos.Count -gt 1) { Escrever "===== Instalando em $mc =====" Magenta }
 New-Item -ItemType Directory -Force $mc | Out-Null
 
-# ---------------------------------------------------------------- 1. Fabric
-Escrever '[1/7] Instalando Fabric...' Cyan
+# ---------------------------------------------------------------- 1. NeoForge
+Escrever "[1/8] Instalando NeoForge $($pack.neoforge)..." Cyan
 $verDst = Join-Path $mc "versions\$VersionId"
-New-Item -ItemType Directory -Force $verDst | Out-Null
-Copy-Item (Join-Path $src "versions\$VersionId\$VersionId.json") $verDst -Force
+$verJson = Join-Path $verDst "$VersionId.json"
+$jar = Join-Path $verDst "$VersionId.jar"
+$libNeo = Join-Path $mc "libraries\net\neoforged\neoforge\$($pack.neoforge)"
+$jaTem = (Test-Path $verJson) -and (Test-Path $libNeo)
+if (-not $jaTem) {
+    if (-not $java) {
+        $java = AcharJava
+        if (-not $java) {
+            $zip = Baixar $pack.java 'java21.zip' 'o Java (47 MB, so para instalar)'
+            $jd = Join-Path $cache 'java'
+            if (Test-Path $jd) { Remove-Item $jd -Recurse -Force }
+            Expand-Archive $zip $jd
+            $java = AcharJava
+        }
+        if (-not $java) { Escrever '      ERRO: nao achei nem consegui baixar o Java.' Red; Sair 1 }
+    }
+    $instJar = Baixar $pack.neoforgeInstalador "neoforge-$($pack.neoforge)-installer.jar" 'o instalador do NeoForge'
+    # o instalador do NeoForge exige o launcher_profiles.json (o TLauncher nem sempre tem)
+    $lp = Join-Path $mc 'launcher_profiles.json'
+    $lpCriado = $false
+    if (-not (Test-Path $lp)) { [IO.File]::WriteAllText($lp, '{"profiles":{}}', $utf8); $lpCriado = $true }
+    $log = Join-Path $cache 'neoforge-install.log'
+    Escrever '      Rodando o instalador do NeoForge (pode levar 1 ou 2 minutos)...'
+    Push-Location $cache
+    $ErrorActionPreference = 'Continue'
+    & $java -jar $instJar --install-client $mc *> $log
+    $cod = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    Pop-Location
+    if ($lpCriado) { Remove-Item $lp -Force -ErrorAction SilentlyContinue }
+    if ($cod -ne 0 -or -not (Test-Path $verJson)) {
+        Escrever "      ERRO: o NeoForge nao instalou. Detalhes em: $log" Red
+        Sair 1
+    }
+}
 # O TLauncher usa este jar como o proprio jogo, entao ele precisa ser o
 # Minecraft de verdade (baixado da Mojang), e nao um arquivo vazio.
-$jar = Join-Path $verDst "$VersionId.jar"
 $cj = $pack.clienteJar
-function Sha1($p) { (Get-FileHash $p -Algorithm SHA1).Hash.ToLower() }
 $jarOk = (Test-Path $jar) -and ((Get-Item $jar).Length -eq $cj.tamanho) -and ((Sha1 $jar) -eq $cj.sha1)
 if (-not $jarOk) {
-    $jarCache = Join-Path $cache 'client-1.21.1.jar'
-    if ((Test-Path $jarCache) -and ((Sha1 $jarCache) -eq $cj.sha1)) {
-        Copy-Item $jarCache $jar -Force; $jarOk = $true
-    } else {
-        Escrever '      Baixando o Minecraft 1.21.1 (27 MB, direto da Mojang)...'
+    $vanilla = Join-Path $mc "versions\$($pack.minecraft)\$($pack.minecraft).jar"
+    $jarCache = Join-Path $cache "client-$($pack.minecraft).jar"
+    if ((Test-Path $vanilla) -and ((Sha1 $vanilla) -eq $cj.sha1)) { Copy-Item $vanilla $jar -Force; $jarOk = $true }
+    elseif ((Test-Path $jarCache) -and ((Sha1 $jarCache) -eq $cj.sha1)) { Copy-Item $jarCache $jar -Force; $jarOk = $true }
+    else {
+        Escrever "      Baixando o Minecraft $($pack.minecraft) (27 MB, direto da Mojang)..."
         $wcj = New-Object Net.WebClient
         for ($t = 1; $t -le 3 -and -not $jarOk; $t++) {
             try {
@@ -218,13 +303,13 @@ if (-not $jarOk) {
 }
 if (-not $jarOk) {
     if (Test-Path $jar) { Remove-Item $jar -Force }
-    Escrever '      ERRO: nao consegui baixar o Minecraft 1.21.1. Verifique sua internet e rode de novo.' Red
+    Escrever "      ERRO: nao consegui baixar o Minecraft $($pack.minecraft). Verifique sua internet e rode de novo." Red
     Sair 1
 }
 Escrever '      OK' Green
 
 # ---------------------------------------------------------------- 2. Backup
-Escrever '[2/7] Fazendo backup dos mods atuais...' Cyan
+Escrever '[2/8] Fazendo backup dos mods atuais...' Cyan
 $modsDst = Join-Path $mc 'mods'
 $bk = $null
 if ((Test-Path $modsDst) -and (Get-ChildItem $modsDst -Force | Select-Object -First 1)) {
@@ -237,64 +322,94 @@ if ((Test-Path $modsDst) -and (Get-ChildItem $modsDst -Force | Select-Object -Fi
 New-Item -ItemType Directory -Force $modsDst | Out-Null
 
 # ---------------------------------------------------------------- 3. Mods
-Escrever "[3/7] Baixando $($pack.mods.Count) mods..." Cyan
+Escrever "[3/8] Baixando $($pack.mods.Count) mods..." Cyan
 $wc = New-Object Net.WebClient
-$wc.Headers.Add('User-Agent', 'amigoes-modpack-installer/1.0')
+$wc.Headers.Add('User-Agent', 'amigoes-modpack-installer/2.0')
 $falhas = @()
 $i = 0
 foreach ($m in $pack.mods) {
     $i++
     $dst = Join-Path $modsDst $m.arquivo
-    # reaproveita o mod se ja existia igual no backup (reinstalacao/atualizacao)
+    $rot = "      [{0,3}/{1}] {2}" -f $i, $pack.mods.Count, $m.arquivo
+    # reaproveita o mod se ja existia igual no backup (reinstalacao)
     if ($bk) {
         $old = Join-Path $bk $m.arquivo
-        if ((Test-Path $old) -and ((Hash $old) -eq $m.sha256)) {
-            Copy-Item $old $dst
-            Escrever ("      [{0,2}/{1}] {2} (ja tinha)" -f $i, $pack.mods.Count, $m.arquivo) DarkGray
+        if ((Test-Path -LiteralPath $old) -and ((Sha256 $old) -eq $m.sha256)) {
+            Copy-Item -LiteralPath $old -Destination $dst
+            Escrever "$rot (ja tinha)" DarkGray
             continue
         }
     }
     # reaproveita o que ja foi baixado (ex.: instalando nas duas pastas)
     $cached = Join-Path $cache $m.arquivo
-    if ((Test-Path $cached) -and ((Hash $cached) -eq $m.sha256)) {
-        Copy-Item $cached $dst
-        Escrever ("      [{0,2}/{1}] {2}" -f $i, $pack.mods.Count, $m.arquivo)
+    if ((Test-Path -LiteralPath $cached) -and ((Sha256 $cached) -eq $m.sha256)) {
+        Copy-Item -LiteralPath $cached -Destination $dst
+        Escrever $rot
+        continue
+    }
+    if ($m.extra) {
+        Copy-Item -LiteralPath (Join-Path $src "mods-extras\$($m.arquivo)") -Destination $dst
+        Escrever $rot
         continue
     }
     $ok = $false
     for ($t = 1; $t -le 3 -and -not $ok; $t++) {
         try {
             $wc.DownloadFile($m.url, $dst)
-            if ((Hash $dst) -eq $m.sha256) { $ok = $true } else { Remove-Item $dst -Force }
+            if ((Sha256 $dst) -eq $m.sha256) { $ok = $true } else { Remove-Item -LiteralPath $dst -Force }
         } catch { Start-Sleep -Seconds 2 }
     }
     if ($ok) {
-        Copy-Item $dst $cached -Force
-        Escrever ("      [{0,2}/{1}] {2}" -f $i, $pack.mods.Count, $m.arquivo)
+        Copy-Item -LiteralPath $dst -Destination $cached -Force
+        Escrever $rot
     } else {
-        Escrever ("      [{0,2}/{1}] {2} FALHOU" -f $i, $pack.mods.Count, $m.arquivo) Red
+        Escrever "$rot FALHOU" Red
         $falhas += $m.arquivo
     }
 }
 if ($falhas.Count -gt 0) {
     Escrever ''
     Escrever "ERRO: $($falhas.Count) mod(s) nao baixaram. Verifique sua internet e rode o instalador de novo." Red
+    Escrever '(o que ja baixou fica guardado, a proxima vez e bem mais rapida)' Yellow
     Escrever 'Mods que falharam:' Red
     $falhas | ForEach-Object { Escrever "   $_" Red }
     Sair 1
 }
 Escrever '      Todos os mods baixados e conferidos.' Green
 
-# ---------------------------------------------------------------- 4. Configs
-Escrever '[4/7] Copiando configs...' Cyan
+# ---------------------------------------------------------------- 4. Configs, resourcepacks e shaders
+Escrever '[4/8] Copiando configs, resourcepacks e shaders...' Cyan
 $cfgDst = Join-Path $mc 'config'
-if (Test-Path $cfgDst) { Copy-Item $cfgDst (Join-Path $mc "config_backup_$stamp") -Recurse }
-New-Item -ItemType Directory -Force $cfgDst | Out-Null
-Copy-Item (Join-Path $src 'config\*') $cfgDst -Recurse -Force
+if (Test-Path $cfgDst) { Rename-Item $cfgDst "config_backup_$stamp" }
+Copy-Item (Join-Path $src 'config') $cfgDst -Recurse
+foreach ($f in 'resourcepacks', 'shaderpacks') {
+    $d = Join-Path $mc $f
+    New-Item -ItemType Directory -Force $d | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $src $f) -File | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $d -Force }
+}
 Escrever '      OK' Green
 
-# ---------------------------------------------------------------- 5. Idioma e teclas
-Escrever '[5/7] Idioma portugues e teclas...' Cyan
+# ---------------------------------------------------------------- 5. AutoModpack
+Escrever '[5/8] Instalando o AutoModpack...' Cyan
+$amp = $pack.automodpack
+$ampJar = Baixar $amp $amp.arquivo 'o AutoModpack'
+Copy-Item $ampJar (Join-Path $modsDst $amp.arquivo) -Force
+# Faz o jogo confiar no servidor de primeira, sem tela de verificacao
+$ampDir = Join-Path $mc 'automodpack'
+New-Item -ItemType Directory -Force $ampDir | Out-Null
+# O AutoModpack compara com o IP:porta de verdade, entao resolve o SRV do dominio agora.
+$boot = [IO.File]::ReadAllText((Join-Path $src 'automodpack-bootstrap.json')) | ConvertFrom-Json
+try {
+    $srv = Resolve-DnsName -Type SRV ('_minecraft._tcp.' + $pack.servidor.ip) -ErrorAction Stop | Where-Object { $_.Type -eq 'SRV' } | Select-Object -First 1
+    $alvo = if ($srv) { $srv.NameTarget } else { $pack.servidor.ip }
+    $porta = if ($srv) { $srv.Port } else { 25565 }
+    $ipv4 = Resolve-DnsName -Type A $alvo -ErrorAction Stop | Where-Object { $_.Type -eq 'A' } | Select-Object -First 1
+    if ($ipv4) { $boot.origin = "$($ipv4.IPAddress):$porta" }
+} catch { }
+[IO.File]::WriteAllText((Join-Path $ampDir 'automodpack-bootstrap.json'), ($boot | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
+Escrever '      OK' Green
+# ---------------------------------------------------------------- 4. Idioma e teclas
+Escrever '[6/8] Idioma portugues e teclas...' Cyan
 $opt = Join-Path $mc 'options.txt'
 $linhas = New-Object System.Collections.ArrayList
 if (Test-Path $opt) {
@@ -312,12 +427,13 @@ function Definir($chave, $valor, $seAtual) {
     [void]$linhas.Add("$chave`:$valor")
 }
 Definir 'lang' $pack.idioma $null
+Definir 'resourcePacks' $pack.resourcePacks $null
 foreach ($t in $pack.teclas) { Definir $t.chave $t.valor @($t.seAtual) }
 [IO.File]::WriteAllLines($opt, [string[]]$linhas, $utf8)
 Escrever '      OK' Green
 
-# ---------------------------------------------------------------- 6. Servidor
-Escrever '[6/7] Adicionando servidor na lista de multiplayer...' Cyan
+# ---------------------------------------------------------------- 5. Servidor
+Escrever '[7/8] Adicionando servidor na lista de multiplayer...' Cyan
 function NbtStr([string]$s) {
     $b = $utf8.GetBytes($s)
     [byte[]](@([byte](($b.Length -shr 8) -band 0xFF), [byte]($b.Length -band 0xFF)) + $b)
@@ -358,8 +474,11 @@ try {
     Escrever "      Nao consegui adicionar automaticamente. Adicione na mao: $($pack.servidor.ip)" Yellow
 }
 
-# ---------------------------------------------------------------- 7. Perfil launcher oficial
-Escrever '[7/7] Perfil no launcher oficial...' Cyan
+# ---------------------------------------------------------------- 6. Perfil launcher oficial
+# Memoria: 8 GB em PCs com 16 GB ou mais, senao 6 GB
+$ramPc = [Math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+$memoria = if ($ramPc -ge 15) { $pack.memoria } else { $pack.memoriaMinima }
+Escrever '[8/8] Perfil no launcher oficial...' Cyan
 $lp = Join-Path $mc 'launcher_profiles.json'
 if (Test-Path $lp) {
     $lpBk = Join-Path $mc "launcher_profiles_backup_$stamp.json"
@@ -375,11 +494,11 @@ if (Test-Path $lp) {
             lastVersionId = $VersionId
             created       = $agora
             lastUsed      = $agora
-            javaArgs      = "-Xmx$($pack.memoria) -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M"
+            javaArgs      = "-Xmx$memoria -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M"
         }
         $json.profiles | Add-Member -NotePropertyName 'servidor-dos-amigoes' -NotePropertyValue $perfil -Force
         [IO.File]::WriteAllText($lp, ($json | ConvertTo-Json -Depth 32), $utf8)
-        Escrever "      Perfil criado (RAM: $($pack.memoria))." Green
+        Escrever "      Perfil criado (RAM: $memoria)." Green
     } catch {
         Copy-Item $lpBk $lp -Force
         Escrever "      Nao consegui criar o perfil. No launcher, crie uma instalacao com a versao $VersionId." Yellow
@@ -392,7 +511,7 @@ Escrever ''
 
 # ---------------------------------------------------------------- memoria do TLauncher
 if (Test-Path $tlProps) {
-    $minMb = [int]($pack.memoria -replace '[^0-9]', '') * 1024
+    $minMb = [int]($memoria -replace '[^0-9]', '') * 1024
     $props = [IO.File]::ReadAllLines($tlProps)
     $mudou = $false
     for ($k = 0; $k -lt $props.Count; $k++) {
@@ -419,10 +538,19 @@ Escrever '=====================================================' Green
 Escrever ''
 Escrever 'TLAUNCHER:' Cyan
 Escrever "  - Escolha a versao: $VersionId"
-Escrever '  - Confira se a memoria esta em pelo menos 6 GB (engrenagem)'
+Escrever "  - Confira se a memoria esta em pelo menos $memoria (engrenagem)"
 Escrever 'LAUNCHER OFICIAL:' Cyan
 Escrever "  - Escolha o perfil `"$($pack.nome)`""
 Escrever ''
 Escrever "O servidor $($pack.servidor.ip) ja esta na aba Multijogador." Green
-Escrever 'Na primeira vez no servidor: /register suasenha suasenha' Yellow
+Escrever 'O login e automatico: nao precisa de /register nem de senha.' Green
+Escrever ''
+Escrever 'PRIMEIRA VEZ NO SERVIDOR:' Yellow
+Escrever '  Aparecem 3 telas em ingles: clique em Sync modpack, depois em Download'
+Escrever '  e depois em Close game. Abra o jogo de novo e entre. So acontece uma vez.'
+Escrever ''
+Escrever 'ATUALIZACOES:' Yellow
+Escrever '  Quando o modpack mudar, o AutoModpack baixa as mudancas sozinho ao abrir o'
+Escrever '  jogo ou ao entrar no servidor. Se ele pedir, e so reiniciar o jogo.'
+Escrever '  Nao precisa rodar este instalador de novo.'
 Escrever ''

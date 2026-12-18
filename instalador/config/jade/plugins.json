@@ -6,8 +6,8 @@
     "animal_owner": true,
     "harvest_tool.effective_tool": true,
     "energy_storage.style": "PROGRESS_BAR",
-    "item_storage.normal_amount": 9,
     "item_storage": true,
+    "item_storage.normal_amount": 9,
     "harvest_tool": true,
     "armor_stand": true,
     "fluid_storage.detailed": false,
@@ -52,15 +52,30 @@
     "painting": true,
     "chiseled_bookshelf": true
   },
-  "jade_access": {
-    "held_item": true,
-    "sign": true,
-    "block": true,
-    "entity": true,
-    "entity_variant": true
+  "jadeaddons.create": {
+    "filter": true,
+    "backtank_capacity": true,
+    "goggles.requires_goggles": true,
+    "goggles": false,
+    "blaze_burner": true,
+    "exact_block": true,
+    "goggles.detailed": false,
+    "placard": true
   },
-  "supplementaries": {
-    "hat_stand": true
+  "apothic_spawners": {
+    "spawner": true
+  },
+  "create_aeronautics_automated_logistics": {
+    "logistics_identity": true
+  },
+  "mekanismcovers": {
+    "cover_component": true
+  },
+  "ftbquests": {
+    "barrier": true
+  },
+  "jadeaddons.computercraft": {
+    "computer_id": true
   },
   "jade": {
     "coordinates.rel": false,
@@ -73,10 +88,120 @@
     "block_properties": false,
     "mod_name": true
   },
+  "ae2": {
+    "part_icon": true,
+    "charger": true,
+    "debug": true,
+    "part_tooltip": true,
+    "grid_node_state": true,
+    "pattern_provider": true,
+    "part_mod_name": true,
+    "power_storage": true,
+    "crafting_monitor": true,
+    "part_name": true
+  },
+  "create_mobile_packages": {
+    "bee_port": true
+  },
+  "enderio": {
+    "soul_bound": true
+  },
+  "mekanism": {
+    "chemical": true,
+    "remove_builtin": true,
+    "fluid": true,
+    "energy": true,
+    "tooltip_renderer": true
+  },
+  "easy_villagers": {
+    "villager": true,
+    "converter": true,
+    "breeder": true
+  },
+  "pipez": {
+    "pipe": true
+  },
+  "livestock": {
+    "farm_storage": true,
+    "animal_care": true
+  },
+  "quark": {
+    "oretoise_eating_cooldown": true
+  },
   "waystones": {
     "waystone": true
   },
+  "cookingforblockheads": {
+    "fridge": true,
+    "oven": true,
+    "sink": true,
+    "preservation_chamber": true,
+    "milk_jar": true,
+    "toaster": true
+  },
+  "securitycraft": {
+    "showowner": true,
+    "showmodules": true,
+    "entity_info": true,
+    "block_info": true,
+    "showcustomname": true
+  },
+  "storagedrawers": {
+    "display.stacklimit": true,
+    "main": true,
+    "display.content": true,
+    "display.status": true
+  },
+  "compactmachines": {
+    "show_owner": false,
+    "bound_machine": true
+  },
+  "jade_access": {
+    "held_item": true,
+    "sign": true,
+    "block": true,
+    "entity": true,
+    "entity_variant": true
+  },
+  "create_mob_spawners": {
+    "spawner_progress": true
+  },
+  "apotheosis": {
+    "adventure": true
+  },
+  "apothic_enchanting": {
+    "ench": true
+  },
   "balm": {
     "jade": true
+  },
+  "jadeaddons": {
+    "equipment_requirement": ""
+  },
+  "exposure": {
+    "lightroom": true,
+    "photograph_frame": true
+  },
+  "supplementaries": {
+    "hat_stand": true
+  },
+  "createthrusters": {
+    "thruster_resources": true
+  },
+  "corpse": {
+    "corpse": true
+  },
+  "createfood": {
+    "consumable_block": true,
+    "ration_box": true,
+    "large_bowl": true,
+    "generic_display": true,
+    "empty_display": true,
+    "cloth_sack": true,
+    "food_block": true,
+    "cake_block": true,
+    "storage_item_entity": true,
+    "block_item_tooltip": true,
+    "candle_cake_block": true
   }
 }

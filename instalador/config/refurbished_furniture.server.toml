@@ -105,7 +105,7 @@
 	# 1000 units represents the capacity of a bucket, while it's 81000 on Fabric. So if you
 	# want 3 buckets worth of storage, it will be 3000 (Forge) or 243000 (Fabric)
 	# Valid range: 1 to 9223372036854775807 (inclusive)
-	fluidCapacity = 243000
+	fluidCapacity = 3000
 	# If enabled, when interacting with this block it will dispense free water into
 	# it's fluid tank, assuming the tank is empty or contains water but has not reached it's
 	# capacity.
@@ -118,7 +118,7 @@
 	# 1000 units represents the capacity of a bucket, while it's 81000 on Fabric. So if you
 	# want 3 buckets worth of storage, it will be 3000 (Forge) or 243000 (Fabric)
 	# Valid range: 1 to 9223372036854775807 (inclusive)
-	fluidCapacity = 81000
+	fluidCapacity = 1000
 	# If enabled, when interacting with this block it will dispense free water into
 	# it's fluid tank, assuming the tank is empty or contains water but has not reached it's
 	# capacity.
@@ -131,7 +131,7 @@
 	# 1000 units represents the capacity of a bucket, while it's 81000 on Fabric. So if you
 	# want 3 buckets worth of storage, it will be 3000 (Forge) or 243000 (Fabric)
 	# Valid range: 1 to 9223372036854775807 (inclusive)
-	fluidCapacity = 810000
+	fluidCapacity = 10000
 	# If enabled, when interacting with this block it will dispense free water into
 	# it's fluid tank, assuming the tank is empty or contains water but has not reached it's
 	# capacity.
@@ -144,7 +144,7 @@
 	# 1000 units represents the capacity of a bucket, while it's 81000 on Fabric. So if you
 	# want 3 buckets worth of storage, it will be 3000 (Forge) or 243000 (Fabric)
 	# Valid range: 1 to 9223372036854775807 (inclusive)
-	fluidCapacity = 81000
+	fluidCapacity = 1000
 	# If enabled, when interacting with this block it will dispense free water into
 	# it's fluid tank, assuming the tank is empty or contains water but has not reached it's
 	# capacity.

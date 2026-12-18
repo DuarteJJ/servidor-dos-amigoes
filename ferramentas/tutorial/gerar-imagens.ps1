@@ -10,7 +10,7 @@ $perfil = Join-Path $env:TEMP 'amigoes-tutorial\edge'
 New-Item -ItemType Directory -Force $perfil | Out-Null
 
 $cenas = 'file:///' + ((Join-Path $aqui 'cenas.html') -replace '\\', '/' -replace ' ', '%20')
-foreach ($n in 1..12) {
+foreach ($n in 1..13) {
     $saida = Join-Path $docs "img\passo-$n.png"
     & $edge --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --user-data-dir="$perfil" `
         --force-device-scale-factor=1 --virtual-time-budget=3000 --window-size=1200,720 --screenshot="$saida" "$cenas#s$n" 2>$null | Out-Null

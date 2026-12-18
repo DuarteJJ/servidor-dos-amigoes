@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Servidor dos Amigões — Modpack</title>
-<meta name="description" content="Como instalar o modpack do Servidor dos Amigões: Minecraft 1.21.1 com Fabric.">
+<meta name="description" content="Como instalar o modpack do Servidor dos Amigões: Minecraft 1.21.1 com NeoForge.">
 <link rel="stylesheet" href="fonts.css">
 <style>
   :root {
@@ -126,7 +126,7 @@
 <section class="hero">
   <div class="hero-in">
     <h1>Servidor dos Amigões</h1>
-    <p class="sub">O modpack do servidor em um instalador só. Baixa os mods, deixa tudo em português e já coloca o servidor na sua lista.</p>
+    <p class="sub">O modpack do servidor em um instalador só. Deixa tudo em português, já coloca o servidor na sua lista e o modpack se atualiza sozinho.</p>
     <div class="acoes">
       <a class="btn btn-verde" href="https://github.com/DuarteJJ/servidor-dos-amigoes/releases/latest/download/Instalador-Servidor-dos-Amigoes.zip">⬇ Baixar instalador</a>
       <a class="btn btn-cinza" href="#tutorial">Como instalar</a>
@@ -141,8 +141,8 @@
 
 <section class="secao">
   <div class="recursos">
-    <div class="rec"><b>1.21.1</b><span>Minecraft com Fabric</span></div>
-    <div class="rec"><b>101 mods</b><span>Baixados do CurseForge e Modrinth</span></div>
+    <div class="rec"><b>1.21.1</b><span>Minecraft com NeoForge</span></div>
+    <div class="rec"><b>Create e +350 mods</b><span>Atualizam sozinhos ao abrir o jogo</span></div>
     <div class="rec"><b>Voice chat</b><span>Segure V para falar</span></div>
     <div class="rec"><b>TLauncher</b><span>E também o launcher oficial</span></div>
   </div>
@@ -152,11 +152,11 @@
 
 <section class="fundo-pedra" id="tutorial">
   <div class="secao">
-    <div class="secao-h"><h2>Como instalar</h2><p>12 passos, uns 5 minutos. Vá passando com os botões.</p></div>
+    <div class="secao-h"><h2>Como instalar</h2><p>13 passos, uns 5 minutos. Vá passando com os botões.</p></div>
 
     <div class="slides" id="slides" tabindex="0" aria-roledescription="carrossel" aria-label="Tutorial de instalação">
       <div class="sl-topo">
-        <span class="num" id="sl-num">PASSO 1/12</span>
+        <span class="num" id="sl-num">PASSO 1/13</span>
         <div aria-live="polite">
           <h3 id="sl-tit"></h3>
           <p id="sl-txt"></p>
@@ -208,15 +208,17 @@
     ['Executar assim mesmo', 'Clique em <b>Executar assim mesmo</b>. Se a tela azul não apareceu, pule este passo.'],
     ['Digite S', 'Na janela preta, digite <code>S</code> e aperte <b>Enter</b>.',
       'Se ele perguntar <b>onde instalar</b>, digite <code>1</code> (TLauncher) e aperte <b>Enter</b>.'],
-    ['Espere o PRONTO!', 'Ele baixa os 101 mods sozinho, em 1 ou 2 minutos. Quando aparecer <b>PRONTO!</b>, aperte qualquer tecla.'],
-    ['Escolha a versão', 'No TLauncher, abra a lista de versões (embaixo) e desça até <b>Versão fabric-loader-0.20.1-1.21.1</b>. Ela fica junto das versões 1.21.1.',
+    ['Espere o PRONTO!', 'Ele baixa os mais de 350 mods sozinho. Leva uns minutos, dependendo da sua internet. Quando aparecer <b>PRONTO!</b>, aperte qualquer tecla.'],
+    ['Escolha a versão', 'No TLauncher, abra a lista de versões (embaixo) e desça até <b>Versão neoforge-21.1.268</b>. Ela fica junto das versões 1.21.1.',
       '<b>Launcher oficial?</b> Pule os passos 9 e 10: só escolha o perfil <b>Servidor dos Amigões</b>.'],
-    ['Confira a memória', 'Clique na <b>engrenagem ⚙</b> → <b>Configurações</b>. A memória precisa estar em <b>pelo menos 6144 MB</b> (o instalador já ajusta). Clique em <b>Salvar</b> e depois em <b>Entrar no jogo</b>.'],
+    ['Confira a memória', 'Clique na <b>engrenagem ⚙</b> → <b>Configurações</b>. A memória precisa estar em <b>pelo menos 8192 MB</b> (6144 MB se o seu PC tiver só 8 GB; o instalador já ajusta). Clique em <b>Salvar</b> e depois em <b>Entrar no jogo</b>.'],
     ['Entre no servidor', 'O jogo já abre em português. Em <b>Multijogador</b>, o servidor já está no topo da lista.'],
-    ['Crie sua senha', 'Na primeira vez, aperte <code>T</code> e digite <code>/register suasenha suasenha</code>. Nas próximas, <code>/login suasenha</code>.',
-      '<b>Importante:</b> a senha protege o seu nick. Sem ela, outra pessoa poderia entrar com o seu nome.']
+    ['Primeira vez no servidor', 'Na primeira vez, o <b>AutoModpack</b> mostra 3 telas em inglês: clique em <b>Sync modpack</b>, depois em <b>Download</b> e depois em <b>Close game</b>. Ele não baixa os mods de novo, só leva uns segundos.',
+      'Abra o jogo outra vez e entre no servidor. Isso só acontece uma vez.'],
+    ['Atualizações sozinhas', 'Quando o modpack mudar, o <b>AutoModpack</b> baixa as mudanças sozinho ao abrir o jogo ou ao entrar no servidor. Se ele pedir, é só <b>reiniciar o jogo</b>.',
+      'Não precisa rodar o instalador de novo. O login também é automático: o jogo cria e guarda uma senha só sua.']
   ];
-  var versaoImg = '202612060456';
+  var versaoImg = '202612180223';
   var total = passos.length, atual = 0;
   var foto = document.getElementById('sl-foto'), pontos = document.getElementById('pontos');
   var ant = document.getElementById('ant'), prox = document.getElementById('prox');
