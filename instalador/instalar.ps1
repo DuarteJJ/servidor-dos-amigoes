@@ -218,21 +218,29 @@ function AcharJava {
     $cmd = Get-Command java.exe -ErrorAction SilentlyContinue
     if ($cmd) { $c += $cmd.Source }
     $raizes = @(
+        (Join-Path $cache 'java'),
         (Join-Path $env:APPDATA '.tlauncher'),
         (Join-Path $env:APPDATA '.minecraft\runtime'),
         (Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.4297127D64EC6_8wekyb3d8bbwe\LocalCache\Local\runtime'),
         (Join-Path $env:USERPROFILE 'curseforge\minecraft\Install\java'),
         (Join-Path $env:ProgramFiles 'Java'),
-        (Join-Path $env:ProgramFiles 'Eclipse Adoptium'),
-        (Join-Path $cache 'java')
+        (Join-Path $env:ProgramFiles 'Eclipse Adoptium')
     )
     foreach ($rz in $raizes) {
         if (Test-Path $rz) { $c += @(Get-ChildItem $rz -Recurse -Filter java.exe -ErrorAction SilentlyContinue | ForEach-Object FullName) }
     }
-    foreach ($j in $c) {
+    # O instalador do NeoForge abre o jar do Minecraft como zip (jdk.zipfs). Java reduzido
+    # (como o do TLauncher em .tlauncher\starter) nao tem isso e falha com "Provider not found".
+    foreach ($j in ($c | Select-Object -Unique)) {
         try {
             $null = & $j -version 2>&1
-            if ($LASTEXITCODE -eq 0) { return $j }
+            if ($LASTEXITCODE -ne 0) { continue }
+            $mods = (& $j --list-modules 2>&1) -join "`n"
+            if ($LASTEXITCODE -eq 0) {
+                if ($mods -match '(?m)^jdk\.zipfs@') { return $j }
+            } elseif (Test-Path (Join-Path (Split-Path (Split-Path $j)) 'lib\ext\zipfs.jar')) {
+                return $j   # Java 8: o zipfs fica em lib\ext
+            }
         } catch { }
     }
     return $null
