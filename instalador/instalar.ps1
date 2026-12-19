@@ -249,7 +249,18 @@ $verDst = Join-Path $mc "versions\$VersionId"
 $verJson = Join-Path $verDst "$VersionId.json"
 $jar = Join-Path $verDst "$VersionId.jar"
 $libNeo = Join-Path $mc "libraries\net\neoforged\neoforge\$($pack.neoforge)"
-$jaTem = (Test-Path $verJson) -and (Test-Path $libNeo)
+# Uma instalacao antiga ou do proprio TLauncher pode ter o json e a pasta do NeoForge
+# sem os arquivos que o instalador oficial gera (o jogo abre com "minecraft MISSING").
+$neoForm = $null
+if (Test-Path $verJson) {
+    $mm = [regex]::Match([IO.File]::ReadAllText($verJson), '"--fml\.neoFormVersion",\s*"([^"]+)"')
+    if ($mm.Success) { $neoForm = $mm.Groups[1].Value }
+}
+$srgJar = if ($neoForm) { Join-Path $mc "libraries\net\minecraft\client\$($pack.minecraft)-$neoForm\client-$($pack.minecraft)-$neoForm-srg.jar" } else { $null }
+$jaTem = (Test-Path $verJson) -and
+         (Test-Path (Join-Path $libNeo "neoforge-$($pack.neoforge)-universal.jar")) -and
+         (Test-Path (Join-Path $libNeo "neoforge-$($pack.neoforge)-client.jar")) -and
+         $srgJar -and (Test-Path $srgJar)
 if (-not $jaTem) {
     if (-not $java) {
         $java = AcharJava
