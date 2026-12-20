@@ -1,6 +1,6 @@
 {
     "nome":  "Servidor dos Amigões",
-    "versao":  "2.0.3",
+    "versao":  "2.0.4",
     "minecraft":  "1.21.1",
     "neoforge":  "21.1.268",
     "versionId":  "neoforge-21.1.268",
@@ -1162,6 +1162,13 @@
                      "sha256":  "33a81190f76c9cbacced6c22685e4ccc3a025940c41d3abc6d29f4a558915493",
                      "url":  "https://edge.forgecdn.net/files/9119/903/dragonlib-3.0.29%2Bmc1.21.1-neoforge.jar",
                      "cfProjeto":  946163
+                 },
+                 {
+                     "arquivo":  "dreamdisplays-neoforge-1.21.1-1.10.13.jar",
+                     "tamanho":  26339182,
+                     "sha256":  "033c3de223df2d60d1f66c6960f23f4a311952bfcac4adb1c62565b47f0bdf45",
+                     "url":  "https://cdn.modrinth.com/data/4IIKQyBu/versions/oMtnoZUG/dreamdisplays-neoforge-1.21.1-1.10.13.jar",
+                     "mrProjeto":  "4IIKQyBu"
                  },
                  {
                      "arquivo":  "drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar",
