@@ -1,6 +1,6 @@
 {
     "nome":  "Servidor dos Amigões",
-    "versao":  "2.0.4",
+    "versao":  "2.1.0",
     "minecraft":  "1.21.1",
     "neoforge":  "21.1.268",
     "versionId":  "neoforge-21.1.268",
@@ -107,6 +107,62 @@
                      "cfProjeto":  64760
                  },
                  {
+                     "arquivo":  "Ad Astra Asteroid Belt 1.21.1.jar",
+                     "tamanho":  409732,
+                     "sha256":  "6653f6ffdac8f087cb80cfec52e98e7da4fac3d4ca63fc3e8e68408ef068eb37",
+                     "url":  "https://cdn.modrinth.com/data/VKOed7MV/versions/eRyW8Mxt/Ad%20Astra%20Asteroid%20Belt%201.21.1.jar",
+                     "mrProjeto":  "VKOed7MV"
+                 },
+                 {
+                     "arquivo":  "Ad Astra Orbit + 1.21.1 1.1.jar",
+                     "tamanho":  181966,
+                     "sha256":  "55614f93c8b85ebf6e05be12c8d407ea6a33cbebda7131fe94403f003029744b",
+                     "url":  "https://cdn.modrinth.com/data/II2YprJ6/versions/QRliEW15/Ad%20Astra%20Orbit%20%2B%201.21.1%201.1.jar",
+                     "mrProjeto":  "II2YprJ6"
+                 },
+                 {
+                     "arquivo":  "Ad Astra Recycling NeoForge.jar",
+                     "tamanho":  61832,
+                     "sha256":  "a66437a346fd1f18e8c824a5ed8abcc97300be1667ee283b4dd625a000701374",
+                     "url":  "https://cdn.modrinth.com/data/U4ZhhLC8/versions/OSsqioDj/Ad%20Astra%20Recycling%20NeoForge.jar",
+                     "mrProjeto":  "U4ZhhLC8"
+                 },
+                 {
+                     "arquivo":  "ad_astra_more_structures-1.21.1-neoforge.jar",
+                     "tamanho":  597672,
+                     "sha256":  "873b0b1c903c61a0df66696af547f4e104093c6b380b8349861423a2f0921bd2",
+                     "url":  "https://cdn.modrinth.com/data/1Z4JHpyZ/versions/vlaouoTu/ad_astra_more_structures-1.21.1-neoforge.jar",
+                     "mrProjeto":  "1Z4JHpyZ"
+                 },
+                 {
+                     "arquivo":  "ad_astra_rocketed-neoforge-1.21.1-1.1.1.jar",
+                     "tamanho":  237061,
+                     "sha256":  "1b10b212f5f1ea0f8a25a1296d908901cf10ffce1018b56f0e876422062a3cac",
+                     "url":  "https://cdn.modrinth.com/data/iBCLOcBl/versions/kOhYJXMr/ad_astra_rocketed-neoforge-1.21.1-1.1.1.jar",
+                     "mrProjeto":  "iBCLOcBl"
+                 },
+                 {
+                     "arquivo":  "adastra_sealing-neoforge-mc1.21.1-1.1.3.jar",
+                     "tamanho":  339790,
+                     "sha256":  "65207862e93afad54cea91a326a1f9203bbb596705e7627f10b22c34b9612bb9",
+                     "url":  "https://cdn.modrinth.com/data/3Mduti0J/versions/3s06GgdY/adastra_sealing-neoforge-mc1.21.1-1.1.3.jar",
+                     "mrProjeto":  "3Mduti0J"
+                 },
+                 {
+                     "arquivo":  "adastra-1.21.1-1.16.26-neoforge.jar",
+                     "tamanho":  7301791,
+                     "sha256":  "b8d1441e284db2e1e8ce5ffe739452633c90725312e476db8d8a0a4b64126856",
+                     "url":  "https://cdn.modrinth.com/data/3ufwT9JF/versions/9pnKHdCG/adastra-1.21.1-1.16.26-neoforge.jar",
+                     "mrProjeto":  "3ufwT9JF"
+                 },
+                 {
+                     "arquivo":  "Ad-Astra-Giselle-Addon-neoforge-1.21.1-8.9.jar",
+                     "tamanho":  525400,
+                     "sha256":  "b438c3c881a19067f60f421c5a64c8b051e12095f7770a9a6d3c8702f70e17a7",
+                     "url":  "https://edge.forgecdn.net/files/10394/972/Ad-Astra-Giselle-Addon-neoforge-1.21.1-8.9.jar",
+                     "cfProjeto":  714958
+                 },
+                 {
                      "arquivo":  "addonslib-neoforge-1.21.1-1.14.jar",
                      "tamanho":  131893,
                      "sha256":  "788323e3a19258a073112f3b89161d51f3f9e283eee8d662a8c61c428fea8639",
@@ -170,6 +226,13 @@
                      "cfProjeto":  233019
                  },
                  {
+                     "arquivo":  "alexsmobs-2.3.0-neoforge+1.21.1.jar",
+                     "tamanho":  27476475,
+                     "sha256":  "6f97115d2de3fcd770fb8fb1305098daed36e03ea342d3251fc4f299424a5898",
+                     "url":  "https://cdn.modrinth.com/data/kYIaHHfw/versions/W1GpuQLg/alexsmobs-2.3.0-neoforge%2B1.21.1.jar",
+                     "mrProjeto":  "kYIaHHfw"
+                 },
+                 {
                      "arquivo":  "alltheleaks-1.1.13%2B1.21.1-neoforge.jar",
                      "tamanho":  565062,
                      "sha256":  "c9b76623003dd05dda452d9ed42cb23623b09383fe9ac1efb41c46a3b69ff601",
@@ -182,6 +245,13 @@
                      "sha256":  "7bc18ef0554ab305c4af7d1bdb60b0a45edec2a5d9aabf307dd7b26cf2ad2447",
                      "url":  "https://edge.forgecdn.net/files/9122/440/amendments-1.21-2.1.11-neoforge.jar",
                      "cfProjeto":  896746
+                 },
+                 {
+                     "arquivo":  "angelring-1.21.1-neoforge-3.0.0+beta.3.jar",
+                     "tamanho":  75234,
+                     "sha256":  "f1e2bd405c92290a40f9296bf94c55eefcb27ce00e6d1d48569980e7c5c3b331",
+                     "url":  "https://edge.forgecdn.net/files/6891/800/angelring-1.21.1-neoforge-3.0.0%2Bbeta.3.jar",
+                     "cfProjeto":  333396
                  },
                  {
                      "arquivo":  "Aoc_Core_1.21_v2.jar",
@@ -247,6 +317,20 @@
                      "cfProjeto":  419699
                  },
                  {
+                     "arquivo":  "armor-hider-neoforge-0.17.0+mc-1.21.0-1.jar",
+                     "tamanho":  573747,
+                     "sha256":  "3322a4277ee4f830a685c2d1dfa9e2f58ab86a8876e95912d3d4b31edbc923b1",
+                     "url":  "https://cdn.modrinth.com/data/GgG2my3y/versions/ZI1VkahU/armor-hider-neoforge-0.17.0%2Bmc-1.21.0-1.jar",
+                     "mrProjeto":  "GgG2my3y"
+                 },
+                 {
+                     "arquivo":  "artifacts-neoforge-13.2.5.jar",
+                     "tamanho":  1086922,
+                     "sha256":  "e36a929420a0a616abdb28f5bbbdb866a426aa3bb78d1b39bc1183927c101ce6",
+                     "url":  "https://cdn.modrinth.com/data/P0Mu4wcQ/versions/lMfuK0o7/artifacts-neoforge-13.2.5.jar",
+                     "mrProjeto":  "P0Mu4wcQ"
+                 },
+                 {
                      "arquivo":  "athena-neoforge-1.21.1-4.0.6.jar",
                      "tamanho":  99944,
                      "sha256":  "43699885bbce3343916d4c5c4940cf0e3f9f6f02fdeb46e8655e121b42282ec5",
@@ -308,6 +392,13 @@
                      "sha256":  "1a97b6ca5c81b3b18d653f403929908e3b48bb1bdb6e8bd8559f89cf0294dc26",
                      "url":  "https://edge.forgecdn.net/files/5873/258/BetterF3-11.0.3-NeoForge-1.21.1.jar",
                      "cfProjeto":  401648
+                 },
+                 {
+                     "arquivo":  "BetterThanMending-2.2.0.jar",
+                     "tamanho":  34787,
+                     "sha256":  "dbbefac7ca5b4302538dda827f365a741dc7a15372b64f02a07abda47a2c111b",
+                     "url":  "https://cdn.modrinth.com/data/Lvv4SHrK/versions/xv5fSPWX/BetterThanMending-2.2.0.jar",
+                     "mrProjeto":  "Lvv4SHrK"
                  },
                  {
                      "arquivo":  "BetterThirdPerson-neoforge-1.9.0.jar",
@@ -387,6 +478,20 @@
                      "cfProjeto":  274259
                  },
                  {
+                     "arquivo":  "CBMultipart-1.21.1-3.5.0.155.jar",
+                     "tamanho":  547450,
+                     "sha256":  "b95ad536b91a264c484937909e5d3dab4bab9b268fc72f1e51611d0a80506da5",
+                     "url":  "https://cdn.modrinth.com/data/LmvnWWSV/versions/mhteXGK9/CBMultipart-1.21.1-3.5.0.155.jar",
+                     "mrProjeto":  "LmvnWWSV"
+                 },
+                 {
+                     "arquivo":  "cccbridge-mc1.21.1-v1.7.3-neoforge.jar",
+                     "tamanho":  490733,
+                     "sha256":  "e78571c5c794e0fa6499331dd1b3ae9171f2f4af1b3b6a814343c5fadca04cbd",
+                     "url":  "https://cdn.modrinth.com/data/fXt291FO/versions/MKK6cYI5/cccbridge-mc1.21.1-v1.7.3-neoforge.jar",
+                     "mrProjeto":  "fXt291FO"
+                 },
+                 {
                      "arquivo":  "cc-tweaked-1.21.1-forge-1.122.0.jar",
                      "tamanho":  3220921,
                      "sha256":  "d3b1153054d136dac1319c6d3c085865b7d174e40686aa1dc1f077d5485b8df0",
@@ -413,6 +518,13 @@
                      "sha256":  "18ac6fd6b30db4922ccc6ee8bea5b113f69587505b7529834f37ace506427291",
                      "url":  "https://edge.forgecdn.net/files/5813/117/chipped-neoforge-1.21.1-4.0.2.jar",
                      "cfProjeto":  456956
+                 },
+                 {
+                     "arquivo":  "chisel-neoforge-2.0.1+mc1.21.1.jar",
+                     "tamanho":  8268524,
+                     "sha256":  "66ae1f65374a7409af069d5ccde63a338d1754494555b3b5a00f1e862e50e2a6",
+                     "url":  "https://cdn.modrinth.com/data/4KWv7wbN/versions/4ItA9dOc/chisel-neoforge-2.0.1%2Bmc1.21.1.jar",
+                     "mrProjeto":  "4KWv7wbN"
                  },
                  {
                      "arquivo":  "chisels-and-bits-neoforge-21.1.43.jar",
@@ -471,6 +583,13 @@
                      "cfProjeto":  242818
                  },
                  {
+                     "arquivo":  "codxlib-1.6.1-neoforge+1.21.1.jar",
+                     "tamanho":  193045,
+                     "sha256":  "15d9052888ad8b0db4719eb1aa4a409b892a4f9314e68169ad1848bbe1e1db52",
+                     "url":  "https://cdn.modrinth.com/data/6oyMM4yX/versions/MMcDASmX/codxlib-1.6.1-neoforge%2B1.21.1.jar",
+                     "mrProjeto":  "6oyMM4yX"
+                 },
+                 {
                      "arquivo":  "collective-1.21.1-9.2.jar",
                      "tamanho":  1787219,
                      "sha256":  "8c1f7db8d5af0c7059d1c5dcff92764f4d0e8981befa342796c27bc731b8fe61",
@@ -497,6 +616,13 @@
                      "sha256":  "6b0fd35a1349107e08a45539adbde9683bb203febc43a3305f6fc4ac73e59615",
                      "url":  "https://edge.forgecdn.net/files/7515/858/comforts-neoforge-9.0.5%2B1.21.1.jar",
                      "cfProjeto":  276951
+                 },
+                 {
+                     "arquivo":  "common-storage-lib-neoforge-1.21.1-0.0.10.jar",
+                     "tamanho":  309860,
+                     "sha256":  "921bd8d255a65b5e21a5c74aa661d1ea4ed034febcfbb5939da054ce08f9d109",
+                     "url":  "https://cdn.modrinth.com/data/RgLrNK7l/versions/SCkdlli6/common-storage-lib-neoforge-1.21.1-0.0.10.jar",
+                     "mrProjeto":  "RgLrNK7l"
                  },
                  {
                      "arquivo":  "compactmachines-neoforge-7.0.81.jar",
@@ -1087,6 +1213,20 @@
                      "cfProjeto":  1354280
                  },
                  {
+                     "arquivo":  "createunlimited-0.7.1.jar",
+                     "tamanho":  318949,
+                     "sha256":  "dd785e26646943bdb90a935057b851fee637c180eb4ecc5346d1c4769ba141e4",
+                     "url":  "https://cdn.modrinth.com/data/jyG2CDff/versions/GxxapJJ8/createunlimited-0.7.1.jar",
+                     "mrProjeto":  "jyG2CDff"
+                 },
+                 {
+                     "arquivo":  "cryonicconfig-neoforge-1.0.0+mc1.21.11.jar",
+                     "tamanho":  133851,
+                     "sha256":  "a33856fd37d787b3bd4103d5c045e669c2f4274efb8d10f1ee0a759911a21e2c",
+                     "url":  "https://cdn.modrinth.com/data/oEhQIkOs/versions/GW2YX76Y/cryonicconfig-neoforge-1.0.0%2Bmc1.21.11.jar",
+                     "mrProjeto":  "oEhQIkOs"
+                 },
+                 {
                      "arquivo":  "cupboard-1.21.1-4.2.jar",
                      "tamanho":  30517,
                      "sha256":  "5162922647fe07c7b9f446870915b57ddd0ae9dcf56b243611130fea30f2f77a",
@@ -1178,6 +1318,13 @@
                      "cfProjeto":  511770
                  },
                  {
+                     "arquivo":  "Dungeon And Village Ad Astra 1.21.1.jar",
+                     "tamanho":  630314,
+                     "sha256":  "4a45b96aedd39686c4db8c5bff00e38289350f28d71e18cae088f8b65c84338e",
+                     "url":  "https://cdn.modrinth.com/data/u9zCDhSS/versions/eEvVkGa1/Dungeon%20And%20Village%20Ad%20Astra%201.21.1.jar",
+                     "mrProjeto":  "u9zCDhSS"
+                 },
+                 {
                      "arquivo":  "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
                      "tamanho":  220193,
                      "sha256":  "78cb67c9faeff5d1cb4da48d41e48ecc47baddaaec0f792e6edc8207aee0ab8e",
@@ -1248,6 +1395,13 @@
                      "cfProjeto":  64578
                  },
                  {
+                     "arquivo":  "EnderStorage-1.21.1-2.13.0.191.jar",
+                     "tamanho":  264089,
+                     "sha256":  "f52f23f9df8925c7aec26154c2f1816cc76422c67a4fa4e30fa8b80b7a854202",
+                     "url":  "https://edge.forgecdn.net/files/6159/37/EnderStorage-1.21.1-2.13.0.191.jar",
+                     "cfProjeto":  245174
+                 },
+                 {
                      "arquivo":  "entity_model_features-3.3.11-1.21-neoforge.jar",
                      "tamanho":  655485,
                      "sha256":  "8337d6b71c8e026efef852a5905f46631cbeb2620ae16fd200264a9230932296",
@@ -1283,6 +1437,13 @@
                      "cfProjeto":  1260145
                  },
                  {
+                     "arquivo":  "eunomia-neoforge-0.3.19+mc-1.21.0-1.jar",
+                     "tamanho":  336897,
+                     "sha256":  "504473540c750e532f175c8dc72b053203bbaeee2c47b9104a474503e058e5ba",
+                     "url":  "https://cdn.modrinth.com/data/BvzQw4wL/versions/pWbEGTtT/eunomia-neoforge-0.3.19%2Bmc-1.21.0-1.jar",
+                     "mrProjeto":  "BvzQw4wL"
+                 },
+                 {
                      "arquivo":  "EuphoriaPatcher-1.10.5-r5.9.3-neoforge.jar",
                      "tamanho":  4492151,
                      "sha256":  "fe64a1fad6b6f39a95f22ea6ba9506b712e36b96c46b80f1cf38fe144900a4b2",
@@ -1316,6 +1477,13 @@
                      "sha256":  "3bbbda1f92d6a0e212bc96b4f2a77345b2e8b51e6689f779e527d868ee48eaf3",
                      "url":  "https://edge.forgecdn.net/files/10188/149/ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar",
                      "cfProjeto":  363363
+                 },
+                 {
+                     "arquivo":  "factory_blocks-neoforge-1.4.0+mc1.21.1.jar",
+                     "tamanho":  809234,
+                     "sha256":  "4c252cdc46eff6cc906ee6fe24dea71bcc93886791d12549f7d21ed93ea3fe66",
+                     "url":  "https://cdn.modrinth.com/data/ht0eTMEs/versions/7ugThhI5/factory_blocks-neoforge-1.4.0%2Bmc1.21.1.jar",
+                     "mrProjeto":  "ht0eTMEs"
                  },
                  {
                      "arquivo":  "fancymenu_neoforge_3.9.14_MC_1.21.1.jar",
@@ -1372,6 +1540,13 @@
                      "sha256":  "d7542a4034314d82c644db4a37551e56873b7e811cbe0eb781c2fb54afe3b2ef",
                      "url":  "https://edge.forgecdn.net/files/8611/586/flib-1.21.1-0.2.9.jar",
                      "cfProjeto":  661261
+                 },
+                 {
+                     "arquivo":  "flightapi-neoforge-1.1.1.jar",
+                     "tamanho":  17803,
+                     "sha256":  "f96d47e0360e5067640b7b1cdcd3ca4f07618f6334a3d734153cd1eee5d8eab3",
+                     "url":  "https://edge.forgecdn.net/files/6891/762/flightapi-neoforge-1.1.1.jar",
+                     "cfProjeto":  1219748
                  },
                  {
                      "arquivo":  "FluxNetworks-1.21.1-8.0.0.jar",
@@ -1519,6 +1694,13 @@
                      "sha256":  "6f2a776fb28ed07d370899814e5e711fbeebe31396097d78a3b550439b364948",
                      "url":  "https://edge.forgecdn.net/files/6330/30/handcrafted-neoforge-1.21.1-4.0.3.jar",
                      "cfProjeto":  538214
+                 },
+                 {
+                     "arquivo":  "haydenapi-neoforge-1.0.4.jar",
+                     "tamanho":  2558558,
+                     "sha256":  "66703a2f42e49d0d7c1d3d002407502622a4bb07c6d50763bd819904ba679dab",
+                     "url":  "https://edge.forgecdn.net/files/6302/841/haydenapi-neoforge-1.0.4.jar",
+                     "cfProjeto":  1219737
                  },
                  {
                      "arquivo":  "Highlighter-1.21-neoforge-1.1.11.jar",
@@ -1724,13 +1906,6 @@
                      "cfProjeto":  936015
                  },
                  {
-                     "arquivo":  "livestock-neoforge-1.21.1-0.1.16-alpha.1.jar",
-                     "tamanho":  811038,
-                     "sha256":  "56f7b9da2dcb7fd8d55d908d6bb28fbc697f377afc6df42e80b73bded149fa3f",
-                     "url":  "https://edge.forgecdn.net/files/10038/630/livestock-neoforge-1.21.1-0.1.16-alpha.1.jar",
-                     "cfProjeto":  1678044
-                 },
-                 {
                      "arquivo":  "lmft-1.1.1+1.21.9-neoforge.jar",
                      "tamanho":  78624,
                      "sha256":  "932765aae037197e8acfe7a90d9e473b143e3e785655c24c02b30c7013cd4458",
@@ -1827,6 +2002,20 @@
                      "sha256":  "004dbc9f3106f4d192aeaa1ee1190dd16ec9ca8059ed3d093b80034f4c574f43",
                      "url":  "https://edge.forgecdn.net/files/7904/58/Mekanism-1.21.1-10.7.19.85.jar",
                      "cfProjeto":  268560
+                 },
+                 {
+                     "arquivo":  "mekanism-ad-astra-ores-neoforge-1.21.1-1.1.0.jar",
+                     "tamanho":  134483,
+                     "sha256":  "d2d43daf7af732f22ea571f8772cf223ef3e77860d4737b459c7febc0e68c658",
+                     "url":  "https://cdn.modrinth.com/data/KQwxMOPD/versions/xzMvcc9M/mekanism-ad-astra-ores-neoforge-1.21.1-1.1.0.jar",
+                     "mrProjeto":  "KQwxMOPD"
+                 },
+                 {
+                     "arquivo":  "MekanismAdditions-1.21.1-10.7.19.85.jar",
+                     "tamanho":  1162551,
+                     "sha256":  "3d8a6ed67f5ccf3797ad9d5236ec4e22b74481aa9cd45636feb16f89e1d56311",
+                     "url":  "https://cdn.modrinth.com/data/a6F3uASn/versions/6mkdykZa/MekanismAdditions-1.21.1-10.7.19.85.jar",
+                     "mrProjeto":  "a6F3uASn"
                  },
                  {
                      "arquivo":  "MekanismGenerators-1.21.1-10.7.19.85.jar",
@@ -1976,6 +2165,13 @@
                      "cfProjeto":  433760
                  },
                  {
+                     "arquivo":  "no-villager-price-increase-1.0.0.jar",
+                     "tamanho":  2531,
+                     "sha256":  "dfbb83b30ad066deaa1b0674844b01498ecb8802ca1d7ec9b934dd9473003142",
+                     "url":  "https://cdn.modrinth.com/data/RDtTXpil/versions/JX6uvybf/no-villager-price-increase-1.0.0.jar",
+                     "mrProjeto":  "RDtTXpil"
+                 },
+                 {
                      "arquivo":  "nowheel-2.1.1%2B1.21.1neoforge.jar",
                      "tamanho":  86568,
                      "sha256":  "82e4671af59e84c8d22992ff1af7e8fc6c2cde431475c4a82198b9678885975d",
@@ -2053,6 +2249,13 @@
                      "cfProjeto":  415974
                  },
                  {
+                     "arquivo":  "perspatium-1.21.1-1.1.0.jar",
+                     "tamanho":  401187,
+                     "sha256":  "9831d9bfee0a2bc5e3d6c550bbb7fa54ee3843976bb032ed1156781a67ea5c0b",
+                     "url":  "https://cdn.modrinth.com/data/IHyWDPnp/versions/6tlFwckH/perspatium-1.21.1-1.1.0.jar",
+                     "mrProjeto":  "IHyWDPnp"
+                 },
+                 {
                      "arquivo":  "petrochem-neoforge-1.21.1-1.3.3.jar",
                      "tamanho":  1984887,
                      "sha256":  "b387734243bc27b1195253e5b73ac1db5f92fa70149d5443d9a5f890f44a3b82",
@@ -2095,6 +2298,13 @@
                      "cfProjeto":  283644
                  },
                  {
+                     "arquivo":  "Platform-neoforge-1.21.1-1.4.2.jar",
+                     "tamanho":  550771,
+                     "sha256":  "56f63d73614e35841f6f8ac79d2eb2f7d8b9ff6414272eecac19274644c849ac",
+                     "url":  "https://cdn.modrinth.com/data/i6fiqm5y/versions/rh4p4ixM/Platform-neoforge-1.21.1-1.4.2.jar",
+                     "mrProjeto":  "i6fiqm5y"
+                 },
+                 {
                      "arquivo":  "player-animation-lib-forge-2.0.4+1.21.1.jar",
                      "tamanho":  203149,
                      "sha256":  "dbe5de45f5cd60c0e5e47af14e6d564534a98456e973cf670cb881f6938eee92",
@@ -2135,6 +2345,13 @@
                      "sha256":  "2a43e4fa6254aaaf755f4ece5230708a2a6d587d8092d4db3aa53626c7bb67ab",
                      "url":  "https://edge.forgecdn.net/files/9074/160/Quark-4.1-487.jar",
                      "cfProjeto":  243121
+                 },
+                 {
+                     "arquivo":  "railways-0.3.0-beta.2+neoforge-mc1.21.1.jar",
+                     "tamanho":  18728584,
+                     "sha256":  "64b74ddad661deae1cfe7e8334cfa3d39bb8ef7b761f83595ba0476c4a9bb1d5",
+                     "url":  "https://cdn.modrinth.com/data/L3Jv0QZI/versions/czVeSmZo/railways-0.3.0-beta.2%2Bneoforge-mc1.21.1.jar",
+                     "mrProjeto":  "L3Jv0QZI"
                  },
                  {
                      "arquivo":  "rechiseled-1.3.0-neoforge-mc1.21.jar",
@@ -2205,6 +2422,13 @@
                      "sha256":  "e4e6651013077576611d62a102a90cb97d3054882454eb3f3b421d2d1b20183e",
                      "url":  "https://edge.forgecdn.net/files/7345/174/resource_gamma_util-neoforge-1.21.1-1.4.0.jar",
                      "cfProjeto":  1202313
+                 },
+                 {
+                     "arquivo":  "resourcefulconfig-neoforge-1.21-3.0.11.jar",
+                     "tamanho":  341009,
+                     "sha256":  "25b4f3502d25c535004acd4a9420272fff01d2f1e2df352239fec93fdab005d4",
+                     "url":  "https://cdn.modrinth.com/data/M1953qlQ/versions/lSbyRD6v/resourcefulconfig-neoforge-1.21-3.0.11.jar",
+                     "mrProjeto":  "M1953qlQ"
                  },
                  {
                      "arquivo":  "resourcefullib-neoforge-1.21-3.0.12.jar",
@@ -2305,6 +2529,13 @@
                      "cfProjeto":  1529625
                  },
                  {
+                     "arquivo":  "Simple Structures Ad Astra 1.21.1 1.3.jar",
+                     "tamanho":  318926,
+                     "sha256":  "c94cb1ba6e5f181564019ba53ff95b5f448a358837859052d9a3337999805102",
+                     "url":  "https://cdn.modrinth.com/data/pHMBwRFe/versions/R5nG6gOI/Simple%20Structures%20Ad%20Astra%201.21.1%201.3.jar",
+                     "mrProjeto":  "pHMBwRFe"
+                 },
+                 {
                      "arquivo":  "simplehats-neoforge-1.21.1-0.4.1.jar",
                      "tamanho":  1407624,
                      "sha256":  "13883742bef909117d4a6705e01246f2f625e49e9ed7c6de8a49577246d8c454",
@@ -2403,6 +2634,13 @@
                      "mrProjeto":  "TyCTlI4b"
                  },
                  {
+                     "arquivo":  "sophisticatedbackpackscreateintegration-1.21.1-0.2.3.194.jar",
+                     "tamanho":  94059,
+                     "sha256":  "dcc40db2521e7b4cb46be241a0a83cf09bb5a96f358af48192c0168ca6be21cf",
+                     "url":  "https://cdn.modrinth.com/data/s85zLEDe/versions/PWwbiDmx/sophisticatedbackpackscreateintegration-1.21.1-0.2.3.194.jar",
+                     "mrProjeto":  "s85zLEDe"
+                 },
+                 {
                      "arquivo":  "sophisticatedcore-1.21.1-1.5.49.2524.jar",
                      "tamanho":  1882482,
                      "sha256":  "cdaa3d6e62ed490c3ae8ec517cb4f1cd194d2d5b2bdb0e1cfc9c7ae69a027688",
@@ -2415,6 +2653,13 @@
                      "sha256":  "ad93d5c218764cd7495257718eef3f2aeb3647fb572c6dd6f7a04ef17cd90300",
                      "url":  "https://edge.forgecdn.net/files/10220/528/sophisticatedstorage-1.21.1-1.6.28.2278.jar",
                      "cfProjeto":  619320
+                 },
+                 {
+                     "arquivo":  "sophisticatedstoragecreateintegration-1.21.1-0.1.25.260.jar",
+                     "tamanho":  182041,
+                     "sha256":  "3619962dd70f10c60c678db7f083ffb084312cc38978a2c7c2e76d43921e7221",
+                     "url":  "https://cdn.modrinth.com/data/MJ0hdevs/versions/5zj70a5y/sophisticatedstoragecreateintegration-1.21.1-0.1.25.260.jar",
+                     "mrProjeto":  "MJ0hdevs"
                  },
                  {
                      "arquivo":  "spark-1.10.124-neoforge.jar",
@@ -2443,6 +2688,13 @@
                      "sha256":  "1b5d1fa174406d1813882d25c1f523b2eb1b52805173427ae96ebdf4be81beac",
                      "url":  "https://edge.forgecdn.net/files/8711/490/storagenetwork-1.21.1-1.13.2.jar",
                      "cfProjeto":  268495
+                 },
+                 {
+                     "arquivo":  "StrawStatues-v21.1.0-1.21.1-NeoForge.jar",
+                     "tamanho":  313043,
+                     "sha256":  "46b10676fa5cf3d472119e38537a912e656832fd784f9343f853fc1b571d3f2e",
+                     "url":  "https://cdn.modrinth.com/data/2fltysAl/versions/C7j9WWVp/StrawStatues-v21.1.0-1.21.1-NeoForge.jar",
+                     "mrProjeto":  "2fltysAl"
                  },
                  {
                      "arquivo":  "structureessentials-1.21.1-5.0.jar",
@@ -2543,6 +2795,13 @@
                      "cfProjeto":  539057
                  },
                  {
+                     "arquivo":  "Translocators-1.21.1-2.8.0.89.jar",
+                     "tamanho":  315376,
+                     "sha256":  "9280720b5a42f1d97c0801408ffdb76bea1a7b7247cf11c7f3a63e9129691f03",
+                     "url":  "https://cdn.modrinth.com/data/WIxTuRkQ/versions/PiqAKVGU/Translocators-1.21.1-2.8.0.89.jar",
+                     "mrProjeto":  "WIxTuRkQ"
+                 },
+                 {
                      "arquivo":  "trashcans-1.1.3-neoforge-mc1.21.jar",
                      "tamanho":  173358,
                      "sha256":  "abdb1b94ad49aa8fe835b5ee3da85d514b06243452a59ef813fcef4aae45d12b",
@@ -2569,6 +2828,20 @@
                      "sha256":  "411e811a6a53a63c2716dbf71cd1167e3a98d000b884458759d6192720be3e18",
                      "url":  "https://edge.forgecdn.net/files/6533/725/txnilib-neoforge-1.0.24-1.21.1.jar",
                      "cfProjeto":  1104882
+                 },
+                 {
+                     "arquivo":  "ungratefulvillagers-1.0.2+1.21.1-neoforge.jar",
+                     "tamanho":  35116,
+                     "sha256":  "686903e9be087c19b5365125f565f200ea7c6f939fea2a717bfc9a2f889a69f0",
+                     "url":  "https://cdn.modrinth.com/data/xX8jSfUy/versions/kFsCqM5r/ungratefulvillagers-1.0.2%2B1.21.1-neoforge.jar",
+                     "mrProjeto":  "xX8jSfUy"
+                 },
+                 {
+                     "arquivo":  "VanillaBackport-neoforge-1.21.1-1.2.2.jar",
+                     "tamanho":  63870495,
+                     "sha256":  "af66aa2458f21c691b5c0feb14439e15c72e14051ed592050df1b6bf8bdeb089",
+                     "url":  "https://cdn.modrinth.com/data/6xwxDTgf/versions/mGS7BxD4/VanillaBackport-neoforge-1.21.1-1.2.2.jar",
+                     "mrProjeto":  "6xwxDTgf"
                  },
                  {
                      "arquivo":  "VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",

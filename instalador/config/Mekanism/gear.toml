@@ -3,11 +3,11 @@
 	#Maximum amount (joules) of energy the Atomic Disassembler can contain.
 	# Default: 1000000
 	# Range: 0 ~ 9223372036854775807
-	maxEnergy = 1000000
+	maxEnergy = 10000000
 	#Amount (joules) of energy the Atomic Disassembler can accept per tick.
 	# Default: 5000
 	# Range: 0 ~ 9223372036854775807
-	chargeRate = 5000
+	chargeRate = 50000
 	#Base Energy (Joules) usage of the Atomic Disassembler. (Gets multiplied by speed factor)
 	# Default: 10
 	# Range: 0 ~ 9223372036854775807

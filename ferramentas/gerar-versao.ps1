@@ -63,6 +63,9 @@ if ($resto) {
     }
 }
 
+# Mods do CurseForge colocados a mao (fora do app), com o id do arquivo
+$manuais = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'curseforge-manuais.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
+
 $extrasDir = Join-Path $ins 'mods-extras'
 Remove-Item -LiteralPath $extrasDir -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $extrasDir | Out-Null
@@ -79,6 +82,11 @@ foreach ($j in $jars) {
         $i = $u.LastIndexOf('/')
         $m.url = $u.Substring(0, $i + 1) + [uri]::EscapeDataString([uri]::UnescapeDataString($u.Substring($i + 1)))
         $m.cfProjeto = $cf[$j.Name].addonID
+    } elseif ($manuais.PSObject.Properties.Name -contains $j.Name) {
+        # baixado do CurseForge fora do app: link montado pelo id do arquivo
+        $id = [int64]$manuais.($j.Name).arquivo
+        $m.url = 'https://edge.forgecdn.net/files/{0}/{1}/{2}' -f [math]::Floor($id / 1000), ($id % 1000), [uri]::EscapeDataString($j.Name)
+        $m.cfProjeto = $manuais.($j.Name).projeto
     } else {
         # sem link publico: vai dentro do zip
         Copy-Item -LiteralPath $j.FullName -Destination (Join-Path $extrasDir $j.Name)

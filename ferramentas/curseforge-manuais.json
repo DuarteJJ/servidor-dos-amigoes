@@ -1,0 +1,7 @@
+{
+    "_leia": "Mods do CurseForge colocados na pasta mods a mao (fora do app). O gerar-versao.ps1 usa estes ids para montar o link oficial em vez de por o jar dentro do zip. projeto e arquivo sao os numeros da pagina do arquivo no CurseForge.",
+    "angelring-1.21.1-neoforge-3.0.0+beta.3.jar": { "projeto": 333396, "arquivo": 6891800 },
+    "haydenapi-neoforge-1.0.4.jar": { "projeto": 1219737, "arquivo": 6302841 },
+    "flightapi-neoforge-1.1.1.jar": { "projeto": 1219748, "arquivo": 6891762 },
+    "Ad-Astra-Giselle-Addon-neoforge-1.21.1-8.9.jar": { "projeto": 714958, "arquivo": 10394972 }
+}
